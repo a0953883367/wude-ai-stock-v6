@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-11-29T07:43:57+00:00",
+  "generated_at": "2026-11-29T13:17:57+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-11-29T11:51:11.558701+08:00",
+    "checked_at": "2026-11-29T21:17:53.727404+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-11-29T11:51:10.720710+08:00",
+    "checked_at": "2026-11-29T21:17:51.599256+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -1759,14 +1759,23 @@
       "2026-11-29:noon": {
         "period": "noon",
         "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
       },
       "2026-11-29:evening": {
         "period": "evening",
-        "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "attempts": [
+          {
+            "at": "2026-11-29T21:17:42.699242+08:00",
+            "guard_run_id": "46266620605",
+            "state": "dispatch_accepted"
+          }
+        ],
+        "status": "awaiting_verification",
+        "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+        "diagnosis": [
+          "missing_fixed_generation"
+        ]
       }
     },
     "data_incidents": {
@@ -3477,6 +3486,13 @@
         ],
         "status": "waiting_primary_or_active_run",
         "reason": "current data requires silent refresh; no delivery receipt is created"
+      },
+      "2026-11-29:evening": {
+        "period": "evening",
+        "attempts": [],
+        "status": "verified_fresh",
+        "verified_at": "2026-11-29T21:17:42.699242+08:00",
+        "report_updated_at": "2026-11-29 20:50:44"
       }
     },
     "us_direction_verification": {
@@ -3529,7 +3545,7 @@
           "research"
         ],
         "files": 9,
-        "bytes": 198124,
+        "bytes": 198121,
         "truncated": true,
         "cross_domain_reads": false
       },
