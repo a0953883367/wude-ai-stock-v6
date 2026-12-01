@@ -530,7 +530,8 @@ def write_trade_plan_report(reports_dir: Path, *, update_registry: bool = True) 
         elif (reports_dir / REGISTRY_FILE).exists():
             # Briefing's legacy report rebase must never replay a stale ledger.
             # The fresh-main publisher advances it after the formal batch commits.
-            previous_registry = json.loads((reports_dir / REGISTRY_FILE).read_text(encoding="utf-8"))
+            from tw_prospective_storage import read_registry
+            previous_registry = read_registry(reports_dir / REGISTRY_FILE)
             from tw_prospective_registry import validate_tw_prospective_registry
             attach_registry_summary(report, validate_tw_prospective_registry(previous_registry))
         else:

@@ -12,6 +12,7 @@ from typing import Any
 from market_calendar import MARKET_ZONES, OfficialMarketCalendar
 from tw_daily_shadow_attestation import fetch_official_price_records
 from tw_prospective_registry import build_tw_prospective_registry
+from tw_prospective_storage import read_registry, write_registry
 
 REGISTRY_FILE = "tw_prospective_registry.json"
 
@@ -164,7 +165,7 @@ def update_tw_prospective_report(reports_dir: Path, report: dict, *, now: dateti
     registers at actual runtime after collection. Corrupt ledgers are preserved.
     """
     path = reports_dir / REGISTRY_FILE
-    previous = _read(path) if path.exists() else None
+    previous = read_registry(path) if path.exists() else None
     symbols = {row.get("symbol") for row in report.get("plans", []) if row.get("market") == "TW"}
     symbols.update(r["frozen"]["symbol"] for r in (previous or {}).get("records", []))
     if evaluation_context is None:
@@ -200,8 +201,6 @@ def update_tw_prospective_report(reports_dir: Path, report: dict, *, now: dateti
     calendar = OfficialMarketCalendar(reports_dir / "official_market_calendar.json", auto_refresh=False, allow_network=False)
     registry = build_tw_prospective_registry(report.get("plans", []), previous, calendar=calendar,
                                              now=actual_now, evaluation_context=evaluation_context)
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(registry, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
-    temp.replace(path)
+    write_registry(path, registry)
     attach_registry_summary(report, registry)
     return registry
