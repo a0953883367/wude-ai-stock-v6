@@ -1,17 +1,17 @@
 {
   "schema": "wude.corporate_actions_shadow.v1",
-  "generated_at": "2026-12-02T16:47:29.998048+00:00",
-  "status": "ok",
+  "generated_at": "2026-12-03T20:59:57.244224+00:00",
+  "status": "warning",
   "summary": {
     "tracked_total": 380,
     "tracked_stocks": 312,
     "tracked_etfs": 68,
-    "officially_matched": 380,
+    "officially_matched": 379,
     "officially_matched_stocks": 312,
-    "officially_matched_etfs": 68,
-    "unmatched": 0,
-    "event_count": 0,
-    "warning_count": 0,
+    "officially_matched_etfs": 67,
+    "unmatched": 1,
+    "event_count": 2,
+    "warning_count": 1,
     "critical_count": 0,
     "source_failure_count": 0,
     "degraded_source_count": 1,
@@ -22,7 +22,34 @@
     "event_source_failure_count": 0,
     "available_registry_source_count": 7
   },
-  "events": [],
+  "events": [
+    {
+      "type": "MISSING_FROM_REGISTRY",
+      "label": "官方名單暫時缺少",
+      "level": "warning",
+      "symbol": "0053.TW",
+      "entity_id": "TW-ISSUE-TWSE-0053",
+      "source": "twse_securities",
+      "asset_type": "ETF",
+      "consecutive_observations": 1,
+      "action": "停止把缺值冒充今日價格並等待人工核對；不得把ETF缺值當成清算，不得刪除歷史資料",
+      "event_id": "1ae93ba0273d86c33499",
+      "requires_manual_approval": true
+    },
+    {
+      "type": "TRADING_RESUMED",
+      "label": "恢復交易",
+      "level": "info",
+      "symbol": "ARQQ",
+      "asset_type": "STOCK",
+      "source": "nasdaq_halts",
+      "source_date": "12/03/2026",
+      "headline": "ARQQ",
+      "action": "只解除影子暫停標記；下一個有效交易日重新抓取，不回填不存在的成交價",
+      "event_id": "540bb7b987f5b404e233",
+      "requires_manual_approval": true
+    }
+  ],
   "source_health": {
     "twse_registry": {
       "ok": true,
@@ -43,11 +70,11 @@
     "sec_registry": {
       "ok": false,
       "record_count": 0,
-      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 86.2 days exceeds 7"
+      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 87.4 days exceeds 7"
     },
     "twse_securities": {
       "ok": true,
-      "record_count": 1397,
+      "record_count": 1396,
       "error": "",
       "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
       "mode": "live",
@@ -55,7 +82,7 @@
     },
     "tpex_securities": {
       "ok": true,
-      "record_count": 13711,
+      "record_count": 13766,
       "error": "",
       "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
       "mode": "live",
@@ -81,7 +108,7 @@
     },
     "us_symbol_directory": {
       "ok": true,
-      "record_count": 13269,
+      "record_count": 13281,
       "error": "",
       "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt + https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
       "mode": "live",
@@ -89,20 +116,20 @@
     },
     "twse_announcements": {
       "ok": true,
-      "record_count": 125,
-      "event_count": 4,
+      "record_count": 84,
+      "event_count": 0,
       "error": ""
     },
     "tpex_announcements": {
       "ok": true,
-      "record_count": 58,
-      "event_count": 1,
+      "record_count": 50,
+      "event_count": 3,
       "error": ""
     },
     "nasdaq_halts": {
       "ok": true,
-      "record_count": 61,
-      "event_count": 61,
+      "record_count": 163,
+      "event_count": 163,
       "error": ""
     }
   },
