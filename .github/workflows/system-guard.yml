@@ -17,6 +17,7 @@ on:
       - "agent_code_repair.py"
       - "system_guard.py"
       - "us_direction_agent.py"
+      - "tools/push_system_guard_state.sh"
 
 permissions:
   contents: write
@@ -58,6 +59,7 @@ jobs:
           python agent_stock_recovery.py
           python agent_code_repair.py
       - name: Publish reservation before any external action
+        id: publish_reservation
         shell: bash
         run: |
           git add reports/agent_recovery.json reports/agent_code_repair.json reports/system_guard.json reports/stock_growth_control.json
@@ -65,13 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "記錄股票 Agent 修復預約與診斷"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then exit 0; fi
-            sleep $((attempt * 5))
-          done
-          exit 1
+          bash tools/push_system_guard_state.sh
       - name: Execute only the reserved protected recovery
         env:
           ALPACA_DATA_MODE: ${{ vars.ALPACA_DATA_MODE || 'paid_live' }}
@@ -85,7 +81,7 @@ jobs:
           python system_guard.py --state-change-only
           python agent_runtime.py --reports-dir reports
       - name: Save status only when it changes
-        if: ${{ always() }}
+        if: ${{ always() && steps.publish_reservation.outcome == 'success' }}
         shell: bash
         run: |
           git add reports/system_guard.json reports/stock_growth_control.json reports/agent_recovery.json reports/agent_code_repair.json reports/agent_runtime.json
@@ -93,13 +89,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "更新 AI 系統值班狀態"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep $((attempt * 5))
-          done
-          echo "Guard status could not be published after 3 attempts." >&2
-          exit 1
+          bash tools/push_system_guard_state.sh
