@@ -25,8 +25,31 @@ def main(site: str) -> int:
             response_type = "HTML"
         else:
             response_type = "other"
+        # Log fixed labels only. The server response can contain sensitive values.
+        body = error.read(4096).lower() if error.fp else b""
+        labels = []
+        if b"sign in required" in body or b"/_sites/dispatch-assets/" in body:
+            labels.append("sites sign-in")
+        if b"cloudflare" in body or (error.headers and error.headers.get("cf-mitigated") == "challenge"):
+            labels.append("cloudflare")
+        if b"error code: 1010" in body or b"error code: 1020" in body or b"error code: 1015" in body:
+            labels.append("edge access rule")
+        if b"request forbidden by administrative rules" in body or b"access denied" in body:
+            labels.append("access denied response")
+        if b"forbidden" in body:
+            labels.append("forbidden response")
+        if b"invalid token" in body or b"expired token" in body:
+            labels.append("token rejection")
+        if b"blocked" in body:
+            labels.append("blocked response")
+        server = (error.headers.get("Server", "").lower() if error.headers else "")
+        if server in {"cloudflare", "envoy"}:
+            labels.append(f"server {server}")
+        if error.headers and error.headers.get("CF-Ray"):
+            labels.append("Cloudflare request ID present")
+        evidence = ", ".join(labels) or "no recognized markers"
         print(
-            f"{site} publication rejected: HTTP {error.code}; response type {response_type}.",
+            f"{site} publication rejected: HTTP {error.code}; response type {response_type}; {evidence}.",
             file=sys.stderr,
         )
         return 1
