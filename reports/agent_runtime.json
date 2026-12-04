@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-04T13:57:42+00:00",
+  "generated_at": "2026-12-04T15:10:11+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-04T19:30:30.856371+08:00",
+    "checked_at": "2026-12-04T23:10:06.525738+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-04T19:30:29.790907+08:00",
+    "checked_at": "2026-12-04T23:10:03.991003+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -1875,8 +1875,8 @@
       "2026-12-04:evening": {
         "period": "evening",
         "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
       }
     },
     "data_incidents": {
@@ -3659,6 +3659,18 @@
         "status": "waiting_primary_or_active_run",
         "verified_at": "2026-12-04T14:14:10.655276+08:00",
         "report_updated_at": "2026-12-04 12:46:03",
+        "reason": "current data requires silent refresh; no delivery receipt is created"
+      },
+      "2026-12-04:evening": {
+        "period": "evening",
+        "attempts": [
+          {
+            "at": "2026-12-04T23:09:54.604559+08:00",
+            "guard_run_id": "47361608710",
+            "state": "dispatch_accepted"
+          }
+        ],
+        "status": "awaiting_verification",
         "reason": "current data requires silent refresh; no delivery receipt is created"
       }
     },
