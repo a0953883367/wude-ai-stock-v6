@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05 04:03:34",
+  "updated_at": "2026-12-05 04:46:17",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -4362,7 +4362,8 @@
           "observed_sessions": [
             "2026-12-03",
             "2026-12-03",
-            "2026-12-03"
+            "2026-12-03",
+            "2026-12-04"
           ],
           "outcomes": {
             "1": {
@@ -4386,26 +4387,129 @@
           },
           "status": "tracking",
           "quarantine_reason": null
+        },
+        {
+          "cohort_id": "US:2026-12-04:SPXS",
+          "market": "US",
+          "signal_session_date": "2026-12-04",
+          "inverse_symbol": "SPXS",
+          "inverse_name": "Direxion Daily S&P 500 Bear 3X",
+          "daily_target": -3,
+          "bear_score": 90.4,
+          "evidence": {
+            "coverage": 64,
+            "negative_breadth_pct": 89.1,
+            "median_change_pct": -3.45,
+            "breakdown_pct": 0.0
+          },
+          "signal_close": 27.739999771118164,
+          "entry_open": null,
+          "observed_sessions": [],
+          "outcomes": {},
+          "status": "pending_entry",
+          "quarantine_reason": null
+        },
+        {
+          "cohort_id": "US:2026-12-04:SQQQ",
+          "market": "US",
+          "signal_session_date": "2026-12-04",
+          "inverse_symbol": "SQQQ",
+          "inverse_name": "ProShares UltraPro Short QQQ",
+          "daily_target": -3,
+          "bear_score": 77.9,
+          "evidence": {
+            "coverage": 6,
+            "negative_breadth_pct": 83.3,
+            "median_change_pct": -2.67,
+            "breakdown_pct": 0.0
+          },
+          "signal_close": 44.779998779296875,
+          "entry_open": null,
+          "observed_sessions": [],
+          "outcomes": {},
+          "status": "pending_entry",
+          "quarantine_reason": null
+        },
+        {
+          "cohort_id": "US:2026-12-04:SOXS",
+          "market": "US",
+          "signal_session_date": "2026-12-04",
+          "inverse_symbol": "SOXS",
+          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
+          "daily_target": -3,
+          "bear_score": 100.0,
+          "evidence": {
+            "coverage": 41,
+            "negative_breadth_pct": 97.6,
+            "median_change_pct": -6.27,
+            "breakdown_pct": 0.0
+          },
+          "signal_close": 46.3849983215332,
+          "entry_open": null,
+          "observed_sessions": [],
+          "outcomes": {},
+          "status": "pending_entry",
+          "quarantine_reason": null
+        },
+        {
+          "cohort_id": "US:2026-12-04:TECS",
+          "market": "US",
+          "signal_session_date": "2026-12-04",
+          "inverse_symbol": "TECS",
+          "inverse_name": "Direxion Daily Technology Bear 3X",
+          "daily_target": -3,
+          "bear_score": 94.1,
+          "evidence": {
+            "coverage": 65,
+            "negative_breadth_pct": 87.7,
+            "median_change_pct": -3.73,
+            "breakdown_pct": 4.6
+          },
+          "signal_close": 77.05999755859375,
+          "entry_open": null,
+          "observed_sessions": [],
+          "outcomes": {},
+          "status": "pending_entry",
+          "quarantine_reason": null
         }
       ],
       "current_candidates": [
+        {
+          "group": "us_semiconductor",
+          "inverse_symbol": "SOXS",
+          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
+          "daily_target": -3,
+          "bear_score": 100.0,
+          "status": "confirmed",
+          "constituent_count": 41,
+          "evidence": {
+            "coverage": 41,
+            "negative_breadth_pct": 97.6,
+            "median_change_pct": -6.27,
+            "breakdown_pct": 0.0
+          },
+          "product_session_change_pct": 3.58,
+          "product_opening_gap_pct": 15.29,
+          "product_volume_ratio_20d": 1.01,
+          "no_chase": false
+        },
         {
           "group": "us_technology",
           "inverse_symbol": "TECS",
           "inverse_name": "Direxion Daily Technology Bear 3X",
           "daily_target": -3,
-          "bear_score": 12.2,
-          "status": "waiting",
+          "bear_score": 94.1,
+          "status": "confirmed",
           "constituent_count": 65,
           "evidence": {
             "coverage": 65,
-            "negative_breadth_pct": 21.5,
-            "median_change_pct": 1.39,
-            "breakdown_pct": 1.5
+            "negative_breadth_pct": 87.7,
+            "median_change_pct": -3.73,
+            "breakdown_pct": 4.6
           },
-          "product_session_change_pct": -5.42,
-          "product_opening_gap_pct": 0.01,
-          "product_volume_ratio_20d": 1.27,
+          "product_session_change_pct": 2.84,
+          "product_opening_gap_pct": 8.63,
+          "product_volume_ratio_20d": 0.73,
           "no_chase": false
         },
         {
@@ -4413,18 +4517,37 @@
           "inverse_symbol": "SPXS",
           "inverse_name": "Direxion Daily S&P 500 Bear 3X",
           "daily_target": -3,
-          "bear_score": 7.7,
-          "status": "waiting",
+          "bear_score": 90.4,
+          "status": "confirmed",
           "constituent_count": 64,
           "evidence": {
             "coverage": 64,
-            "negative_breadth_pct": 14.1,
-            "median_change_pct": 1.65,
+            "negative_breadth_pct": 89.1,
+            "median_change_pct": -3.45,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": -2.39,
-          "product_opening_gap_pct": 2.41,
-          "product_volume_ratio_20d": 0.62,
+          "product_session_change_pct": 2.48,
+          "product_opening_gap_pct": 2.15,
+          "product_volume_ratio_20d": 0.79,
+          "no_chase": false
+        },
+        {
+          "group": "us_nasdaq",
+          "inverse_symbol": "SQQQ",
+          "inverse_name": "ProShares UltraPro Short QQQ",
+          "daily_target": -3,
+          "bear_score": 77.9,
+          "status": "confirmed",
+          "constituent_count": 6,
+          "evidence": {
+            "coverage": 6,
+            "negative_breadth_pct": 83.3,
+            "median_change_pct": -2.67,
+            "breakdown_pct": 0.0
+          },
+          "product_session_change_pct": 2.74,
+          "product_opening_gap_pct": 5.28,
+          "product_volume_ratio_20d": 0.89,
           "no_chase": false
         },
         {
@@ -4432,37 +4555,18 @@
           "inverse_symbol": "SDP",
           "inverse_name": "ProShares UltraShort Utilities",
           "daily_target": -2,
-          "bear_score": 6.9,
+          "bear_score": 52.7,
           "status": "waiting",
           "constituent_count": 8,
           "evidence": {
             "coverage": 8,
-            "negative_breadth_pct": 12.5,
-            "median_change_pct": 0.03,
+            "negative_breadth_pct": 87.5,
+            "median_change_pct": -0.39,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": -0.18,
-          "product_opening_gap_pct": -0.45,
-          "product_volume_ratio_20d": 2.19,
-          "no_chase": false
-        },
-        {
-          "group": "us_semiconductor",
-          "inverse_symbol": "SOXS",
-          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
-          "daily_target": -3,
-          "bear_score": 4.0,
-          "status": "waiting",
-          "constituent_count": 41,
-          "evidence": {
-            "coverage": 41,
-            "negative_breadth_pct": 7.3,
-            "median_change_pct": 4.4,
-            "breakdown_pct": 0.0
-          },
-          "product_session_change_pct": -11.53,
-          "product_opening_gap_pct": -1.68,
-          "product_volume_ratio_20d": 1.26,
+          "product_session_change_pct": 2.01,
+          "product_opening_gap_pct": -0.64,
+          "product_volume_ratio_20d": 0.19,
           "no_chase": false
         },
         {
@@ -4477,9 +4581,9 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": -1.46,
-          "product_opening_gap_pct": 0.92,
-          "product_volume_ratio_20d": 0.64,
+          "product_session_change_pct": -0.56,
+          "product_opening_gap_pct": -0.19,
+          "product_volume_ratio_20d": 0.89,
           "no_chase": false
         },
         {
@@ -4494,28 +4598,9 @@
             "coverage": 2,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": 0.0,
-          "product_opening_gap_pct": 2.41,
-          "product_volume_ratio_20d": 0.75,
-          "no_chase": false
-        },
-        {
-          "group": "us_nasdaq",
-          "inverse_symbol": "SQQQ",
-          "inverse_name": "ProShares UltraPro Short QQQ",
-          "daily_target": -3,
-          "bear_score": 0.0,
-          "status": "waiting",
-          "constituent_count": 6,
-          "evidence": {
-            "coverage": 6,
-            "negative_breadth_pct": 0.0,
-            "median_change_pct": 1.03,
-            "breakdown_pct": 0.0
-          },
-          "product_session_change_pct": -3.94,
-          "product_opening_gap_pct": 1.29,
-          "product_volume_ratio_20d": 0.89,
+          "product_session_change_pct": 0.27,
+          "product_opening_gap_pct": -0.34,
+          "product_volume_ratio_20d": 1.16,
           "no_chase": false
         },
         {
@@ -4530,9 +4615,9 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": -1.47,
-          "product_opening_gap_pct": 0.85,
-          "product_volume_ratio_20d": 0.54,
+          "product_session_change_pct": -1.36,
+          "product_opening_gap_pct": -2.18,
+          "product_volume_ratio_20d": 0.55,
           "no_chase": false
         }
       ],
