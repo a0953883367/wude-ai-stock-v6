@@ -112,15 +112,18 @@ def test_report_publish_rebases_and_retries_when_another_guard_pushes():
     text = WORKFLOW.read_text(encoding="utf-8")
     guard = (WORKFLOW.parent / "system-guard.yml").read_text(encoding="utf-8")
 
-    for workflow in (text, guard):
+    guard_publish = (WORKFLOW.parent.parent.parent / "tools/push_system_guard_state.sh").read_text(encoding="utf-8")
+    assert guard.count("bash tools/push_system_guard_state.sh") == 2
+
+    for workflow in (text, guard_publish):
         assert "for attempt in 1 2 3" in workflow
         assert "git fetch origin main" in workflow
         assert "git rebase" in workflow and "origin/main" in workflow
         assert "git push origin HEAD:main" in workflow
     # The persisted recovery reservation must never be silently overwritten by
     # a conflict-resolution preference: fail closed before external dispatch.
-    assert "git rebase origin/main" in guard
-    assert "git rebase -X theirs" not in guard
+    assert "git rebase origin/main" in guard_publish
+    assert "git rebase -X theirs" not in guard_publish
 
 
 def test_history_archive_phase2_only_removes_verified_duplicate_source() -> None:

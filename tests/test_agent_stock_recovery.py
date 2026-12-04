@@ -144,7 +144,8 @@ def test_workflow_persists_reservation_before_dispatch_and_reuses_guard():
     assert 'gh workflow run stock-briefing.yml' not in workflow
     assert 'actions: write' in workflow
     assert 'reports/agent_recovery.json' in workflow
-    assert 'if: ${{ always() }}' in workflow
+    assert 'id: publish_reservation' in workflow
+    assert "if: ${{ always() && steps.publish_reservation.outcome == 'success' }}" in workflow
 
 
 def test_only_reserving_workflow_may_execute_the_action(tmp_path):
