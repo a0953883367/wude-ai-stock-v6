@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04 23:12:01",
+  "updated_at": "2026-12-05 01:55:41",
   "status": "ready",
   "mode": "private_forward_unit_learning_with_public_summary",
   "summary": {
@@ -8,10 +8,10 @@
     "dedicated_ledger_units": 11,
     "cohort_streams": 44,
     "active_shadow_trust_streams": 16,
-    "inserted_rows_this_run": 2112,
+    "inserted_rows_this_run": 0,
     "frozen_rows": 245410,
-    "matured_rows": 235740,
-    "pending_rows": 9670
+    "matured_rows": 235741,
+    "pending_rows": 9669
   },
   "policy": {
     "point_in_time_only": true,
@@ -1199,17 +1199,17 @@
           "reason": "資料品質只學來源可靠度，不拿股價漲跌當答案，也不自動改分",
           "updated_at": "2026-12-04 23:12:01",
           "metrics": {
-            "matured_rows": 1880,
-            "scored_samples": 1880,
+            "matured_rows": 1881,
+            "scored_samples": 1881,
             "session_count": 57,
             "direction_hit_pct": null,
             "holdout_hit_pct": null,
-            "holdout_samples": 362,
+            "holdout_samples": 363,
             "average_return_pct": null,
-            "average_strength": 63.86,
+            "average_strength": 63.85,
             "average_confidence": 100.0,
             "latest_session": "2026-12-03",
-            "source_reliability_pct": 94.2
+            "source_reliability_pct": 94.15
           }
         },
         "US_STOCK": {
@@ -2837,26 +2837,5 @@
       }
     }
   ],
-  "pending_notifications": [
-    {
-      "id": "unit-trust:macro_regime:TW_ETF:2026-12-03:rolled_back",
-      "event": "rolled_back",
-      "message": "🧠 模型成長｜大盤／總經狀態／TW_ETF 自動退版影子信任權重：1.07 → 1.15。正式V6未變更。"
-    },
-    {
-      "id": "unit-trust:technical_kline:TW_ETF:2026-12-03:rolled_back",
-      "event": "rolled_back",
-      "message": "🧠 模型成長｜技術趨勢／K線／頭肩／TW_ETF 自動退版影子信任權重：1.12 → 1.00。正式V6未變更。"
-    },
-    {
-      "id": "unit-trust:central_decision:TW_ETF:2026-12-03:rolled_back",
-      "event": "rolled_back",
-      "message": "🧠 模型成長｜中央AI決策中樞／TW_ETF 自動退版影子信任權重：1.07 → 1.12。正式V6未變更。"
-    },
-    {
-      "id": "unit-trust:central_decision:TW_STOCK:2026-12-03:rolled_back",
-      "event": "rolled_back",
-      "message": "🧠 模型成長｜中央AI決策中樞／TW_STOCK 自動退版影子信任權重：1.06 → 1.12。正式V6未變更。"
-    }
-  ]
+  "pending_notifications": []
 }
