@@ -27,18 +27,21 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install guard runtime dependency
+        id: dependencies
         run: python -m pip install "requests>=2.32,<3"
       - name: Republish searchable friend snapshot without fetching prices
+        id: friend_publish
         env:
           FRIEND_SITE_URL: ${{ secrets.FRIEND_SITE_URL }}
           FRIEND_SITE_BYPASS_TOKEN: ${{ secrets.FRIEND_SITE_BYPASS_TOKEN }}
-        run: python tools/publish_friend_data.py
+        run: python tools/probe_site_publication.py friend
       - name: Republish latest completed snapshot without fetching prices
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
           OWNER_SITE_BYPASS_TOKEN: ${{ secrets.OWNER_SITE_BYPASS_TOKEN }}
-        run: python tools/publish_owner_data.py
+        run: python tools/probe_site_publication.py owner
       - name: Record successful owner sync without changing reports
-        run: python system_guard.py --friend-publish unknown --owner-publish success --state-change-only
+        run: python system_guard.py --friend-publish success --owner-publish success --state-change-only
       - name: Commit guard recovery status
         shell: bash
         run: |
