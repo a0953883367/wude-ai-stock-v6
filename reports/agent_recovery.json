@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-04T23:10:03.991003+08:00",
+  "checked_at": "2026-12-05T04:44:20.703486+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -1815,9 +1815,33 @@
       "attempts": [],
       "status": "expired",
       "reason": "no valid receipt; expired reports must not be sent"
+    },
+    "2026-12-05:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-05:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-05:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-05:morning",
+      "period": "morning",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -1829,7 +1853,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-04 18:58:02",
+        "updated_at": "2026-12-05 04:03:34",
         "error": null
       }
     },
@@ -3628,6 +3652,18 @@
       ],
       "status": "awaiting_verification",
       "reason": "current data requires silent refresh; no delivery receipt is created"
+    },
+    "2026-12-05:morning": {
+      "period": "morning",
+      "attempts": [
+        {
+          "at": "2026-12-05T04:44:20.703486+08:00",
+          "guard_run_id": "47421501997",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
   "permission_probe": {
@@ -3649,15 +3685,14 @@
   ],
   "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
-    "status": "verified_current",
-    "reason": "immutable_eligible_snapshot_matches_official_session",
+    "status": "blocked_evidence",
+    "reason": "source_session_not_closed",
     "needs_silent_refresh": false,
-    "verified_recovered": true,
+    "verified_recovered": false,
     "last_source_session_date": "2026-12-03",
-    "latest_official_session_date": "2026-12-03",
+    "latest_official_session_date": "2026-12-04",
     "historical_backfill_allowed": false,
-    "snapshot_id": "US:2026-12-03",
-    "captured_at": "2026-12-04 05:09:40"
+    "next_session_date": null
   },
   "capabilities": {
     "actions_read_confirmed": true,
