@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-04T01:16:53+00:00",
+  "generated_at": "2026-12-04T06:14:23+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-03T23:01:23.182558+08:00",
+    "checked_at": "2026-12-04T14:14:20.028177+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-03T23:01:20.485492+08:00",
+    "checked_at": "2026-12-04T14:14:19.100170+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -1859,6 +1859,24 @@
         "attempts": [],
         "status": "generated_suppressed",
         "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
+      },
+      "2026-12-04:morning": {
+        "period": "morning",
+        "attempts": [],
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
+      },
+      "2026-12-04:noon": {
+        "period": "noon",
+        "attempts": [],
+        "status": "generated_suppressed",
+        "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
+      },
+      "2026-12-04:evening": {
+        "period": "evening",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
       }
     },
     "data_incidents": {
@@ -3634,6 +3652,13 @@
         ],
         "status": "awaiting_verification",
         "reason": "current data requires silent refresh; no delivery receipt is created"
+      },
+      "2026-12-04:noon": {
+        "period": "noon",
+        "attempts": [],
+        "status": "verified_fresh",
+        "verified_at": "2026-12-04T14:14:10.655276+08:00",
+        "report_updated_at": "2026-12-04 12:46:03"
       }
     },
     "us_direction_verification": {
@@ -3641,11 +3666,11 @@
       "reason": "immutable_eligible_snapshot_matches_official_session",
       "needs_silent_refresh": false,
       "verified_recovered": true,
-      "last_source_session_date": "2026-12-02",
-      "latest_official_session_date": "2026-12-02",
+      "last_source_session_date": "2026-12-03",
+      "latest_official_session_date": "2026-12-03",
       "historical_backfill_allowed": false,
-      "snapshot_id": "US:2026-12-02",
-      "captured_at": "2026-12-03 11:01:24"
+      "snapshot_id": "US:2026-12-03",
+      "captured_at": "2026-12-04 05:09:40"
     },
     "blockers": [
       "一般程式自動修復尚未接通；此執行器不能生成或合併未測試程式"
@@ -3686,7 +3711,7 @@
           "research"
         ],
         "files": 8,
-        "bytes": 198106,
+        "bytes": 198103,
         "truncated": true,
         "cross_domain_reads": false
       },
