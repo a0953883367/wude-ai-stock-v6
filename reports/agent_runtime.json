@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-05T20:54:13+00:00",
+  "generated_at": "2026-12-05T22:25:41+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-05T22:35:14.821117+08:00",
+    "checked_at": "2026-12-06T06:25:37.652909+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-05T22:35:13.890138+08:00",
+    "checked_at": "2026-12-06T06:25:35.513598+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -1924,6 +1924,34 @@
           "invalid_free_us_data",
           "missing_fixed_generation"
         ]
+      },
+      "2026-12-06:morning": {
+        "period": "morning",
+        "attempts": [
+          {
+            "at": "2026-12-06T06:25:27.870876+08:00",
+            "guard_run_id": "47576740243",
+            "state": "dispatch_accepted"
+          }
+        ],
+        "status": "awaiting_verification",
+        "diagnosis": [
+          "invalid_free_us_data",
+          "missing_fixed_generation"
+        ],
+        "reason": "retry missing fixed report generation inside protected window; Telegram disabled"
+      },
+      "2026-12-06:noon": {
+        "period": "noon",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
+      },
+      "2026-12-06:evening": {
+        "period": "evening",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
       }
     },
     "data_incidents": {
@@ -3745,6 +3773,12 @@
         "reason": "current data requires silent refresh; no delivery receipt is created",
         "verified_at": "2026-12-05T22:35:05.820262+08:00",
         "report_updated_at": "2026-12-05 21:18:09"
+      },
+      "2026-12-06:morning": {
+        "period": "morning",
+        "attempts": [],
+        "status": "waiting_primary_or_active_run",
+        "reason": "current data requires silent refresh; no delivery receipt is created"
       }
     },
     "us_direction_verification": {
