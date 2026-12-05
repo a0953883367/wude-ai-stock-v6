@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-05T08:05:56+00:00",
+  "generated_at": "2026-12-05T13:16:38+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-05T12:33:39.701683+08:00",
+    "checked_at": "2026-12-05T21:16:34.034340+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-05T12:33:37.593520+08:00",
+    "checked_at": "2026-12-05T21:16:31.877236+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -1902,8 +1902,8 @@
             "state": "dispatch_accepted"
           }
         ],
-        "status": "awaiting_verification",
-        "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+        "status": "generated_suppressed",
+        "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable",
         "diagnosis": [
           "invalid_free_us_data",
           "missing_fixed_generation"
@@ -1911,9 +1911,19 @@
       },
       "2026-12-05:evening": {
         "period": "evening",
-        "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "attempts": [
+          {
+            "at": "2026-12-05T21:16:24.538527+08:00",
+            "guard_run_id": "47524032753",
+            "state": "dispatch_accepted"
+          }
+        ],
+        "status": "awaiting_verification",
+        "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+        "diagnosis": [
+          "invalid_free_us_data",
+          "missing_fixed_generation"
+        ]
       }
     },
     "data_incidents": {
@@ -3724,6 +3734,12 @@
       },
       "2026-12-05:noon": {
         "period": "noon",
+        "attempts": [],
+        "status": "waiting_primary_or_active_run",
+        "reason": "current data requires silent refresh; no delivery receipt is created"
+      },
+      "2026-12-05:evening": {
+        "period": "evening",
         "attempts": [],
         "status": "waiting_primary_or_active_run",
         "reason": "current data requires silent refresh; no delivery receipt is created"
