@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-05T11:38:18.723266+08:00",
+  "checked_at": "2026-12-05T12:33:30.530484+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -1833,9 +1833,19 @@
     },
     "2026-12-05:noon": {
       "period": "noon",
-      "attempts": [],
-      "status": "waiting_window",
-      "reason": "primary delivery grace / future period"
+      "attempts": [
+        {
+          "at": "2026-12-05T12:33:30.530484+08:00",
+          "guard_run_id": "47479229350",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+      "diagnosis": [
+        "invalid_free_us_data",
+        "missing_fixed_generation"
+      ]
     },
     "2026-12-05:evening": {
       "period": "evening",
@@ -1844,7 +1854,12 @@
       "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-05:noon",
+      "period": "noon"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -3665,6 +3680,12 @@
           "state": "dispatch_accepted"
         }
       ],
+      "status": "waiting_primary_or_active_run",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
+    },
+    "2026-12-05:noon": {
+      "period": "noon",
+      "attempts": [],
       "status": "waiting_primary_or_active_run",
       "reason": "current data requires silent refresh; no delivery receipt is created"
     }
