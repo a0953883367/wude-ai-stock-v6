@@ -1,6 +1,6 @@
 {
   "schema": "wude.corporate_actions_shadow.v1",
-  "generated_at": "2026-12-05T02:54:35.077000+00:00",
+  "generated_at": "2026-12-05T23:45:49.425630+00:00",
   "status": "warning",
   "summary": {
     "tracked_total": 380,
@@ -10,7 +10,7 @@
     "officially_matched_stocks": 312,
     "officially_matched_etfs": 67,
     "unmatched": 1,
-    "event_count": 2,
+    "event_count": 1,
     "warning_count": 1,
     "critical_count": 0,
     "source_failure_count": 0,
@@ -31,22 +31,9 @@
       "entity_id": "TW-ISSUE-TWSE-0053",
       "source": "twse_securities",
       "asset_type": "ETF",
-      "consecutive_observations": 3,
+      "consecutive_observations": 4,
       "action": "停止把缺值冒充今日價格並等待人工核對；不得把ETF缺值當成清算，不得刪除歷史資料",
       "event_id": "d9c788a16df2f5c920e3",
-      "requires_manual_approval": true
-    },
-    {
-      "type": "TRADING_RESUMED",
-      "label": "恢復交易",
-      "level": "info",
-      "symbol": "INVZ",
-      "asset_type": "STOCK",
-      "source": "nasdaq_halts",
-      "source_date": "12/03/2026",
-      "headline": "INVZ",
-      "action": "只解除影子暫停標記；下一個有效交易日重新抓取，不回填不存在的成交價",
-      "event_id": "2fdbadab8729eeeef4a6",
       "requires_manual_approval": true
     }
   ],
@@ -70,7 +57,7 @@
     "sec_registry": {
       "ok": false,
       "record_count": 0,
-      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 88.6 days exceeds 7"
+      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 89.5 days exceeds 7"
     },
     "twse_securities": {
       "ok": true,
@@ -116,20 +103,20 @@
     },
     "twse_announcements": {
       "ok": true,
-      "record_count": 124,
-      "event_count": 5,
+      "record_count": 1,
+      "event_count": 0,
       "error": ""
     },
     "tpex_announcements": {
       "ok": true,
-      "record_count": 43,
-      "event_count": 1,
+      "record_count": 53,
+      "event_count": 0,
       "error": ""
     },
     "nasdaq_halts": {
       "ok": true,
-      "record_count": 123,
-      "event_count": 123,
+      "record_count": 12,
+      "event_count": 12,
       "error": ""
     }
   },
