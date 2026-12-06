@@ -1,44 +1,44 @@
 {
   "schema": "wude.weekly_shadow_coach.v1",
-  "generated_at": "2026-11-29T00:12:23.409073+00:00",
+  "generated_at": "2026-12-06T00:45:17.557749+00:00",
   "status": "ok",
   "mode": "openai",
   "source": {
-    "report_updated_at": "2026-11-29 06:55:57",
-    "trading_days_collected": 70,
+    "report_updated_at": "2026-12-06 06:26:45",
+    "trading_days_collected": 75,
     "promotion_review_days": 60,
-    "raw_error_rows": 9568,
-    "independent_events": 1844,
-    "duplicate_rows_collapsed": 7724,
+    "raw_error_rows": 10128,
+    "independent_events": 1970,
+    "duplicate_rows_collapsed": 8158,
     "cause_counts": {
-      "etf_model_separation": 183,
-      "missed_strength_rotation": 339,
-      "event_gap_risk": 193,
-      "direction_calibration": 1123,
-      "intraday_reversal": 6
+      "etf_model_separation": 199,
+      "missed_strength_rotation": 379,
+      "event_gap_risk": 187,
+      "direction_calibration": 1154,
+      "intraday_reversal": 51
     },
     "signal_health": {
       "TW_STOCK": {
         "label": "台股個股",
-        "direction_samples": 3800,
-        "trade_signal_samples": 47,
+        "direction_samples": 3959,
+        "trade_signal_samples": 49,
         "status": "collecting_trade_outcomes",
-        "detail": "已有 47 筆完整交易訊號結果，繼續前向驗證。",
+        "detail": "已有 49 筆完整交易訊號結果，繼續前向驗證。",
         "requires_diagnostic": false,
         "trade_signal_diagnostics": {
           "contract_version": 2,
           "diagnosis": "healthy_triggered",
-          "qualified_setups": 64,
-          "evaluated_setups": 64,
-          "triggered_setups": 47,
+          "qualified_setups": 70,
+          "evaluated_setups": 70,
+          "triggered_setups": 49,
           "pending_setups": 0,
-          "untouched_entry_zones": 17,
-          "source_ineligible_rows": 7927,
-          "guard_blocked_rows": 3892,
+          "untouched_entry_zones": 21,
+          "source_ineligible_rows": 8366,
+          "guard_blocked_rows": 4042,
           "data_contract_errors": 0,
           "evaluation_status_counts": {
-            "entry_zone_not_touched": 17,
-            "completed_session_zone_touch": 47
+            "entry_zone_not_touched": 21,
+            "completed_session_zone_touch": 49
           },
           "affects_formal_v6": false,
           "places_orders": false
@@ -59,7 +59,7 @@
           "triggered_setups": 0,
           "pending_setups": 0,
           "untouched_entry_zones": 0,
-          "source_ineligible_rows": 2,
+          "source_ineligible_rows": 3,
           "guard_blocked_rows": 1,
           "data_contract_errors": 0,
           "evaluation_status_counts": {},
@@ -69,7 +69,7 @@
       },
       "US_STOCK": {
         "label": "美股個股",
-        "direction_samples": 517,
+        "direction_samples": 553,
         "trade_signal_samples": 9,
         "status": "collecting_trade_outcomes",
         "detail": "已有 9 筆完整交易訊號結果，繼續前向驗證。",
@@ -77,16 +77,16 @@
         "trade_signal_diagnostics": {
           "contract_version": 2,
           "diagnosis": "healthy_triggered",
-          "qualified_setups": 19,
-          "evaluated_setups": 18,
+          "qualified_setups": 20,
+          "evaluated_setups": 19,
           "triggered_setups": 9,
           "pending_setups": 1,
-          "untouched_entry_zones": 9,
-          "source_ineligible_rows": 1021,
+          "untouched_entry_zones": 10,
+          "source_ineligible_rows": 1120,
           "guard_blocked_rows": 160,
           "data_contract_errors": 0,
           "evaluation_status_counts": {
-            "entry_zone_not_touched": 9,
+            "entry_zone_not_touched": 10,
             "completed_session_zone_touch": 9
           },
           "affects_formal_v6": false,
@@ -95,10 +95,10 @@
       },
       "US_ETF": {
         "label": "美國ETF",
-        "direction_samples": 385,
+        "direction_samples": 426,
         "trade_signal_samples": 0,
         "status": "waiting_for_entry_zone",
-        "detail": "已有 385 筆方向結果；1 筆合格買點中已檢查 1 筆，1 筆價格尚未進入買進區，另有 0 筆等待結算。這是正常等待，不是缺資料。",
+        "detail": "已有 426 筆方向結果；1 筆合格買點中已檢查 1 筆，1 筆價格尚未進入買進區，另有 0 筆等待結算。這是正常等待，不是缺資料。",
         "requires_diagnostic": false,
         "trade_signal_diagnostics": {
           "contract_version": 2,
@@ -108,7 +108,7 @@
           "triggered_setups": 0,
           "pending_setups": 0,
           "untouched_entry_zones": 1,
-          "source_ineligible_rows": 1039,
+          "source_ineligible_rows": 1139,
           "guard_blocked_rows": 187,
           "data_contract_errors": 0,
           "evaluation_status_counts": {
@@ -194,6 +194,56 @@
         "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
       },
       {
+        "event_id": "TW:8996.TW:2026-11-25:2026-12-03",
+        "market": "TW",
+        "symbol": "8996.TW",
+        "cohort": "TW_STOCK",
+        "source_start_date": "2026-11-25",
+        "evaluated_end_date": "2026-12-03",
+        "row_count": 5,
+        "horizons": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "predicted_directions": [
+          "DOWN",
+          "UP"
+        ],
+        "worst_directional_return_pct": -54.023,
+        "largest_actual_move_pct": 54.023,
+        "primary_cause": "missed_strength_rotation",
+        "cause_label": "漏抓強勢／族群輪動",
+        "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
+        "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
+      },
+      {
+        "event_id": "TW:2313.TW:2026-11-18:2026-12-03",
+        "market": "TW",
+        "symbol": "2313.TW",
+        "cohort": "TW_STOCK",
+        "source_start_date": "2026-11-18",
+        "evaluated_end_date": "2026-12-03",
+        "row_count": 12,
+        "horizons": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "predicted_directions": [
+          "DOWN",
+          "UP"
+        ],
+        "worst_directional_return_pct": -53.9216,
+        "largest_actual_move_pct": 53.9216,
+        "primary_cause": "missed_strength_rotation",
+        "cause_label": "漏抓強勢／族群輪動",
+        "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
+        "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
+      },
+      {
         "event_id": "US:APH:2026-08-31:2026-09-09",
         "market": "US",
         "symbol": "APH",
@@ -243,6 +293,30 @@
         "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
       },
       {
+        "event_id": "TW:6213.TW:2026-11-25:2026-12-03",
+        "market": "TW",
+        "symbol": "6213.TW",
+        "cohort": "TW_STOCK",
+        "source_start_date": "2026-11-25",
+        "evaluated_end_date": "2026-12-03",
+        "row_count": 7,
+        "horizons": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "predicted_directions": [
+          "DOWN"
+        ],
+        "worst_directional_return_pct": -45.3846,
+        "largest_actual_move_pct": 45.3846,
+        "primary_cause": "missed_strength_rotation",
+        "cause_label": "漏抓強勢／族群輪動",
+        "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
+        "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
+      },
+      {
         "event_id": "US:LITE:2026-10-29:2026-11-05",
         "market": "US",
         "symbol": "LITE",
@@ -265,6 +339,30 @@
         "cause_label": "突發事件／跳空風險",
         "diagnosis": "出現異常幅度或隔夜跳空，普通量價模型不應把它當成一般方向錯誤。",
         "learning_action": "建立事件風險影子防護；只使用預測當時已有的新聞與盤前異常資料，必要時降信心或棄權。"
+      },
+      {
+        "event_id": "TW:3491.TWO:2026-11-19:2026-12-03",
+        "market": "TW",
+        "symbol": "3491.TWO",
+        "cohort": "TW_STOCK",
+        "source_start_date": "2026-11-19",
+        "evaluated_end_date": "2026-12-03",
+        "row_count": 10,
+        "horizons": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "predicted_directions": [
+          "DOWN"
+        ],
+        "worst_directional_return_pct": -43.0279,
+        "largest_actual_move_pct": 43.0279,
+        "primary_cause": "missed_strength_rotation",
+        "cause_label": "漏抓強勢／族群輪動",
+        "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
+        "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
       },
       {
         "event_id": "TW:3661.TW:2026-11-03:2026-11-13",
@@ -291,13 +389,13 @@
         "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
       },
       {
-        "event_id": "US:MOD:2026-11-06:2026-11-13",
-        "market": "US",
-        "symbol": "MOD",
-        "cohort": "US_STOCK",
-        "source_start_date": "2026-11-06",
-        "evaluated_end_date": "2026-11-13",
-        "row_count": 4,
+        "event_id": "TW:3037.TW:2026-11-19:2026-12-03",
+        "market": "TW",
+        "symbol": "3037.TW",
+        "cohort": "TW_STOCK",
+        "source_start_date": "2026-11-19",
+        "evaluated_end_date": "2026-12-03",
+        "row_count": 10,
         "horizons": [
           1,
           2,
@@ -307,138 +405,41 @@
         "predicted_directions": [
           "DOWN"
         ],
-        "worst_directional_return_pct": -40.6532,
-        "largest_actual_move_pct": 40.6532,
+        "worst_directional_return_pct": -41.1966,
+        "largest_actual_move_pct": 41.1966,
         "primary_cause": "missed_strength_rotation",
         "cause_label": "漏抓強勢／族群輪動",
         "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
         "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
-      },
-      {
-        "event_id": "TW:3693.TWO:2026-11-03:2026-11-13",
-        "market": "TW",
-        "symbol": "3693.TWO",
-        "cohort": "TW_STOCK",
-        "source_start_date": "2026-11-03",
-        "evaluated_end_date": "2026-11-13",
-        "row_count": 9,
-        "horizons": [
-          1,
-          2,
-          3,
-          5
-        ],
-        "predicted_directions": [
-          "DOWN"
-        ],
-        "worst_directional_return_pct": -39.961,
-        "largest_actual_move_pct": 39.961,
-        "primary_cause": "missed_strength_rotation",
-        "cause_label": "漏抓強勢／族群輪動",
-        "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
-        "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
-      },
-      {
-        "event_id": "TW:3693.TWO:2026-11-13:2026-11-20",
-        "market": "TW",
-        "symbol": "3693.TWO",
-        "cohort": "TW_STOCK",
-        "source_start_date": "2026-11-13",
-        "evaluated_end_date": "2026-11-20",
-        "row_count": 4,
-        "horizons": [
-          1,
-          2,
-          3,
-          5
-        ],
-        "predicted_directions": [
-          "UP"
-        ],
-        "worst_directional_return_pct": -39.4847,
-        "largest_actual_move_pct": 39.4847,
-        "primary_cause": "event_gap_risk",
-        "cause_label": "突發事件／跳空風險",
-        "diagnosis": "出現異常幅度或隔夜跳空，普通量價模型不應把它當成一般方向錯誤。",
-        "learning_action": "建立事件風險影子防護；只使用預測當時已有的新聞與盤前異常資料，必要時降信心或棄權。"
-      },
-      {
-        "event_id": "TW:3443.TW:2026-11-03:2026-11-13",
-        "market": "TW",
-        "symbol": "3443.TW",
-        "cohort": "TW_STOCK",
-        "source_start_date": "2026-11-03",
-        "evaluated_end_date": "2026-11-13",
-        "row_count": 9,
-        "horizons": [
-          1,
-          2,
-          3,
-          5
-        ],
-        "predicted_directions": [
-          "DOWN"
-        ],
-        "worst_directional_return_pct": -38.7591,
-        "largest_actual_move_pct": 38.7591,
-        "primary_cause": "missed_strength_rotation",
-        "cause_label": "漏抓強勢／族群輪動",
-        "diagnosis": "模型維持看跌，但股票其後明顯轉強，需檢查量能、突破及族群共振是否反轉。",
-        "learning_action": "建立強勢反轉影子候選；比較量能、攻擊量、突破與族群廣度，禁止事後把贏家塞回排名。"
-      },
-      {
-        "event_id": "TW:7415.TWO:2026-11-05:2026-11-18",
-        "market": "TW",
-        "symbol": "7415.TWO",
-        "cohort": "TW_STOCK",
-        "source_start_date": "2026-11-05",
-        "evaluated_end_date": "2026-11-18",
-        "row_count": 12,
-        "horizons": [
-          1,
-          2,
-          3,
-          5
-        ],
-        "predicted_directions": [
-          "DOWN",
-          "UP"
-        ],
-        "worst_directional_return_pct": -38.172,
-        "largest_actual_move_pct": 38.172,
-        "primary_cause": "event_gap_risk",
-        "cause_label": "突發事件／跳空風險",
-        "diagnosis": "出現異常幅度或隔夜跳空，普通量價模型不應把它當成一般方向錯誤。",
-        "learning_action": "建立事件風險影子防護；只使用預測當時已有的新聞與盤前異常資料，必要時降信心或棄權。"
       }
     ],
     "backup": {
-      "created_at": "2026-11-29 06:55:57",
+      "created_at": "2026-12-06 06:26:45",
       "verified": true,
       "table_counts": {
         "metadata": 1,
-        "market_sessions": 136,
-        "prices": 22495,
-        "predictions": 205558,
-        "model_versions": 558,
-        "portfolios": 527,
-        "portfolio_positions": 2517,
-        "source_usage": 134,
+        "market_sessions": 143,
+        "prices": 23613,
+        "predictions": 216738,
+        "model_versions": 641,
+        "portfolios": 557,
+        "portfolio_positions": 2667,
+        "source_usage": 141,
         "model_control": 20,
-        "model_control_events": 548,
-        "unit_learning_predictions": 232837,
+        "model_control_events": 614,
+        "unit_learning_predictions": 247489,
         "unit_trust_control": 44,
-        "unit_trust_events": 2420,
-        "forward_outcome_cohorts": 111,
-        "forward_outcome_candidates": 17203,
-        "forward_outcome_results": 73529
+        "unit_trust_events": 2574,
+        "forward_outcome_cohorts": 116,
+        "forward_outcome_candidates": 17980,
+        "forward_outcome_results": 78328
       }
     },
     "cloud_archive": {
       "verified": true,
-      "total": 275,
-      "uploaded": 0,
-      "verified_existing": 45,
+      "total": 293,
+      "uploaded": 1,
+      "verified_existing": 47,
       "errors": 0
     },
     "tw_signal_confirmation_shadow": {
@@ -463,68 +464,68 @@
     }
   },
   "coach": {
-    "headline": "本週重點：方向校準量最大，強勢輪動與ETF結構錯誤風險較高",
+    "headline": "本週重點：方向誤差最多，並集中檢查強勢輪動與ETF差異。",
     "root_causes": [
       {
-        "cause": "方向校準偏差",
-        "evidence_events": 1123,
-        "explanation": "方向錯誤占比最高，但目前缺少strength與期限分層，無法判定偏差來源。",
-        "shadow_experiment": "新預測按市場、資產、strength區間及1/2/3/5日追蹤命中率與最差報酬。",
-        "risk": "樣本與期限混合可能掩蓋真實差異，不改正式方向。"
+        "cause": "方向判斷與持有期可能不匹配",
+        "evidence_events": 1154,
+        "explanation": "方向類事件占比最高，但目前未提供strength與各期限分層結果，尚不能判定門檻效果。",
+        "shadow_experiment": "以前向新預測按市場、strength區間與1/2/3/5日比較命中率及最差方向報酬。",
+        "risk": "樣本分散可能造成分層結論不穩，不能視為機率校準。"
       },
       {
         "cause": "漏抓強勢與族群輪動",
-        "evidence_events": 339,
-        "explanation": "多筆看跌後明顯轉強，集中於台股個股，顯示突破與族群共振可能反應不足。",
-        "shadow_experiment": "前向記錄量能、攻擊量、突破及族群廣度，觀察看跌轉強訊號。",
-        "risk": "不可使用事後強勢股回填排名，避免前視偏差。"
+        "evidence_events": 379,
+        "explanation": "多筆台股原看跌後轉強，涉及量能、突破與族群共振，具重複性但尚未量化。",
+        "shadow_experiment": "新預測中前置記錄量能、突破、族群廣度，前向比較轉強漏判率，不回填歷史排名。",
+        "risk": "不可把事後強勢特徵當成預測時已知訊號。"
       },
       {
-        "cause": "突發事件與跳空風險",
-        "evidence_events": 193,
-        "explanation": "部分錯誤伴隨異常波動或隔夜跳空，不宜與一般量價方向錯誤混合。",
-        "shadow_experiment": "僅使用預測時已知新聞與盤前異常，測試降信心或棄權的影子結果。",
-        "risk": "新聞覆蓋不完整，不能宣稱可攔截所有事件。"
+        "cause": "ETF與個股模型未充分分離",
+        "evidence_events": 199,
+        "explanation": "SOXX、ITA等ETF出現大幅方向偏差，ETF結構差異可能使個股規則失真。",
+        "shadow_experiment": "新資料建立ETF專屬影子分組，分市場比較方向命中率與最差方向報酬。",
+        "risk": "目前TW_ETF無完整交易訊號，ETF樣本仍不足以改正式規則。"
       }
     ],
     "priority_actions": [
-      "優先接入strength、預測期限與分市場標記，先完成方向分層診斷。",
-      "建立台股個股強勢輪動影子追蹤，不回填既有排名。",
-      "補齊事件新聞與盤前異常欄位，將跳空錯誤獨立評估。"
+      "先完成方向錯誤的strength、期限與市場分層診斷。",
+      "對台股強勢反轉記錄量能、突破及族群廣度，僅作前向影子驗證。",
+      "維持ETF與個股正式規則分離，持續收集US_ETF及TW_ETF結果。"
     ],
     "data_gaps": [
-      "目前未提供strength區間與各期限命中率，方向校準仍只能列假說。",
-      "ETF成分、槓桿或反向結構欄位不足，無法細分ETF錯誤來源。",
-      "事件新聞、盤前跳空與預測時間資料未呈現，事件防護無法量化。"
+      "缺少各cohort的方向錯誤、strength與持有期限彙總。",
+      "事件跳空風險尚未按預測時點的新聞與盤前異常分層。",
+      "TW訊號確認影子目前追蹤0筆，無法驗證盤中反轉假說。"
     ],
     "confidence_notes": [
-      "共1844個獨立成熟事件，重複觀察窗已折疊7724列。",
-      "台股個股47筆、美股個股9筆完整交易訊號，仍屬前向收集期。",
-      "盤中確認影子目前0筆；intraday_reversal僅6事件，證據不足。"
+      "資料涵蓋75個交易日、1970個獨立事件；重複觀察窗已折疊。",
+      "TW_STOCK完整交易訊號49筆、US_STOCK 9筆，仍屬前向收集階段。",
+      "近期事件含事件跳空與極端波動，不能直接視為一般方向錯誤。"
     ],
     "candidate_proposals": [
       {
         "rule_id": "direction_calibration",
         "cohort": "ALL",
-        "hypothesis": "方向表現可能隨資產、strength區間與持有期限顯著變化。",
-        "measurement": "新資料按市場資產、strength 0/50/65/80/100及1/2/3/5日比較命中率與最差方向報酬。",
-        "risk_control": "只做影子分層，不計算機率校準誤差，不修改正式方向或權重。",
+        "hypothesis": "方向錯誤可能集中於特定strength區間或持有期限。",
+        "measurement": "僅用新預測，按市場資產、strength 0/50/65/80/100及1/2/3/5交易日比較命中率與最差方向報酬。",
+        "risk_control": "保持原方向；strength不是機率，不計算機率校準誤差；樣本不足則不下結論。",
         "execution_template": "direction_strength_horizon_audit_v1"
-      },
-      {
-        "rule_id": "missed_strength_rotation",
-        "cohort": "TW_STOCK",
-        "hypothesis": "量能、突破與族群廣度共振可提前識別看跌後的強勢輪動。",
-        "measurement": "以前向預測時可得欄位，追蹤看跌訊號後1/2/3/5日轉強比例與報酬。",
-        "risk_control": "僅記錄影子結果，禁止把事後贏家回填排名或形成下單指令。",
-        "execution_template": "unsupported"
       },
       {
         "rule_id": "etf_model_separation",
         "cohort": "US_ETF",
-        "hypothesis": "ETF成分與結構差異使個股方向規則在美國ETF失效。",
-        "measurement": "新資料分解ETF結構、成分暴露與方向結果，與美股個股分開比較。",
-        "risk_control": "維持ETF影子候選，不修改個股正式模型、權重或V6。",
+        "hypothesis": "ETF結構差異可能使個股規則在美國ETF失效。",
+        "measurement": "接入後按US_ETF分組，與個股分開比較方向命中率、最差方向報酬及錯誤類型。",
+        "risk_control": "只做影子評估，不修改正式V6、排名、權重或下單流程。",
+        "execution_template": "unsupported"
+      },
+      {
+        "rule_id": "missed_strength_rotation",
+        "cohort": "TW_STOCK",
+        "hypothesis": "量能、突破與族群廣度可能提前辨識原看跌後的強勢輪動。",
+        "measurement": "新預測前置記錄上述特徵，按特徵組合比較看跌後轉強比例與方向報酬。",
+        "risk_control": "禁止使用事後特徵回填；不產生個股買賣指令，樣本不足時維持觀察。",
         "execution_template": "unsupported"
       }
     ]
@@ -537,22 +538,22 @@
   "api": {
     "called": true,
     "model": "gpt-5.6-luna",
-    "response_id": "resp_097e4547f1544ca6016b0b6dda12c087d28c91b1e7384a7511",
+    "response_id": "resp_0823e6160e9c4202016b14b00ada7887d1a8621e92de4fc2f4",
     "usage": {
-      "input_tokens": 4205,
+      "input_tokens": 4223,
       "input_tokens_details": {
-        "cache_write_tokens": 4202,
+        "cache_write_tokens": 4220,
         "cache_write_tokens_details": {
           "ttl_12h_tokens": 0,
-          "ttl_30m_tokens": 4202
+          "ttl_30m_tokens": 4220
         },
         "cached_tokens": 0
       },
-      "output_tokens": 1726,
+      "output_tokens": 1687,
       "output_tokens_details": {
-        "reasoning_tokens": 779
+        "reasoning_tokens": 711
       },
-      "total_tokens": 5931
+      "total_tokens": 5910
     },
     "attempts": 1,
     "store": false
