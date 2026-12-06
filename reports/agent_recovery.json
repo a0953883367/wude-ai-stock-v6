@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-06T06:25:35.513598+08:00",
+  "checked_at": "2026-12-06T11:12:23.775675+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -1872,12 +1872,12 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
+      "status": "generated_suppressed",
       "diagnosis": [
         "invalid_free_us_data",
         "missing_fixed_generation"
       ],
-      "reason": "retry missing fixed report generation inside protected window; Telegram disabled"
+      "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
     },
     "2026-12-06:noon": {
       "period": "noon",
@@ -1904,7 +1904,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-06 03:38:55",
+        "updated_at": "2026-12-06 06:26:45",
         "error": null
       }
     },
