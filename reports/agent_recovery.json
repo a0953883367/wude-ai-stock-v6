@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-06T21:22:11.301149+08:00",
+  "checked_at": "2026-12-06T21:22:18.546786+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -1891,22 +1891,17 @@
         {
           "at": "2026-12-06T21:22:11.301149+08:00",
           "guard_run_id": "47654504232",
-          "state": "reserved"
+          "state": "dispatch_accepted"
         }
       ],
-      "status": "reserved",
+      "status": "awaiting_verification",
       "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
       "diagnosis": [
         "missing_fixed_generation"
       ]
     }
   },
-  "next_actions": [
-    {
-      "incident_key": "2026-12-06:evening",
-      "period": "evening"
-    }
-  ],
+  "next_actions": [],
   "web_probe": {
     "ok": true,
     "endpoints": {
