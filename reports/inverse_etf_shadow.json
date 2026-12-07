@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07 22:07:29",
+  "updated_at": "2026-12-07 22:18:46",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -1329,10 +1329,17 @@
           "signal_close": 10.789999961853027,
           "entry_open": 11.020000457763672,
           "observed_sessions": [
+            "2026-12-07",
             "2026-12-07"
           ],
           "outcomes": {
             "1": {
+              "status": "valid",
+              "session_date": "2026-12-07",
+              "actual_etf_return_pct": 2.541,
+              "price_source": "inverse_etf_own_ohlc"
+            },
+            "2": {
               "status": "valid",
               "session_date": "2026-12-07",
               "actual_etf_return_pct": 2.541,
@@ -1411,9 +1418,9 @@
           "average_return_pct": -0.046
         },
         "2": {
-          "samples": 25,
-          "win_rate_pct": 48.0,
-          "average_return_pct": 0.03
+          "samples": 26,
+          "win_rate_pct": 50.0,
+          "average_return_pct": 0.126
         },
         "3": {
           "samples": 25,
