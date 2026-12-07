@@ -43,6 +43,40 @@ def test_download_history_retries_partial_batch_omissions_individually(monkeypat
     assert calls == [["ANET", "QUBT"], "QUBT"]
 
 
+@pytest.mark.parametrize(("hour", "minute", "expected"), [
+    (9, 30, "2026-12-04"),
+    (16, 4, "2026-12-04"),
+    (16, 5, "2026-12-07"),
+])
+def test_briefing_us_daily_history_excludes_forming_session(
+    monkeypatch, hour, minute, expected
+):
+    from data_fetcher import download_history
+    from daily_price_provenance import us_daily_metadata
+
+    dates = pd.DatetimeIndex(["2026-12-04", "2026-12-07"])
+    frame = pd.DataFrame({
+        "open": [100, 101], "high": [102, 111], "low": [99, 100],
+        "close": [101, 110], "volume": [1000, 1200],
+    }, index=dates)
+    batch = pd.concat({
+        "SPY": frame, "QQQ": frame.iloc[:1], "2330.TW": frame,
+    }, axis=1)
+    monkeypatch.setattr("data_fetcher.yf.download", lambda **kwargs: batch)
+    monkeypatch.setattr("data_fetcher.time.sleep", lambda _: None)
+
+    result = download_history(
+        ["SPY", "QQQ", "2330.TW"],
+        us_cohorts={"SPY": "US_ETF", "QQQ": "US_ETF"},
+        completed_us_as_of=datetime(2026, 12, 7, hour, minute, tzinfo=ZoneInfo("America/New_York")),
+    )
+
+    assert result["SPY"].index[-1].date().isoformat() == expected
+    assert us_daily_metadata(result["SPY"], "SPY")["us_daily_session_date"] == expected
+    assert result["QQQ"].index[-1] == dates[0]
+    assert result["2330.TW"].index[-1] == dates[-1]
+
+
 
 def _yahoo_retry_frame(session="2026-08-28", symbol="QUBT", group_by="column"):
     """Model yfinance's default Price/Ticker and requested Ticker/Price output."""

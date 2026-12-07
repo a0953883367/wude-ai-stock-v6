@@ -1308,7 +1308,7 @@ def main() -> int:
     history = _stage(
         "日線價格",
         lambda: download_history(
-            price_data_symbols, us_cohorts=us_history_cohorts
+            price_data_symbols, us_cohorts=us_history_cohorts, completed_us_as_of=now
         ),
     )
     intraday_symbols = [
