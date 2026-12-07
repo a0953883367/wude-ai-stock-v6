@@ -44,15 +44,17 @@ assert.strictEqual(state.markets.TW.target_trading_days, 60);
 assert.ok(state.markets.US.completed_days >= 5);
 assert.strictEqual(state.markets.US.target_trading_days, 60);
 for (const market of ['TW', 'US']) {
-  const pending = state.markets[market].pending;
+  const marketState = state.markets[market];
+  const pending = marketState.pending;
+  assert.strictEqual(marketState.days.length, marketState.completed_days);
   if (pending) {
     assert.strictEqual(pending.strategies.overall.length, 10);
     assert.strictEqual(pending.strategies.short.length, 10);
     assert.ok(pending.strategies.overall.every((pick) => pick.allocation_twd === 50000));
     assert.ok(pending.strategies.short.every((pick) => pick.allocation_twd === 50000));
   } else {
-    assert.strictEqual(state.markets[market].status, 'complete');
-    assert.strictEqual(state.markets[market].days.length, 5);
+    assert.strictEqual(marketState.status, 'complete');
+    assert.ok(marketState.completed_days >= marketState.target_trading_days);
   }
 }
 
