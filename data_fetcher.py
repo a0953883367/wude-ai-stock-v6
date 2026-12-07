@@ -243,12 +243,22 @@ def _frame_session_date(frame: pd.DataFrame | None) -> str:
         return ""
 
 
+def _limit_daily_sessions(frame: pd.DataFrame, through: date) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+    sessions = pd.DatetimeIndex(frame.index)
+    if sessions.tz is not None:
+        sessions = sessions.tz_convert("America/New_York")
+    return frame.loc[sessions.date <= through].copy()
+
+
 def _retry_stale_us_daily_history(
     result: dict[str, pd.DataFrame],
     symbols: list[str],
     *,
     cohorts: dict[str, str] | None = None,
     now: datetime | None = None,
+    latest_session: date | None = None,
 ) -> list[str]:
     """Retry non-empty US frames whose last session lags their cohort.
 
@@ -315,6 +325,8 @@ def _retry_stale_us_daily_history(
                 frame = _extract_frame(
                     raw, symbol, isinstance(raw.columns, pd.MultiIndex)
                 )
+                if latest_session is not None:
+                    frame = _limit_daily_sessions(frame, latest_session)
                 if _frame_session_date(frame) > previous_session:
                     result[symbol] = attest_yahoo_daily(frame, symbol)
                     advanced.append(symbol)
@@ -353,19 +365,21 @@ def download_history(
     ))
     symbols = requested_symbols
     result: dict[str, pd.DataFrame] = {}
-    us_cutoff_date = None
+    latest_us_session = None
+    before_us_close = False
     if completed_us_as_of is not None:
         observed = completed_us_as_of.astimezone(ZoneInfo("America/New_York"))
-        if observed.hour * 60 + observed.minute < 16 * 60 + 5:
-            us_cutoff_date = observed.date()
+        before_us_close = observed.hour * 60 + observed.minute < 16 * 60 + 5
+        # A post-close overnight bar may already be labeled with tomorrow's
+        # trade date. It is still outside the completed regular sessions.
+        latest_us_session = observed.date()
+        if before_us_close:
+            latest_us_session -= timedelta(days=1)
 
     def extract_daily(raw: pd.DataFrame, symbol: str, multi: bool) -> pd.DataFrame:
         frame = _extract_frame(raw, symbol, multi)
-        if us_cutoff_date is not None and symbol in (us_cohorts or {}) and not frame.empty:
-            sessions = pd.DatetimeIndex(frame.index)
-            if sessions.tz is not None:
-                sessions = sessions.tz_convert("America/New_York")
-            frame = frame.loc[sessions.date < us_cutoff_date].copy()
+        if latest_us_session is not None and symbol in (us_cohorts or {}):
+            return _limit_daily_sessions(frame, latest_us_session)
         return frame
 
     for chunk in _chunks(symbols, 35):
@@ -421,8 +435,9 @@ def download_history(
             "daily provider-wide gap (%s/%s); skip individual retry storm",
             len(missing), len(symbols),
         )
-    advanced = [] if us_cutoff_date is not None else _retry_stale_us_daily_history(
-        result, symbols, cohorts=us_cohorts, now=completed_us_as_of
+    advanced = [] if before_us_close else _retry_stale_us_daily_history(
+        result, symbols, cohorts=us_cohorts, now=completed_us_as_of,
+        latest_session=latest_us_session,
     )
     if advanced:
         LOG.info(

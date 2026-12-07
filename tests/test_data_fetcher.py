@@ -47,6 +47,7 @@ def test_download_history_retries_partial_batch_omissions_individually(monkeypat
     (9, 30, "2026-12-04"),
     (16, 4, "2026-12-04"),
     (16, 5, "2026-12-07"),
+    (21, 1, "2026-12-07"),
 ])
 def test_briefing_us_daily_history_excludes_forming_session(
     monkeypatch, hour, minute, expected
@@ -54,10 +55,10 @@ def test_briefing_us_daily_history_excludes_forming_session(
     from data_fetcher import download_history
     from daily_price_provenance import us_daily_metadata
 
-    dates = pd.DatetimeIndex(["2026-12-04", "2026-12-07"])
+    dates = pd.DatetimeIndex(["2026-12-04", "2026-12-07", "2026-12-08"])
     frame = pd.DataFrame({
-        "open": [100, 101], "high": [102, 111], "low": [99, 100],
-        "close": [101, 110], "volume": [1000, 1200],
+        "open": [100, 101, 110], "high": [102, 111, 119], "low": [99, 100, 109],
+        "close": [101, 110, 118], "volume": [1000, 1200, 200],
     }, index=dates)
     batch = pd.concat({
         "SPY": frame, "QQQ": frame.iloc[:1], "2330.TW": frame,
@@ -223,7 +224,9 @@ def test_stale_retry_requests_ticker_grouping_and_preserves_source_date(monkeypa
     assert proof["source_daily_ohlcv_session_date"] == "2026-08-28"
 
 
-@pytest.mark.parametrize("response", ["same", "older", "empty", "wrong_ticker", "column", "exception"])
+@pytest.mark.parametrize(
+    "response", ["same", "older", "future", "empty", "wrong_ticker", "column", "exception"]
+)
 def test_stale_retry_does_not_replace_with_invalid_or_nonadvancing_data(monkeypatch, response):
     symbols = [f"US{i:02d}" for i in range(10)]
     result = {
@@ -242,7 +245,9 @@ def test_stale_retry_does_not_replace_with_invalid_or_nonadvancing_data(monkeypa
             raise RuntimeError("database is locked")
         if response == "empty":
             return pd.DataFrame()
-        session = {"same": "2026-08-27", "older": "2026-08-26"}.get(response, "2026-08-28")
+        session = {
+            "same": "2026-08-27", "older": "2026-08-26", "future": "2026-08-31",
+        }.get(response, "2026-08-28")
         return _yahoo_retry_frame(
             session, "OTHER" if response == "wrong_ticker" else tickers,
             "column" if response == "column" else group_by,
@@ -252,6 +257,7 @@ def test_stale_retry_does_not_replace_with_invalid_or_nonadvancing_data(monkeypa
     monkeypatch.setattr("data_fetcher.time.sleep", lambda _: None)
     advanced = _retry_stale_us_daily_history(
         result, symbols, now=datetime(2026, 8, 29, tzinfo=ZoneInfo("America/New_York")),
+        latest_session=date(2026, 8, 28),
     )
 
     assert advanced == [] and calls == [symbols[-1], symbols[-1]]
