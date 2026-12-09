@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09 14:23:29",
+  "updated_at": "2026-12-10 01:08:19",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -4675,6 +4675,7 @@
             "2026-12-08",
             "2026-12-08",
             "2026-12-08",
+            "2026-12-08",
             "2026-12-08"
           ],
           "outcomes": {
@@ -4695,9 +4696,15 @@
               "session_date": "2026-12-08",
               "actual_etf_return_pct": -0.635,
               "price_source": "inverse_etf_own_ohlc"
+            },
+            "5": {
+              "status": "valid",
+              "session_date": "2026-12-08",
+              "actual_etf_return_pct": -0.635,
+              "price_source": "inverse_etf_own_ohlc"
             }
           },
-          "status": "tracking",
+          "status": "complete",
           "quarantine_reason": null
         },
         {
@@ -4720,6 +4727,7 @@
             "2026-12-08",
             "2026-12-08",
             "2026-12-08",
+            "2026-12-08",
             "2026-12-08"
           ],
           "outcomes": {
@@ -4740,9 +4748,15 @@
               "session_date": "2026-12-08",
               "actual_etf_return_pct": -1.636,
               "price_source": "inverse_etf_own_ohlc"
+            },
+            "5": {
+              "status": "valid",
+              "session_date": "2026-12-08",
+              "actual_etf_return_pct": -1.636,
+              "price_source": "inverse_etf_own_ohlc"
             }
           },
-          "status": "tracking",
+          "status": "complete",
           "quarantine_reason": null
         },
         {
@@ -4765,6 +4779,7 @@
             "2026-12-08",
             "2026-12-08",
             "2026-12-08",
+            "2026-12-08",
             "2026-12-08"
           ],
           "outcomes": {
@@ -4785,9 +4800,15 @@
               "session_date": "2026-12-08",
               "actual_etf_return_pct": 5.107,
               "price_source": "inverse_etf_own_ohlc"
+            },
+            "5": {
+              "status": "valid",
+              "session_date": "2026-12-08",
+              "actual_etf_return_pct": 5.107,
+              "price_source": "inverse_etf_own_ohlc"
             }
           },
-          "status": "tracking",
+          "status": "complete",
           "quarantine_reason": null
         },
         {
@@ -4810,6 +4831,7 @@
             "2026-12-08",
             "2026-12-08",
             "2026-12-08",
+            "2026-12-08",
             "2026-12-08"
           ],
           "outcomes": {
@@ -4830,9 +4852,36 @@
               "session_date": "2026-12-08",
               "actual_etf_return_pct": -2.002,
               "price_source": "inverse_etf_own_ohlc"
+            },
+            "5": {
+              "status": "valid",
+              "session_date": "2026-12-08",
+              "actual_etf_return_pct": -2.002,
+              "price_source": "inverse_etf_own_ohlc"
             }
           },
-          "status": "tracking",
+          "status": "complete",
+          "quarantine_reason": null
+        },
+        {
+          "cohort_id": "US:2026-12-08:SDP",
+          "market": "US",
+          "signal_session_date": "2026-12-08",
+          "inverse_symbol": "SDP",
+          "inverse_name": "ProShares UltraShort Utilities",
+          "daily_target": -2,
+          "bear_score": 76.1,
+          "evidence": {
+            "coverage": 8,
+            "negative_breadth_pct": 100.0,
+            "median_change_pct": -1.76,
+            "breakdown_pct": 0.0
+          },
+          "signal_close": 23.020000457763672,
+          "entry_open": null,
+          "observed_sessions": [],
+          "outcomes": {},
+          "status": "pending_entry",
           "quarantine_reason": null
         }
       ],
@@ -4842,13 +4891,13 @@
           "inverse_symbol": "SDP",
           "inverse_name": "ProShares UltraShort Utilities",
           "daily_target": -2,
-          "bear_score": 69.5,
-          "status": "watch",
+          "bear_score": 76.1,
+          "status": "confirmed",
           "constituent_count": 8,
           "evidence": {
             "coverage": 8,
             "negative_breadth_pct": 100.0,
-            "median_change_pct": -1.21,
+            "median_change_pct": -1.76,
             "breakdown_pct": 0.0
           },
           "product_session_change_pct": 0.92,
@@ -4861,13 +4910,13 @@
           "inverse_symbol": "SOXS",
           "inverse_name": "Direxion Daily Semiconductor Bear 3X",
           "daily_target": -3,
-          "bear_score": 39.1,
+          "bear_score": 21.5,
           "status": "waiting",
           "constituent_count": 41,
           "evidence": {
             "coverage": 41,
-            "negative_breadth_pct": 63.4,
-            "median_change_pct": -0.35,
+            "negative_breadth_pct": 39.0,
+            "median_change_pct": 0.79,
             "breakdown_pct": 0.0
           },
           "product_session_change_pct": 5.11,
@@ -4880,13 +4929,13 @@
           "inverse_symbol": "SPXS",
           "inverse_name": "Direxion Daily S&P 500 Bear 3X",
           "daily_target": -3,
-          "bear_score": 21.5,
+          "bear_score": 20.6,
           "status": "waiting",
           "constituent_count": 64,
           "evidence": {
             "coverage": 64,
-            "negative_breadth_pct": 39.1,
-            "median_change_pct": 0.45,
+            "negative_breadth_pct": 37.5,
+            "median_change_pct": 0.4,
             "breakdown_pct": 0.0
           },
           "product_session_change_pct": -0.63,
@@ -4905,7 +4954,7 @@
           "evidence": {
             "coverage": 65,
             "negative_breadth_pct": 33.8,
-            "median_change_pct": 1.02,
+            "median_change_pct": 1.15,
             "breakdown_pct": 3.1
           },
           "product_session_change_pct": -2.0,
@@ -4958,7 +5007,7 @@
           "evidence": {
             "coverage": 6,
             "negative_breadth_pct": 0.0,
-            "median_change_pct": 1.48,
+            "median_change_pct": 1.68,
             "breakdown_pct": 0.0
           },
           "product_session_change_pct": -1.66,
@@ -5001,9 +5050,9 @@
           "average_return_pct": 3.382
         },
         "5": {
-          "samples": 60,
-          "win_rate_pct": 68.3,
-          "average_return_pct": 6.67
+          "samples": 64,
+          "win_rate_pct": 65.6,
+          "average_return_pct": 6.266
         }
       }
     }
