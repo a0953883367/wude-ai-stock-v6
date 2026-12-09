@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-09T17:07:07+00:00",
+  "generated_at": "2026-12-09T17:52:40+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-10T01:07:02.773633+08:00",
+    "checked_at": "2026-12-10T01:52:36.985739+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-10T01:06:59.835980+08:00",
+    "checked_at": "2026-12-10T01:52:35.801245+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -3944,8 +3944,10 @@
             "state": "dispatch_accepted"
           }
         ],
-        "status": "awaiting_verification",
-        "reason": "current data requires silent refresh; no delivery receipt is created"
+        "status": "verified_fresh",
+        "reason": "current data requires silent refresh; no delivery receipt is created",
+        "verified_at": "2026-12-10T01:52:27.249108+08:00",
+        "report_updated_at": "2026-12-10 01:35:07"
       }
     },
     "us_direction_verification": {
@@ -3998,7 +4000,7 @@
           "research"
         ],
         "files": 8,
-        "bytes": 194170,
+        "bytes": 195800,
         "truncated": true,
         "cross_domain_reads": false
       },
