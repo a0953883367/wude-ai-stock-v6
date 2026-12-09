@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-08T23:47:34+00:00",
+  "generated_at": "2026-12-09T02:50:00+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-09T07:30:35.426175+08:00",
+    "checked_at": "2026-12-09T10:49:55.609901+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-09T07:30:33.176704+08:00",
+    "checked_at": "2026-12-09T10:49:53.009852+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -2017,8 +2017,8 @@
             "state": "dispatch_accepted"
           }
         ],
-        "status": "awaiting_verification",
-        "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+        "status": "generated_suppressed",
+        "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable",
         "diagnosis": [
           "missing_fixed_generation"
         ]
@@ -3905,9 +3905,14 @@
             "at": "2026-12-09T00:58:32.985949+08:00",
             "guard_run_id": "48112389579",
             "state": "dispatch_accepted"
+          },
+          {
+            "at": "2026-12-09T10:49:45.574348+08:00",
+            "guard_run_id": "48216058590",
+            "state": "dispatch_accepted"
           }
         ],
-        "status": "verified_fresh",
+        "status": "awaiting_verification",
         "reason": "current data requires silent refresh; no delivery receipt is created",
         "verified_at": "2026-12-09T07:30:24.882635+08:00",
         "report_updated_at": "2026-12-09 06:44:41"
