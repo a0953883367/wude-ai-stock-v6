@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-09T10:49:53.009852+08:00",
+  "checked_at": "2026-12-10T01:06:50.971387+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -1972,9 +1972,33 @@
       "attempts": [],
       "status": "waiting_window",
       "reason": "primary delivery grace / future period"
+    },
+    "2026-12-10:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-10:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-10:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-10:morning",
+      "period": "morning",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -1986,7 +2010,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-09 07:31:55",
+        "updated_at": "2026-12-09 14:23:29",
         "error": null
       }
     },
@@ -3872,6 +3896,18 @@
       "reason": "current data requires silent refresh; no delivery receipt is created",
       "verified_at": "2026-12-09T07:30:24.882635+08:00",
       "report_updated_at": "2026-12-09 06:44:41"
+    },
+    "2026-12-10:morning": {
+      "period": "morning",
+      "attempts": [
+        {
+          "at": "2026-12-10T01:06:50.971387+08:00",
+          "guard_run_id": "48357373850",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
   "permission_probe": {
@@ -3889,7 +3925,8 @@
     "reason": "model listing only; no paid inference performed"
   },
   "diagnosis": [
-    "invalid_free_us_data"
+    "invalid_free_us_data",
+    "report_freshness"
   ],
   "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
