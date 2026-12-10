@@ -286,26 +286,26 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-10 08:02:21",
+  "updated_at": "2026-12-10 09:29:13",
   "mode": "event_level_shadow_learning_only",
   "status": "manual_review_available",
   "progress": {
-    "trading_days_collected": 78,
+    "trading_days_collected": 79,
     "preliminary_review_days": 20,
     "promotion_review_days": 60,
     "remaining_to_preliminary": 0,
     "remaining_to_promotion_review": 0
   },
   "error_learning": {
-    "raw_error_rows": 10584,
-    "independent_events": 2018,
-    "unique_symbols": 312,
-    "duplicate_rows_collapsed": 8566,
+    "raw_error_rows": 10735,
+    "independent_events": 2033,
+    "unique_symbols": 316,
+    "duplicate_rows_collapsed": 8702,
     "cause_counts": {
-      "etf_model_separation": 200,
-      "missed_strength_rotation": 384,
+      "etf_model_separation": 205,
+      "missed_strength_rotation": 395,
       "event_gap_risk": 221,
-      "direction_calibration": 1206,
+      "direction_calibration": 1205,
       "intraday_reversal": 7
     },
     "recent_events": [
@@ -62493,14 +62493,14 @@
     "blocked_reasons": [],
     "cohorts": {
       "TW_STOCK": {
-        "completed_rows": 5774,
-        "completed_sessions": 38,
+        "completed_rows": 5925,
+        "completed_sessions": 39,
         "baseline": {
-          "samples": 2842,
-          "eligible_samples": 5774,
-          "abstain_samples": 2932,
-          "coverage_pct": 49.2,
-          "win_rate_pct": 42.0,
+          "samples": 2855,
+          "eligible_samples": 5925,
+          "abstain_samples": 3070,
+          "coverage_pct": 48.2,
+          "win_rate_pct": 42.1,
           "avg_return_pct": -0.14,
           "worst_return_pct": -21.66,
           "lowest_actual_return_pct": -17.39,
@@ -62508,47 +62508,47 @@
           "sample_status": "較具參考性"
         },
         "candidate": {
-          "samples": 2422,
-          "eligible_samples": 5774,
-          "abstain_samples": 3352,
-          "coverage_pct": 41.9,
-          "win_rate_pct": 42.2,
+          "samples": 2430,
+          "eligible_samples": 5925,
+          "abstain_samples": 3495,
+          "coverage_pct": 41.0,
+          "win_rate_pct": 42.3,
           "avg_return_pct": -0.1,
           "worst_return_pct": -21.66,
           "lowest_actual_return_pct": -17.39,
           "highest_actual_return_pct": 21.66,
           "sample_status": "較具參考性"
         },
-        "newly_abstained_rows": 420
+        "newly_abstained_rows": 425
       },
       "TW_ETF": {
-        "completed_rows": 4,
-        "completed_sessions": 4,
+        "completed_rows": 34,
+        "completed_sessions": 5,
         "baseline": {
-          "samples": 0,
-          "eligible_samples": 4,
-          "abstain_samples": 4,
-          "coverage_pct": 0.0,
-          "win_rate_pct": null,
-          "avg_return_pct": null,
-          "worst_return_pct": null,
-          "lowest_actual_return_pct": null,
-          "highest_actual_return_pct": null,
+          "samples": 5,
+          "eligible_samples": 34,
+          "abstain_samples": 29,
+          "coverage_pct": 14.7,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -3.62,
+          "worst_return_pct": -6.35,
+          "lowest_actual_return_pct": 1.84,
+          "highest_actual_return_pct": 6.35,
           "sample_status": "樣本不足"
         },
         "candidate": {
-          "samples": 0,
-          "eligible_samples": 4,
-          "abstain_samples": 4,
-          "coverage_pct": 0.0,
-          "win_rate_pct": null,
-          "avg_return_pct": null,
-          "worst_return_pct": null,
-          "lowest_actual_return_pct": null,
-          "highest_actual_return_pct": null,
+          "samples": 3,
+          "eligible_samples": 34,
+          "abstain_samples": 31,
+          "coverage_pct": 8.8,
+          "win_rate_pct": 0.0,
+          "avg_return_pct": -4.57,
+          "worst_return_pct": -6.35,
+          "lowest_actual_return_pct": 2.67,
+          "highest_actual_return_pct": 6.35,
           "sample_status": "樣本不足"
         },
-        "newly_abstained_rows": 0
+        "newly_abstained_rows": 2
       },
       "US_STOCK": {
         "completed_rows": 840,
@@ -62620,7 +62620,7 @@
         "status": "collecting",
         "source": "model_learning.json:direction_calibration_validation",
         "registered_rows": 7694,
-        "completed_rows": 7458,
+        "completed_rows": 7639,
         "paired_rule_registered": true,
         "limitation": "列數不是獨立事件數；目前無改善或晉升結論。"
       },
@@ -62630,7 +62630,7 @@
         "completed_sessions": 0,
         "invalid_sessions": 13,
         "pending_receipt": true,
-        "last_block_reason": null,
+        "last_block_reason": "waiting_for_exact_session_official_prices",
         "paired_rule_registered": true,
         "limitation": "只驗證台股跳空進場／留現金規則，不能代表全部新聞事件風險已接通。"
       },
@@ -62644,7 +62644,7 @@
         "paired_rule_registered": false,
         "related_experiment": {
           "source": "market_rotation_shadow.json",
-          "updated_at": "2026-12-10 08:02:21",
+          "updated_at": "2026-12-10 09:29:13",
           "status": "reported",
           "same_candidate": false,
           "scope": "正式V6 TOP10 對照 85%原分數＋15%同市場族群輪動排序；不是看跌反轉規則。",
@@ -62653,31 +62653,31 @@
             "TW": {
               "summary_matches_outcomes": true,
               "summary": {
-                "valid_trading_days": 68,
+                "valid_trading_days": 69,
                 "invalid_trading_days": 1,
-                "baseline_net_profit_twd": -966427.34,
-                "rotation_net_profit_twd": -945230.68,
-                "rotation_incremental_net_profit_twd": 21196.66,
-                "baseline_net_return_pct": -96.6427,
-                "rotation_net_return_pct": -94.5231,
+                "baseline_net_profit_twd": -966771.18,
+                "rotation_net_profit_twd": -944464.54,
+                "rotation_incremental_net_profit_twd": 22306.64,
+                "baseline_net_return_pct": -96.6771,
+                "rotation_net_return_pct": -94.4465,
                 "strict_5of5_net_profit_twd": -12091.47,
                 "practical_4of5_net_profit_twd": -165426.05,
                 "review_status": "candidate_review",
                 "formal_ranking_locked": true,
                 "model_metrics": {
                   "baseline": {
-                    "samples": 679,
-                    "win_rate_pct": 28.1296,
-                    "misjudgment_rate_pct": 71.8704,
-                    "avg_net_return_pct": -1.4233,
-                    "opening_gap_invalidated": 78
+                    "samples": 689,
+                    "win_rate_pct": 28.5922,
+                    "misjudgment_rate_pct": 71.4078,
+                    "avg_net_return_pct": -1.4032,
+                    "opening_gap_invalidated": 83
                   },
                   "rotation": {
-                    "samples": 679,
-                    "win_rate_pct": 29.8969,
-                    "misjudgment_rate_pct": 70.1031,
-                    "avg_net_return_pct": -1.3921,
-                    "opening_gap_invalidated": 80
+                    "samples": 689,
+                    "win_rate_pct": 30.479,
+                    "misjudgment_rate_pct": 69.521,
+                    "avg_net_return_pct": -1.3708,
+                    "opening_gap_invalidated": 85
                   },
                   "strict_5of5": {
                     "samples": 4,
@@ -62768,7 +62768,7 @@
   "signal_health": {
     "TW_STOCK": {
       "label": "台股個股",
-      "direction_samples": 4189,
+      "direction_samples": 4202,
       "trade_signal_samples": 51,
       "status": "collecting_trade_outcomes",
       "detail": "已有 51 筆完整交易訊號結果，繼續前向驗證。",
@@ -62794,10 +62794,10 @@
     },
     "TW_ETF": {
       "label": "台灣ETF",
-      "direction_samples": 1,
+      "direction_samples": 6,
       "trade_signal_samples": 0,
       "status": "no_qualified_setup",
-      "detail": "已有 1 筆方向結果，但目前沒有符合正式買進條件的設定；完整交易訊號為 0 筆屬正常，不需放寬門檻。",
+      "detail": "已有 6 筆方向結果，但目前沒有符合正式買進條件的設定；完整交易訊號為 0 筆屬正常，不需放寬門檻。",
       "requires_diagnostic": false,
       "trade_signal_diagnostics": {
         "contract_version": 2,
@@ -62894,7 +62894,7 @@
       "candidate_id": "shadow:direction_calibration:v1",
       "name": "方向門檻校準影子候選",
       "cause": "direction_calibration",
-      "evidence_event_count": 1206,
+      "evidence_event_count": 1205,
       "purpose": "在固定資料上比較共識門檻，不回頭改寫正式V6預測。",
       "required_evidence": "相同市場、盤勢與期間的獨立前向事件",
       "stage": "manual_promotion_review_only",
@@ -62907,7 +62907,7 @@
       "candidate_id": "shadow:missed_strength_rotation:v1",
       "name": "強勢反轉與族群輪動影子候選",
       "cause": "missed_strength_rotation",
-      "evidence_event_count": 384,
+      "evidence_event_count": 395,
       "purpose": "檢查量能、突破、攻擊量與族群廣度是否已推翻原本看跌判斷。",
       "required_evidence": "事前凍結的量價、族群廣度與資金流證據",
       "stage": "manual_promotion_review_only",
@@ -62933,7 +62933,7 @@
       "candidate_id": "shadow:etf_model_separation:v1",
       "name": "ETF專屬影子候選",
       "cause": "etf_model_separation",
-      "evidence_event_count": 200,
+      "evidence_event_count": 205,
       "purpose": "台灣ETF與美國ETF分開驗證，不再以個股規則解讀ETF。",
       "required_evidence": "ETF類型、成分／槓桿結構及分市場前向結果",
       "stage": "manual_promotion_review_only",
@@ -63047,13 +63047,13 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 4189,
+              "sessions": 79,
+              "samples": 4202,
               "detail": {
-                "samples": 4189,
-                "eligible_samples": 9702,
-                "abstain_samples": 5513,
-                "coverage_pct": 43.2,
+                "samples": 4202,
+                "eligible_samples": 9853,
+                "abstain_samples": 5651,
+                "coverage_pct": 42.6,
                 "win_rate_pct": 41.8,
                 "avg_return_pct": -0.14,
                 "worst_return_pct": -21.66,
@@ -63103,18 +63103,18 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 1,
+              "sessions": 79,
+              "samples": 6,
               "detail": {
-                "samples": 1,
-                "eligible_samples": 19,
-                "abstain_samples": 18,
-                "coverage_pct": 5.3,
-                "win_rate_pct": 100.0,
-                "avg_return_pct": 0.63,
-                "worst_return_pct": 0.63,
+                "samples": 6,
+                "eligible_samples": 49,
+                "abstain_samples": 43,
+                "coverage_pct": 12.2,
+                "win_rate_pct": 16.7,
+                "avg_return_pct": -2.92,
+                "worst_return_pct": -6.35,
                 "lowest_actual_return_pct": 0.63,
-                "highest_actual_return_pct": 0.63,
+                "highest_actual_return_pct": 6.35,
                 "sample_status": "樣本不足"
               }
             },
@@ -63159,7 +63159,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
+              "sessions": 79,
               "samples": 553,
               "detail": {
                 "samples": 553,
@@ -63215,7 +63215,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
+              "sessions": 79,
               "samples": 426,
               "detail": {
                 "samples": 426,
@@ -63279,15 +63279,15 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5695,
+              "sessions": 79,
+              "samples": 5717,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4431,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 5271,
-                  "coverage_pct": 45.7,
-                  "win_rate_pct": 41.9,
+                  "samples": 4447,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 5406,
+                  "coverage_pct": 45.1,
+                  "win_rate_pct": 42.0,
                   "avg_return_pct": -0.14,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -17.39,
@@ -63295,15 +63295,15 @@
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 4,
-                  "eligible_samples": 19,
-                  "abstain_samples": 15,
-                  "coverage_pct": 21.1,
-                  "win_rate_pct": 75.0,
-                  "avg_return_pct": -0.06,
-                  "worst_return_pct": -1.06,
+                  "samples": 10,
+                  "eligible_samples": 49,
+                  "abstain_samples": 39,
+                  "coverage_pct": 20.4,
+                  "win_rate_pct": 40.0,
+                  "avg_return_pct": -1.67,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -1.06,
-                  "highest_actual_return_pct": 0.63,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63381,31 +63381,31 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 6188,
+              "sessions": 79,
+              "samples": 6252,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 5010,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 4692,
-                  "coverage_pct": 51.6,
-                  "win_rate_pct": 43.6,
-                  "avg_return_pct": -0.06,
+                  "samples": 5059,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 4794,
+                  "coverage_pct": 51.3,
+                  "win_rate_pct": 43.4,
+                  "avg_return_pct": -0.08,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -23.59,
                   "highest_actual_return_pct": 21.66,
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 1,
-                  "eligible_samples": 19,
-                  "abstain_samples": 18,
-                  "coverage_pct": 5.3,
-                  "win_rate_pct": 100.0,
-                  "avg_return_pct": 0.97,
-                  "worst_return_pct": 0.97,
+                  "samples": 16,
+                  "eligible_samples": 49,
+                  "abstain_samples": 33,
+                  "coverage_pct": 32.7,
+                  "win_rate_pct": 6.2,
+                  "avg_return_pct": -2.76,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -0.97,
-                  "highest_actual_return_pct": -0.97,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63483,14 +63483,14 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5157,
+              "sessions": 79,
+              "samples": 5193,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4137,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 5565,
-                  "coverage_pct": 42.6,
+                  "samples": 4161,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 5692,
+                  "coverage_pct": 42.2,
                   "win_rate_pct": 42.2,
                   "avg_return_pct": -0.1,
                   "worst_return_pct": -21.66,
@@ -63499,15 +63499,15 @@
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 2,
-                  "eligible_samples": 19,
-                  "abstain_samples": 17,
-                  "coverage_pct": 10.5,
-                  "win_rate_pct": 100.0,
-                  "avg_return_pct": 0.35,
-                  "worst_return_pct": 0.06,
+                  "samples": 14,
+                  "eligible_samples": 49,
+                  "abstain_samples": 35,
+                  "coverage_pct": 28.6,
+                  "win_rate_pct": 21.4,
+                  "avg_return_pct": -2.4,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": 0.06,
-                  "highest_actual_return_pct": 0.63,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63585,15 +63585,15 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5885,
+              "sessions": 79,
+              "samples": 5923,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4891,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 4811,
-                  "coverage_pct": 50.4,
-                  "win_rate_pct": 42.6,
+                  "samples": 4919,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 4934,
+                  "coverage_pct": 49.9,
+                  "win_rate_pct": 42.8,
                   "avg_return_pct": -0.13,
                   "worst_return_pct": -12.33,
                   "lowest_actual_return_pct": -17.39,
@@ -63601,15 +63601,15 @@
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 7,
-                  "eligible_samples": 19,
-                  "abstain_samples": 12,
-                  "coverage_pct": 36.8,
-                  "win_rate_pct": 85.7,
-                  "avg_return_pct": 0.3,
-                  "worst_return_pct": -1.06,
+                  "samples": 17,
+                  "eligible_samples": 49,
+                  "abstain_samples": 32,
+                  "coverage_pct": 34.7,
+                  "win_rate_pct": 47.1,
+                  "avg_return_pct": -0.99,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -1.06,
-                  "highest_actual_return_pct": 1.22,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63687,15 +63687,15 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 6273,
+              "sessions": 79,
+              "samples": 6289,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4969,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 4733,
-                  "coverage_pct": 51.2,
-                  "win_rate_pct": 41.2,
+                  "samples": 4981,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 4872,
+                  "coverage_pct": 50.6,
+                  "win_rate_pct": 41.3,
                   "avg_return_pct": -0.18,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -23.59,
@@ -63703,15 +63703,15 @@
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 2,
-                  "eligible_samples": 19,
-                  "abstain_samples": 17,
-                  "coverage_pct": 10.5,
-                  "win_rate_pct": 100.0,
-                  "avg_return_pct": 0.57,
-                  "worst_return_pct": 0.17,
+                  "samples": 6,
+                  "eligible_samples": 49,
+                  "abstain_samples": 43,
+                  "coverage_pct": 12.2,
+                  "win_rate_pct": 33.3,
+                  "avg_return_pct": -2.52,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -0.97,
-                  "highest_actual_return_pct": -0.17,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63789,31 +63789,31 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 4733,
+              "sessions": 79,
+              "samples": 4752,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 3459,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 6243,
-                  "coverage_pct": 35.7,
-                  "win_rate_pct": 40.7,
-                  "avg_return_pct": -0.25,
+                  "samples": 3476,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 6377,
+                  "coverage_pct": 35.3,
+                  "win_rate_pct": 40.9,
+                  "avg_return_pct": -0.24,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -17.39,
                   "highest_actual_return_pct": 21.66,
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 3,
-                  "eligible_samples": 19,
-                  "abstain_samples": 16,
-                  "coverage_pct": 15.8,
-                  "win_rate_pct": 66.7,
-                  "avg_return_pct": 0.16,
-                  "worst_return_pct": -0.3,
+                  "samples": 5,
+                  "eligible_samples": 49,
+                  "abstain_samples": 44,
+                  "coverage_pct": 10.2,
+                  "win_rate_pct": 60.0,
+                  "avg_return_pct": -0.85,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -0.3,
-                  "highest_actual_return_pct": 0.63,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63891,31 +63891,31 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 3723,
+              "sessions": 79,
+              "samples": 3739,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 3023,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 6679,
-                  "coverage_pct": 31.2,
-                  "win_rate_pct": 42.6,
-                  "avg_return_pct": -0.14,
+                  "samples": 3037,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 6816,
+                  "coverage_pct": 30.8,
+                  "win_rate_pct": 42.8,
+                  "avg_return_pct": -0.13,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -17.39,
                   "highest_actual_return_pct": 21.66,
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 4,
-                  "eligible_samples": 19,
-                  "abstain_samples": 15,
-                  "coverage_pct": 21.1,
-                  "win_rate_pct": 75.0,
-                  "avg_return_pct": -0.06,
-                  "worst_return_pct": -1.06,
+                  "samples": 6,
+                  "eligible_samples": 49,
+                  "abstain_samples": 43,
+                  "coverage_pct": 12.2,
+                  "win_rate_pct": 66.7,
+                  "avg_return_pct": -0.83,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -1.06,
-                  "highest_actual_return_pct": 0.63,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -63993,32 +63993,32 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 6003,
+              "sessions": 79,
+              "samples": 6075,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4925,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 4777,
-                  "coverage_pct": 50.8,
-                  "win_rate_pct": 42.6,
-                  "avg_return_pct": -0.13,
+                  "samples": 4977,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 4876,
+                  "coverage_pct": 50.5,
+                  "win_rate_pct": 42.3,
+                  "avg_return_pct": -0.15,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -23.59,
                   "highest_actual_return_pct": 21.66,
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 1,
-                  "eligible_samples": 19,
-                  "abstain_samples": 18,
-                  "coverage_pct": 5.3,
-                  "win_rate_pct": 100.0,
-                  "avg_return_pct": 0.63,
-                  "worst_return_pct": 0.63,
+                  "samples": 21,
+                  "eligible_samples": 49,
+                  "abstain_samples": 28,
+                  "coverage_pct": 42.9,
+                  "win_rate_pct": 4.8,
+                  "avg_return_pct": -2.9,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": 0.63,
-                  "highest_actual_return_pct": 0.63,
-                  "sample_status": "樣本不足"
+                  "highest_actual_return_pct": 6.35,
+                  "sample_status": "初步參考"
                 },
                 "US_STOCK": {
                   "samples": 610,
@@ -64095,31 +64095,31 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5624,
+              "sessions": 79,
+              "samples": 5652,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4728,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 4974,
-                  "coverage_pct": 48.7,
+                  "samples": 4750,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 5103,
+                  "coverage_pct": 48.2,
                   "win_rate_pct": 42.3,
-                  "avg_return_pct": -0.16,
+                  "avg_return_pct": -0.17,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -23.59,
                   "highest_actual_return_pct": 21.66,
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 3,
-                  "eligible_samples": 19,
-                  "abstain_samples": 16,
-                  "coverage_pct": 15.8,
-                  "win_rate_pct": 100.0,
-                  "avg_return_pct": 0.59,
-                  "worst_return_pct": 0.17,
+                  "samples": 9,
+                  "eligible_samples": 49,
+                  "abstain_samples": 40,
+                  "coverage_pct": 18.4,
+                  "win_rate_pct": 33.3,
+                  "avg_return_pct": -2.24,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -0.97,
-                  "highest_actual_return_pct": 0.63,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -64197,31 +64197,31 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5186,
+              "sessions": 79,
+              "samples": 5216,
               "by_cohort": {
                 "TW_STOCK": {
-                  "samples": 4236,
-                  "eligible_samples": 9702,
-                  "abstain_samples": 5466,
-                  "coverage_pct": 43.7,
+                  "samples": 4255,
+                  "eligible_samples": 9853,
+                  "abstain_samples": 5598,
+                  "coverage_pct": 43.2,
                   "win_rate_pct": 42.4,
-                  "avg_return_pct": -0.14,
+                  "avg_return_pct": -0.15,
                   "worst_return_pct": -21.66,
                   "lowest_actual_return_pct": -17.39,
                   "highest_actual_return_pct": 21.66,
                   "sample_status": "較具參考性"
                 },
                 "TW_ETF": {
-                  "samples": 2,
-                  "eligible_samples": 19,
-                  "abstain_samples": 17,
-                  "coverage_pct": 10.5,
-                  "win_rate_pct": 50.0,
-                  "avg_return_pct": -0.22,
-                  "worst_return_pct": -1.06,
+                  "samples": 13,
+                  "eligible_samples": 49,
+                  "abstain_samples": 36,
+                  "coverage_pct": 26.5,
+                  "win_rate_pct": 7.7,
+                  "avg_return_pct": -2.53,
+                  "worst_return_pct": -6.35,
                   "lowest_actual_return_pct": -1.06,
-                  "highest_actual_return_pct": 0.63,
+                  "highest_actual_return_pct": 6.35,
                   "sample_status": "樣本不足"
                 },
                 "US_STOCK": {
@@ -64776,9 +64776,9 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 61,
-              "samples": 129,
+              "samples": 130,
               "by_market": {
-                "TW": 68,
+                "TW": 69,
                 "US": 61
               }
             },
@@ -65481,8 +65481,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5169
+              "sessions": 79,
+              "samples": 5187
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -65531,7 +65531,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 63,
-              "samples": 131
+              "samples": 132
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66137,8 +66137,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5169
+              "sessions": 79,
+              "samples": 5187
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66185,8 +66185,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5169
+              "sessions": 79,
+              "samples": 5187
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66233,7 +66233,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
+              "sessions": 79,
               "samples": 0
             },
             "stage": "collecting",
@@ -66378,7 +66378,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 20,
-              "samples": 360
+              "samples": 361
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66426,7 +66426,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 20,
-              "samples": 34
+              "samples": 35
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66473,8 +66473,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5169
+              "sessions": 79,
+              "samples": 5187
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66668,8 +66668,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
-              "samples": 5169
+              "sessions": 79,
+              "samples": 5187
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -66715,7 +66715,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
+              "sessions": 79,
               "samples": 0
             },
             "stage": "monitoring",
@@ -66762,7 +66762,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
+              "sessions": 79,
               "samples": 0
             },
             "stage": "monitoring",
@@ -66809,7 +66809,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 78,
+              "sessions": 79,
               "samples": 0
             },
             "stage": "monitoring",
