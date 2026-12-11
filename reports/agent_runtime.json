@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-10T14:39:13+00:00",
+  "generated_at": "2026-12-11T00:27:34+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-10T18:22:38.516032+08:00",
+    "checked_at": "2026-12-11T08:27:30.202621+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-10T18:22:37.601820+08:00",
+    "checked_at": "2026-12-11T08:27:28.029692+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -2052,6 +2052,24 @@
         "attempts": [],
         "status": "waiting_window",
         "reason": "primary delivery grace / future period"
+      },
+      "2026-12-11:morning": {
+        "period": "morning",
+        "attempts": [],
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
+      },
+      "2026-12-11:noon": {
+        "period": "noon",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
+      },
+      "2026-12-11:evening": {
+        "period": "evening",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
       }
     },
     "data_incidents": {
@@ -3962,6 +3980,18 @@
         "reason": "current data requires silent refresh; no delivery receipt is created",
         "verified_at": "2026-12-10T18:22:29.918959+08:00",
         "report_updated_at": "2026-12-10 18:08:09"
+      },
+      "2026-12-11:morning": {
+        "period": "morning",
+        "attempts": [
+          {
+            "at": "2026-12-11T08:27:20.403516+08:00",
+            "guard_run_id": "48681588901",
+            "state": "dispatch_accepted"
+          }
+        ],
+        "status": "awaiting_verification",
+        "reason": "current data requires silent refresh; no delivery receipt is created"
       }
     },
     "us_direction_verification": {
@@ -4014,7 +4044,7 @@
           "research"
         ],
         "files": 8,
-        "bytes": 196255,
+        "bytes": 196252,
         "truncated": true,
         "cross_domain_reads": false
       },
