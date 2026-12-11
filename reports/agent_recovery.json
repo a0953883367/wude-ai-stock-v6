@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-10T18:22:37.601820+08:00",
+  "checked_at": "2026-12-11T08:27:20.403516+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -1990,9 +1990,33 @@
       "attempts": [],
       "status": "waiting_window",
       "reason": "primary delivery grace / future period"
+    },
+    "2026-12-11:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "expired",
+      "reason": "no valid receipt; expired reports must not be sent"
+    },
+    "2026-12-11:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-11:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-11:morning",
+      "period": "morning",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -2004,7 +2028,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-10 18:08:09",
+        "updated_at": "2026-12-11 03:09:59",
         "error": null
       }
     },
@@ -3918,6 +3942,18 @@
       "reason": "current data requires silent refresh; no delivery receipt is created",
       "verified_at": "2026-12-10T18:22:29.918959+08:00",
       "report_updated_at": "2026-12-10 18:08:09"
+    },
+    "2026-12-11:morning": {
+      "period": "morning",
+      "attempts": [
+        {
+          "at": "2026-12-11T08:27:20.403516+08:00",
+          "guard_run_id": "48681588901",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
   "permission_probe": {
@@ -3934,8 +3970,11 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [],
-  "data_recovery_status": "no_required_data_fault_detected",
+  "diagnosis": [
+    "invalid_free_us_data",
+    "report_freshness"
+  ],
+  "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
     "status": "verified_current",
     "reason": "immutable_eligible_snapshot_matches_official_session",

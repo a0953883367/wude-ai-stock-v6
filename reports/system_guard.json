@@ -2,14 +2,14 @@
   "system": "武得 AI 系統值班員 V1",
   "status": "critical",
   "status_label": "🔴 需要處理",
-  "checked_at": "2026-12-11T03:12:31+08:00",
+  "checked_at": "2026-12-11T08:27:17+08:00",
   "timezone": "Asia/Taipei",
   "report_updated_at": "2026-12-11 03:09:59",
-  "report_age_minutes": 2.5,
+  "report_age_minutes": 317.3,
   "counts": {
-    "ok": 25,
+    "ok": 24,
     "info": 9,
-    "warning": 4,
+    "warning": 5,
     "critical": 1
   },
   "checks": [
@@ -40,10 +40,10 @@
     {
       "code": "report_freshness",
       "title": "股票資料更新",
-      "level": "ok",
-      "label": "正常",
-      "detail": "最近更新距今 2 分鐘",
-      "action": ""
+      "level": "warning",
+      "label": "注意",
+      "detail": "最近更新距今 5.3 小時",
+      "action": "若已跨過下一個排程時間，檢查排程是否延遲"
     },
     {
       "code": "report_delivery",
@@ -317,7 +317,7 @@
       "title": "舊本人版同步（非主 App）",
       "level": "info",
       "label": "資訊",
-      "detail": "舊入口同步結果：failure；已與主 App 及正式計算隔離",
+      "detail": "本次未檢查舊入口；不影響主 App、Railway、報表或排名",
       "action": ""
     },
     {
@@ -331,6 +331,7 @@
   ],
   "action_required": [
     "核對官方事件或失效來源；正式名單、歷史資料、排名與下單維持鎖定",
+    "若已跨過下一個排程時間，檢查排程是否延遲",
     "檢查完成交易日、隔離紀錄、買點門檻與資料契約；只啟動影子診斷，不自動修改模型、權重或正式排名",
     "檢查對應行情授權與重新連線紀錄；另一市場、正式報表及排名維持獨立",
     "檢查朋友版發布狀態與授權；不要把主 App、Railway 或正式排名一起判成失敗",
