@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11 19:20:41",
+  "updated_at": "2026-12-12 00:42:57",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -5096,74 +5096,17 @@
       ],
       "current_candidates": [
         {
-          "group": "us_semiconductor",
-          "inverse_symbol": "SOXS",
-          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
-          "daily_target": -3,
-          "bear_score": 100.0,
-          "status": "no_chase",
-          "constituent_count": 41,
-          "evidence": {
-            "coverage": 41,
-            "negative_breadth_pct": 95.1,
-            "median_change_pct": -5.27,
-            "breakdown_pct": 0.0
-          },
-          "product_session_change_pct": 9.6,
-          "product_opening_gap_pct": 5.02,
-          "product_volume_ratio_20d": 0.99,
-          "no_chase": true
-        },
-        {
-          "group": "us_technology",
-          "inverse_symbol": "TECS",
-          "inverse_name": "Direxion Daily Technology Bear 3X",
-          "daily_target": -3,
-          "bear_score": 100.0,
-          "status": "no_chase",
-          "constituent_count": 65,
-          "evidence": {
-            "coverage": 65,
-            "negative_breadth_pct": 93.8,
-            "median_change_pct": -4.27,
-            "breakdown_pct": 9.2
-          },
-          "product_session_change_pct": 8.16,
-          "product_opening_gap_pct": 4.07,
-          "product_volume_ratio_20d": 1.57,
-          "no_chase": true
-        },
-        {
-          "group": "us_broad",
-          "inverse_symbol": "SPXS",
-          "inverse_name": "Direxion Daily S&P 500 Bear 3X",
-          "daily_target": -3,
-          "bear_score": 95.6,
-          "status": "confirmed",
-          "constituent_count": 64,
-          "evidence": {
-            "coverage": 64,
-            "negative_breadth_pct": 92.2,
-            "median_change_pct": -3.65,
-            "breakdown_pct": 4.7
-          },
-          "product_session_change_pct": 5.81,
-          "product_opening_gap_pct": 2.84,
-          "product_volume_ratio_20d": 0.93,
-          "no_chase": false
-        },
-        {
           "group": "us_utilities",
           "inverse_symbol": "SDP",
           "inverse_name": "ProShares UltraShort Utilities",
           "daily_target": -2,
-          "bear_score": 95.3,
+          "bear_score": 100.0,
           "status": "confirmed",
           "constituent_count": 8,
           "evidence": {
             "coverage": 8,
             "negative_breadth_pct": 100.0,
-            "median_change_pct": -2.32,
+            "median_change_pct": -3.06,
             "breakdown_pct": 50.0
           },
           "product_session_change_pct": 2.49,
@@ -5172,23 +5115,80 @@
           "no_chase": false
         },
         {
+          "group": "us_technology",
+          "inverse_symbol": "TECS",
+          "inverse_name": "Direxion Daily Technology Bear 3X",
+          "daily_target": -3,
+          "bear_score": 95.8,
+          "status": "no_chase",
+          "constituent_count": 65,
+          "evidence": {
+            "coverage": 65,
+            "negative_breadth_pct": 84.6,
+            "median_change_pct": -3.91,
+            "breakdown_pct": 9.2
+          },
+          "product_session_change_pct": 8.16,
+          "product_opening_gap_pct": 4.07,
+          "product_volume_ratio_20d": 1.57,
+          "no_chase": true
+        },
+        {
+          "group": "us_semiconductor",
+          "inverse_symbol": "SOXS",
+          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
+          "daily_target": -3,
+          "bear_score": 84.9,
+          "status": "no_chase",
+          "constituent_count": 41,
+          "evidence": {
+            "coverage": 41,
+            "negative_breadth_pct": 90.2,
+            "median_change_pct": -2.94,
+            "breakdown_pct": 0.0
+          },
+          "product_session_change_pct": 9.6,
+          "product_opening_gap_pct": 5.02,
+          "product_volume_ratio_20d": 0.99,
+          "no_chase": true
+        },
+        {
           "group": "us_nasdaq",
           "inverse_symbol": "SQQQ",
           "inverse_name": "ProShares UltraPro Short QQQ",
           "daily_target": -3,
-          "bear_score": 94.0,
+          "bear_score": 77.3,
           "status": "no_chase",
           "constituent_count": 6,
           "evidence": {
             "coverage": 6,
             "negative_breadth_pct": 100.0,
-            "median_change_pct": -3.25,
+            "median_change_pct": -1.85,
             "breakdown_pct": 0.0
           },
           "product_session_change_pct": 6.17,
           "product_opening_gap_pct": 3.32,
           "product_volume_ratio_20d": 1.19,
           "no_chase": true
+        },
+        {
+          "group": "us_broad",
+          "inverse_symbol": "SPXS",
+          "inverse_name": "Direxion Daily S&P 500 Bear 3X",
+          "daily_target": -3,
+          "bear_score": 76.8,
+          "status": "confirmed",
+          "constituent_count": 64,
+          "evidence": {
+            "coverage": 64,
+            "negative_breadth_pct": 82.8,
+            "median_change_pct": -2.5,
+            "breakdown_pct": 4.7
+          },
+          "product_session_change_pct": 5.81,
+          "product_opening_gap_pct": 2.84,
+          "product_volume_ratio_20d": 0.93,
+          "no_chase": false
         },
         {
           "group": "us_biotech",
