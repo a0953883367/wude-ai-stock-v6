@@ -1,7 +1,7 @@
 {
   "schema": "wude.corporate_actions_shadow.v1",
-  "generated_at": "2026-12-11T10:54:44.833593+00:00",
-  "status": "warning",
+  "generated_at": "2026-12-12T11:02:16.964993+00:00",
+  "status": "ok",
   "summary": {
     "tracked_total": 380,
     "tracked_stocks": 312,
@@ -10,8 +10,8 @@
     "officially_matched_stocks": 312,
     "officially_matched_etfs": 68,
     "unmatched": 0,
-    "event_count": 3,
-    "warning_count": 3,
+    "event_count": 0,
+    "warning_count": 0,
     "critical_count": 0,
     "source_failure_count": 0,
     "degraded_source_count": 1,
@@ -22,47 +22,7 @@
     "event_source_failure_count": 0,
     "available_registry_source_count": 7
   },
-  "events": [
-    {
-      "type": "MERGER_OR_SHARE_EXCHANGE",
-      "label": "合併／換股",
-      "level": "warning",
-      "symbol": "8926.TW",
-      "asset_type": "STOCK",
-      "source": "twse_announcements",
-      "source_date": "1151210",
-      "headline": "代子公司苗栗風力股份有限公司及鑫光電能股份有限公司\r\n公告簡易合併債權人通知",
-      "action": "記錄承接公司、換股比例與生效日候選；禁止自動拼接或刪除歷史資料",
-      "event_id": "f6cbd01ddda5c549fe42",
-      "requires_manual_approval": true
-    },
-    {
-      "type": "MERGER_OR_SHARE_EXCHANGE",
-      "label": "合併／換股",
-      "level": "warning",
-      "symbol": "3665.TW",
-      "asset_type": "STOCK",
-      "source": "twse_announcements",
-      "source_date": "1151210",
-      "headline": "代子公司BizLink Technology (Slovakia) s.r.o.公告\r\n合併BizLink Industry Slovakia Spol. s.r.o.",
-      "action": "記錄承接公司、換股比例與生效日候選；禁止自動拼接或刪除歷史資料",
-      "event_id": "8f42d5c4b6b4f08506dc",
-      "requires_manual_approval": true
-    },
-    {
-      "type": "MERGER_OR_SHARE_EXCHANGE",
-      "label": "合併／換股",
-      "level": "warning",
-      "symbol": "8926.TW",
-      "asset_type": "STOCK",
-      "source": "twse_announcements",
-      "source_date": "1151210",
-      "headline": "代子公司苗栗風力股份有限公司及鑫光電能股份有限公司\r\n公告簡易合併案",
-      "action": "記錄承接公司、換股比例與生效日候選；禁止自動拼接或刪除歷史資料",
-      "event_id": "739dbcfb931ad77a3123",
-      "requires_manual_approval": true
-    }
-  ],
+  "events": [],
   "source_health": {
     "twse_registry": {
       "ok": true,
@@ -83,7 +43,7 @@
     "sec_registry": {
       "ok": false,
       "record_count": 0,
-      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 95.0 days exceeds 7"
+      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 96.0 days exceeds 7"
     },
     "twse_securities": {
       "ok": true,
@@ -121,7 +81,7 @@
     },
     "us_symbol_directory": {
       "ok": true,
-      "record_count": 13290,
+      "record_count": 13292,
       "error": "",
       "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt + https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
       "mode": "live",
@@ -129,20 +89,20 @@
     },
     "twse_announcements": {
       "ok": true,
-      "record_count": 134,
-      "event_count": 3,
+      "record_count": 78,
+      "event_count": 2,
       "error": ""
     },
     "tpex_announcements": {
       "ok": true,
-      "record_count": 63,
-      "event_count": 1,
+      "record_count": 49,
+      "event_count": 0,
       "error": ""
     },
     "nasdaq_halts": {
       "ok": true,
-      "record_count": 21,
-      "event_count": 21,
+      "record_count": 11,
+      "event_count": 11,
       "error": ""
     }
   },
