@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-12T13:48:49.128427+08:00",
+  "checked_at": "2026-12-12T16:53:45.493979+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2033,8 +2033,8 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
-      "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+      "status": "generated_suppressed",
+      "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable",
       "diagnosis": [
         "missing_fixed_generation"
       ]
@@ -2046,7 +2046,13 @@
       "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-12:noon",
+      "period": "noon",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -2058,7 +2064,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-12 12:35:58",
+        "updated_at": "2026-12-12 13:50:38",
         "error": null
       }
     },
@@ -4006,10 +4012,17 @@
     },
     "2026-12-12:noon": {
       "period": "noon",
-      "attempts": [],
-      "status": "verified_fresh",
+      "attempts": [
+        {
+          "at": "2026-12-12T16:53:45.493979+08:00",
+          "guard_run_id": "48954639464",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
       "verified_at": "2026-12-12T13:48:41.910496+08:00",
-      "report_updated_at": "2026-12-12 12:35:58"
+      "report_updated_at": "2026-12-12 12:35:58",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
   "permission_probe": {
@@ -4026,8 +4039,10 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [],
-  "data_recovery_status": "no_required_data_fault_detected",
+  "diagnosis": [
+    "invalid_free_us_data"
+  ],
+  "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
     "status": "verified_current",
     "reason": "immutable_eligible_snapshot_matches_official_session",
