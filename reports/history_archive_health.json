@@ -1,19 +1,44 @@
 {
   "version": 1,
-  "checked_on": "2026-12-12",
+  "checked_on": "2026-12-13",
   "mode": "compress_and_remove_verified_source",
   "status": "ok",
-  "reports_bytes": 606505357,
+  "reports_bytes": 604233700,
   "warning_bytes": 629145600,
   "critical_bytes": 786432000,
-  "plain_archive_count": 83,
-  "compressed_archive_count": 228,
-  "eligible_plain_count": 0,
+  "plain_archive_count": 82,
+  "compressed_archive_count": 230,
+  "eligible_plain_count": 2,
   "older_than_days": 30,
-  "verified_count": 0,
-  "source_removed_count": 0,
+  "verified_count": 2,
+  "source_removed_count": 2,
   "errors": [],
-  "results": [],
+  "results": [
+    {
+      "source": "2026-11-12-evening.json",
+      "compressed": "2026-11-12-evening.json.gz",
+      "source_sha256": "8886378021c2d5b10f9fc49489c984914e7cda677c2ad45115c1c882ff426627",
+      "compressed_sha256": "697ffdaa64086258b7ade6ed46a2d972d411b7b46f9d6d09f81ef33143a87685",
+      "source_bytes": 3599416,
+      "compressed_bytes": 316417,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": true,
+      "error": ""
+    },
+    {
+      "source": "2026-11-12-morning.json",
+      "compressed": "2026-11-12-morning.json.gz",
+      "source_sha256": "0e8eefffb7deee68b3bb36f0d4180640427ed9f0b951598f01cb93fc332c4e04",
+      "compressed_sha256": "6cbdb8d31c23ba097f7ec955d558c9c3d0a7b289c9ab5bc842d4303ee63adde7",
+      "source_bytes": 3680369,
+      "compressed_bytes": 394470,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": true,
+      "error": ""
+    }
+  ],
   "formal_v6_changed": false,
   "broker_orders": false
 }
