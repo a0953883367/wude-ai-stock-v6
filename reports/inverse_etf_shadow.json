@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14 02:43:19",
+  "updated_at": "2026-12-14 10:28:13",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -1431,10 +1431,19 @@
             "breakdown_pct": 5.4
           },
           "signal_close": 11.930000305175781,
-          "entry_open": null,
-          "observed_sessions": [],
-          "outcomes": {},
-          "status": "pending_entry",
+          "entry_open": 11.619999885559082,
+          "observed_sessions": [
+            "2026-12-14"
+          ],
+          "outcomes": {
+            "1": {
+              "status": "valid",
+              "session_date": "2026-12-14",
+              "actual_etf_return_pct": 1.635,
+              "price_source": "inverse_etf_own_ohlc"
+            }
+          },
+          "status": "tracking",
           "quarantine_reason": null
         },
         {
@@ -1452,10 +1461,19 @@
             "breakdown_pct": 0.0
           },
           "signal_close": 2.75,
-          "entry_open": null,
-          "observed_sessions": [],
-          "outcomes": {},
-          "status": "pending_entry",
+          "entry_open": 2.6700000762939453,
+          "observed_sessions": [
+            "2026-12-14"
+          ],
+          "outcomes": {
+            "1": {
+              "status": "valid",
+              "session_date": "2026-12-14",
+              "actual_etf_return_pct": 0.749,
+              "price_source": "inverse_etf_own_ohlc"
+            }
+          },
+          "status": "tracking",
           "quarantine_reason": null
         }
       ],
@@ -1465,18 +1483,18 @@
           "inverse_symbol": "00632R.TW",
           "inverse_name": "元大台灣50反1",
           "daily_target": -1,
-          "bear_score": 100.0,
-          "status": "confirmed",
+          "bear_score": 32.8,
+          "status": "waiting",
           "constituent_count": 186,
           "evidence": {
             "coverage": 186,
-            "negative_breadth_pct": 98.9,
-            "median_change_pct": -7.24,
-            "breakdown_pct": 5.9
+            "negative_breadth_pct": 52.7,
+            "median_change_pct": -0.22,
+            "breakdown_pct": 4.8
           },
-          "product_session_change_pct": 2.22,
-          "product_opening_gap_pct": 4.08,
-          "product_volume_ratio_20d": 0.82,
+          "product_session_change_pct": 1.64,
+          "product_opening_gap_pct": -3.09,
+          "product_volume_ratio_20d": 0.5,
           "no_chase": false
         },
         {
@@ -1484,26 +1502,26 @@
           "inverse_symbol": "00671R.TW",
           "inverse_name": "富邦NASDAQ反1",
           "daily_target": -1,
-          "bear_score": 91.2,
-          "status": "confirmed",
+          "bear_score": 0.0,
+          "status": "waiting",
           "constituent_count": 6,
           "evidence": {
             "coverage": 6,
-            "negative_breadth_pct": 100.0,
-            "median_change_pct": -3.02,
+            "negative_breadth_pct": 0.0,
+            "median_change_pct": 2.29,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": 0.73,
-          "product_opening_gap_pct": 2.25,
-          "product_volume_ratio_20d": 0.75,
+          "product_session_change_pct": 0.75,
+          "product_opening_gap_pct": -2.91,
+          "product_volume_ratio_20d": 0.51,
           "no_chase": false
         }
       ],
       "summary": {
         "1": {
-          "samples": 27,
-          "win_rate_pct": 48.1,
-          "average_return_pct": -0.054
+          "samples": 29,
+          "win_rate_pct": 51.7,
+          "average_return_pct": 0.032
         },
         "2": {
           "samples": 27,
