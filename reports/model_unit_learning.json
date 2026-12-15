@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15 18:02:39",
+  "updated_at": "2026-12-15 23:40:48",
   "status": "ready",
   "mode": "private_forward_unit_learning_with_public_summary",
   "summary": {
@@ -8,10 +8,10 @@
     "dedicated_ledger_units": 11,
     "cohort_streams": 44,
     "active_shadow_trust_streams": 11,
-    "inserted_rows_this_run": 0,
-    "frozen_rows": 270435,
-    "matured_rows": 259656,
-    "pending_rows": 10779
+    "inserted_rows_this_run": 11,
+    "frozen_rows": 270446,
+    "matured_rows": 260766,
+    "pending_rows": 9680
   },
   "policy": {
     "point_in_time_only": true,
@@ -104,15 +104,15 @@
           "reason": "近期樣本外命中率低於48%，等待第二個不同交易日確認",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
-            "scored_samples": 9205,
+            "matured_rows": 10068,
+            "scored_samples": 9288,
             "session_count": 66,
-            "direction_hit_pct": 51.33,
-            "holdout_hit_pct": 42.83,
-            "holdout_samples": 1793,
-            "average_return_pct": -0.0681,
-            "average_strength": 74.85,
-            "average_confidence": 74.85,
+            "direction_hit_pct": 51.37,
+            "holdout_hit_pct": 43.39,
+            "holdout_samples": 1876,
+            "average_return_pct": -0.0809,
+            "average_strength": 74.82,
+            "average_confidence": 74.82,
             "latest_session": "2026-12-11"
           }
         },
@@ -130,13 +130,13 @@
           "reason": "連續2個不同交易日低於安全門檻，中央影子信任權重已自動退回",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
-            "scored_samples": 1956,
+            "matured_rows": 2306,
+            "scored_samples": 1972,
             "session_count": 66,
-            "direction_hit_pct": 49.59,
-            "holdout_hit_pct": 40.53,
-            "holdout_samples": 375,
-            "average_return_pct": -0.3071,
+            "direction_hit_pct": 49.49,
+            "holdout_hit_pct": 40.41,
+            "holdout_samples": 391,
+            "average_return_pct": -0.3097,
             "average_strength": 70.48,
             "average_confidence": 70.48,
             "latest_session": "2026-12-11"
@@ -216,15 +216,15 @@
           "reason": "樣本外命中率未達52%，維持中性信任",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
-            "scored_samples": 8601,
+            "matured_rows": 10068,
+            "scored_samples": 8679,
             "session_count": 66,
-            "direction_hit_pct": 50.77,
-            "holdout_hit_pct": 42.95,
-            "holdout_samples": 1681,
-            "average_return_pct": -0.0996,
-            "average_strength": 63.42,
-            "average_confidence": 83.05,
+            "direction_hit_pct": 50.81,
+            "holdout_hit_pct": 43.49,
+            "holdout_samples": 1759,
+            "average_return_pct": -0.1122,
+            "average_strength": 63.39,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -242,15 +242,15 @@
           "reason": "近期樣本外命中率低於48%，等待第二個不同交易日確認",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
-            "scored_samples": 1925,
+            "matured_rows": 2306,
+            "scored_samples": 1938,
             "session_count": 66,
-            "direction_hit_pct": 48.83,
-            "holdout_hit_pct": 36.21,
-            "holdout_samples": 348,
-            "average_return_pct": -0.2718,
-            "average_strength": 61.05,
-            "average_confidence": 82.67,
+            "direction_hit_pct": 48.76,
+            "holdout_hit_pct": 36.29,
+            "holdout_samples": 361,
+            "average_return_pct": -0.2722,
+            "average_strength": 60.91,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
@@ -328,15 +328,15 @@
           "reason": "近期表現未達更新門檻，維持現行信任權重",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
-            "scored_samples": 6074,
+            "matured_rows": 10068,
+            "scored_samples": 6130,
             "session_count": 66,
-            "direction_hit_pct": 49.44,
-            "holdout_hit_pct": 50.41,
-            "holdout_samples": 1107,
-            "average_return_pct": -0.3797,
+            "direction_hit_pct": 49.58,
+            "holdout_hit_pct": 51.07,
+            "holdout_samples": 1163,
+            "average_return_pct": -0.3903,
             "average_strength": 41.19,
-            "average_confidence": 83.05,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -354,15 +354,15 @@
           "reason": "樣本外命中率未達52%，維持中性信任",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
-            "scored_samples": 1607,
+            "matured_rows": 2306,
+            "scored_samples": 1623,
             "session_count": 66,
-            "direction_hit_pct": 47.98,
-            "holdout_hit_pct": 50.63,
-            "holdout_samples": 318,
-            "average_return_pct": -0.3012,
-            "average_strength": 49.64,
-            "average_confidence": 82.67,
+            "direction_hit_pct": 47.75,
+            "holdout_hit_pct": 49.4,
+            "holdout_samples": 334,
+            "average_return_pct": -0.3041,
+            "average_strength": 49.67,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
@@ -440,15 +440,15 @@
           "reason": "近期表現未達更新門檻，維持現行信任權重",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
+            "matured_rows": 10068,
             "scored_samples": 301,
             "session_count": 66,
             "direction_hit_pct": 48.84,
             "holdout_hit_pct": null,
             "holdout_samples": 0,
             "average_return_pct": -0.3399,
-            "average_strength": 2.24,
-            "average_confidence": 2.24,
+            "average_strength": 2.22,
+            "average_confidence": 2.22,
             "latest_session": "2026-12-11"
           }
         },
@@ -466,15 +466,15 @@
           "reason": "樣本外命中率未達52%，維持中性信任",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
+            "matured_rows": 2306,
             "scored_samples": 179,
             "session_count": 66,
             "direction_hit_pct": 46.37,
             "holdout_hit_pct": null,
             "holdout_samples": 0,
             "average_return_pct": -0.0096,
-            "average_strength": 6.02,
-            "average_confidence": 6.02,
+            "average_strength": 5.96,
+            "average_confidence": 5.96,
             "latest_session": "2026-12-11"
           }
         }
@@ -552,7 +552,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
+            "matured_rows": 10068,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -560,7 +560,7 @@
             "holdout_samples": 0,
             "average_return_pct": null,
             "average_strength": 0.0,
-            "average_confidence": 83.05,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -578,7 +578,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
+            "matured_rows": 2306,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -586,7 +586,7 @@
             "holdout_samples": 0,
             "average_return_pct": null,
             "average_strength": 0.0,
-            "average_confidence": 82.67,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
@@ -664,7 +664,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
+            "matured_rows": 10068,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -672,7 +672,7 @@
             "holdout_samples": 0,
             "average_return_pct": null,
             "average_strength": 0.0,
-            "average_confidence": 83.05,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -690,7 +690,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
+            "matured_rows": 2306,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -698,7 +698,7 @@
             "holdout_samples": 0,
             "average_return_pct": null,
             "average_strength": 0.0,
-            "average_confidence": 82.67,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
@@ -776,15 +776,15 @@
           "reason": "近期表現未達更新門檻，維持現行信任權重",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
-            "scored_samples": 7245,
+            "matured_rows": 10068,
+            "scored_samples": 7336,
             "session_count": 66,
-            "direction_hit_pct": 51.62,
-            "holdout_hit_pct": 48.94,
-            "holdout_samples": 1745,
-            "average_return_pct": 0.1567,
-            "average_strength": 46.13,
-            "average_confidence": 83.05,
+            "direction_hit_pct": 51.84,
+            "holdout_hit_pct": 49.95,
+            "holdout_samples": 1836,
+            "average_return_pct": 0.1355,
+            "average_strength": 46.22,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -802,15 +802,15 @@
           "reason": "近期樣本外命中率低於48%，等待第二個不同交易日確認",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
-            "scored_samples": 1659,
+            "matured_rows": 2306,
+            "scored_samples": 1679,
             "session_count": 66,
-            "direction_hit_pct": 49.91,
-            "holdout_hit_pct": 46.75,
-            "holdout_samples": 400,
-            "average_return_pct": -0.0717,
-            "average_strength": 46.1,
-            "average_confidence": 82.67,
+            "direction_hit_pct": 50.21,
+            "holdout_hit_pct": 48.1,
+            "holdout_samples": 420,
+            "average_return_pct": -0.078,
+            "average_strength": 46.18,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
@@ -888,7 +888,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
+            "matured_rows": 10068,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -914,7 +914,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
+            "matured_rows": 2306,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -1000,15 +1000,15 @@
           "reason": "候選信任權重通過樣本外守門，等待連續3個不同交易日確認",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
-            "scored_samples": 8812,
+            "matured_rows": 10068,
+            "scored_samples": 8894,
             "session_count": 66,
-            "direction_hit_pct": 47.48,
-            "holdout_hit_pct": 52.81,
-            "holdout_samples": 1744,
-            "average_return_pct": -0.0169,
-            "average_strength": 59.92,
-            "average_confidence": 83.05,
+            "direction_hit_pct": 47.37,
+            "holdout_hit_pct": 52.03,
+            "holdout_samples": 1826,
+            "average_return_pct": -0.0306,
+            "average_strength": 59.93,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -1026,7 +1026,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
+            "matured_rows": 2306,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -1034,7 +1034,7 @@
             "holdout_samples": 0,
             "average_return_pct": null,
             "average_strength": 0.0,
-            "average_confidence": 82.67,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
@@ -1112,7 +1112,7 @@
           "reason": "有效交易日 66/20；方向樣本 0/100",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 9977,
+            "matured_rows": 10068,
             "scored_samples": 0,
             "session_count": 66,
             "direction_hit_pct": null,
@@ -1120,7 +1120,7 @@
             "holdout_samples": 0,
             "average_return_pct": null,
             "average_strength": 0.0,
-            "average_confidence": 83.05,
+            "average_confidence": 83.02,
             "latest_session": "2026-12-11"
           }
         },
@@ -1138,15 +1138,15 @@
           "reason": "樣本外命中率未達52%，維持中性信任",
           "updated_at": "2026-12-15 10:23:09",
           "metrics": {
-            "matured_rows": 2286,
-            "scored_samples": 1815,
+            "matured_rows": 2306,
+            "scored_samples": 1834,
             "session_count": 66,
-            "direction_hit_pct": 51.63,
-            "holdout_hit_pct": 41.19,
-            "holdout_samples": 403,
-            "average_return_pct": -0.2919,
-            "average_strength": 58.16,
-            "average_confidence": 82.67,
+            "direction_hit_pct": 51.69,
+            "holdout_hit_pct": 41.94,
+            "holdout_samples": 422,
+            "average_return_pct": -0.2951,
+            "average_strength": 58.22,
+            "average_confidence": 82.65,
             "latest_session": "2026-12-11"
           }
         }
