@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-15T02:21:30+00:00",
+  "generated_at": "2026-12-15T10:00:44+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-15T10:21:27.279173+08:00",
+    "checked_at": "2026-12-15T18:00:40.574862+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-15T10:21:25.245145+08:00",
+    "checked_at": "2026-12-15T18:00:38.150330+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -2171,8 +2171,8 @@
       "2026-12-15:noon": {
         "period": "noon",
         "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
       },
       "2026-12-15:evening": {
         "period": "evening",
@@ -4190,6 +4190,18 @@
         ],
         "status": "awaiting_verification",
         "reason": "current data requires silent refresh; no delivery receipt is created"
+      },
+      "2026-12-15:noon": {
+        "period": "noon",
+        "attempts": [
+          {
+            "at": "2026-12-15T18:00:30.964342+08:00",
+            "guard_run_id": "49513630209",
+            "state": "dispatch_accepted"
+          }
+        ],
+        "status": "awaiting_verification",
+        "reason": "current data requires silent refresh; no delivery receipt is created"
       }
     },
     "us_direction_verification": {
@@ -4197,11 +4209,11 @@
       "reason": "immutable_eligible_snapshot_matches_official_session",
       "needs_silent_refresh": false,
       "verified_recovered": true,
-      "last_source_session_date": "2026-12-11",
-      "latest_official_session_date": "2026-12-11",
+      "last_source_session_date": "2026-12-14",
+      "latest_official_session_date": "2026-12-14",
       "historical_backfill_allowed": false,
-      "snapshot_id": "US:2026-12-11",
-      "captured_at": "2026-12-12 10:25:56"
+      "snapshot_id": "US:2026-12-14",
+      "captured_at": "2026-12-15 14:34:10"
     },
     "blockers": [
       "一般程式自動修復尚未接通；此執行器不能生成或合併未測試程式"
@@ -4242,7 +4254,7 @@
           "research"
         ],
         "files": 9,
-        "bytes": 75937,
+        "bytes": 175322,
         "truncated": true,
         "cross_domain_reads": false
       },
@@ -4297,7 +4309,7 @@
       },
       "status": "attention",
       "status_label": "影子巡檢發現異常",
-      "summary": "已讀取影子證據：向前驗證 60/60 日、錯誤事件 2078 筆、成熟學習 256586 筆；影子升退版是否啟用以安全政策與有效樣本為準。",
+      "summary": "已讀取影子證據：向前驗證 60/60 日、錯誤事件 2084 筆、成熟學習 259656 筆；影子升退版是否啟用以安全政策與有效樣本為準。",
       "evidence": {
         "checked_files": {
           "validation_60d.json": true,
@@ -4309,11 +4321,11 @@
         },
         "validation_days": 60,
         "target_days": 60,
-        "eligible_samples": 5254,
-        "independent_error_events": 2078,
+        "eligible_samples": 5268,
+        "independent_error_events": 2084,
         "guard_status": "critical",
         "learning_units": 11,
-        "matured_learning_rows": 256586,
+        "matured_learning_rows": 259656,
         "active_shadow_trust_streams": 11,
         "self_learning_enabled": true,
         "automatic_shadow_promotion": true,
@@ -4584,7 +4596,7 @@
   },
   "context_efficiency": {
     "status": "passed",
-    "average_reduction_pct": 36.39,
+    "average_reduction_pct": 36.36,
     "exact_provider_tokens": false,
     "dynamic_skill_loading": true,
     "dynamic_tool_schema_loading": true,
