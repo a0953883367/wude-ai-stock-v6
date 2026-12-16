@@ -176,3 +176,34 @@ def test_stock_shadow_training_uses_matured_next_open_answer_only(tmp_path):
     assert len(learned) == 1
     assert learned[0]["features"] == {"trend": 0.7}
     assert learned[0]["realized_return_pct"] == pytest.approx(1)
+
+
+@pytest.mark.parametrize("days,flag", [
+    ([1, 2, 3, 4, 7], "matched"),
+    ([1, 3, 4, 7, 8], "misaligned"),
+    ([4, 8, 9, 11, 15], "misaligned"),
+])
+def test_shadow_date_audit(tmp_path, days, flag):
+    import json
+    from prediction_engine.date_audit import date_audit_summary
+
+    database = tmp_path / "engine.sqlite3"
+    store = PredictionStore(database)
+    signal = "2026-11-30"
+    store.record_forward_cohort("TW", signal, rows(signal, market="TW"), "t0")
+    for session, day in enumerate(days, 1):
+        stamp = f"2026-12-{day:02d}"
+        store.advance_forward_outcomes(
+            "TW", stamp, rows(stamp, market="TW", session=session), stamp,
+            horizons={"UP_5D": 5}, round_trip_cost_pct=0.685,
+        )
+    calendar = tmp_path / "calendar.json"
+    assert date_audit_summary(database, calendar)["status"] == "unavailable"
+    dates = [signal] + [f"2026-12-{day:02d}" for day in [1, 2, 3, 4, 7, 8, 9, 10, 11, 14, 15]]
+    year = {"status": "verified_twse_tpex", "sessions": dates}
+    calendar.write_text(json.dumps({"markets": {
+        "TW": {"years": {"2026": year}}, "US": {"years": {}},
+    }}))
+    summary = date_audit_summary(database, calendar)
+    assert summary["markets"]["TW"]["UP_5D"][flag] == 30
+    assert summary["status"] == ("ok" if flag == "matched" else "review")
