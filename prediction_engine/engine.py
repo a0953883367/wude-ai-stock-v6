@@ -21,6 +21,7 @@ from typing import Any
 from history_archive import iter_archive_documents, read_json_document
 from market_calendar import OfficialMarketCalendar
 
+from .date_audit import date_audit_summary
 from .evidence_backup import open_store_with_private_backup
 from .factor_discovery import build_factor_discovery, explain_prediction
 from .features import extract_features, group_name, session_date
@@ -958,6 +959,7 @@ def run_prediction_engine(
     contract["run_summary"]["model_competition"] = competition
     index, delivery_health = _write_chunked_contract(reports_dir, contract)
     health = {
+        "forward_date_audit": date_audit_summary(database_path, reports_dir / "official_market_calendar.json"),
         "status": "ok" if contract["database"]["capacity_status"] == "ok" else "warning",
         "checked_at": updated_at,
         "delivery": delivery_health,
