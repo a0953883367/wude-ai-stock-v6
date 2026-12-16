@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-16T05:58:15.595394+08:00",
+  "checked_at": "2026-12-16T13:54:10.876076+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2121,14 +2121,23 @@
     "2026-12-16:morning": {
       "period": "morning",
       "attempts": [],
-      "status": "waiting_window",
-      "reason": "primary delivery grace / future period"
+      "status": "expired",
+      "reason": "no valid receipt; expired reports must not be sent"
     },
     "2026-12-16:noon": {
       "period": "noon",
-      "attempts": [],
-      "status": "waiting_window",
-      "reason": "primary delivery grace / future period"
+      "attempts": [
+        {
+          "at": "2026-12-16T13:54:10.876076+08:00",
+          "guard_run_id": "49730115050",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+      "diagnosis": [
+        "missing_fixed_generation"
+      ]
     },
     "2026-12-16:evening": {
       "period": "evening",
@@ -2137,7 +2146,12 @@
       "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-16:noon",
+      "period": "noon"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -2149,7 +2163,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-15 23:53:44",
+        "updated_at": "2026-12-16 13:21:48",
         "error": null
       }
     },
@@ -4182,6 +4196,13 @@
       "attempts": [],
       "status": "waiting_primary_or_active_run",
       "reason": "current data requires silent refresh; no delivery receipt is created"
+    },
+    "2026-12-16:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "verified_fresh",
+      "verified_at": "2026-12-16T13:54:10.876076+08:00",
+      "report_updated_at": "2026-12-16 13:21:48"
     }
   },
   "permission_probe": {
@@ -4198,21 +4219,18 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [
-    "invalid_free_us_data",
-    "report_freshness"
-  ],
-  "data_recovery_status": "waiting_primary_or_active_run",
+  "diagnosis": [],
+  "data_recovery_status": "no_required_data_fault_detected",
   "us_direction_verification": {
     "status": "verified_current",
     "reason": "immutable_eligible_snapshot_matches_official_session",
     "needs_silent_refresh": false,
     "verified_recovered": true,
-    "last_source_session_date": "2026-12-14",
-    "latest_official_session_date": "2026-12-14",
+    "last_source_session_date": "2026-12-15",
+    "latest_official_session_date": "2026-12-15",
     "historical_backfill_allowed": false,
-    "snapshot_id": "US:2026-12-14",
-    "captured_at": "2026-12-15 14:34:10"
+    "snapshot_id": "US:2026-12-15",
+    "captured_at": "2026-12-16 07:44:56"
   },
   "capabilities": {
     "actions_read_confirmed": true,
