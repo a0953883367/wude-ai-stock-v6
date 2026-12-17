@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17 10:03:34",
+  "updated_at": "2026-12-17 10:22:16",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -5328,7 +5328,8 @@
           "entry_open": 24.979999542236328,
           "observed_sessions": [
             "2026-12-14",
-            "2026-12-14"
+            "2026-12-14",
+            "2026-12-16"
           ],
           "outcomes": {
             "1": {
@@ -5341,6 +5342,12 @@
               "status": "valid",
               "session_date": "2026-12-14",
               "actual_etf_return_pct": -1.201,
+              "price_source": "inverse_etf_own_ohlc"
+            },
+            "3": {
+              "status": "valid",
+              "session_date": "2026-12-16",
+              "actual_etf_return_pct": -0.12,
               "price_source": "inverse_etf_own_ohlc"
             }
           },
@@ -5362,10 +5369,19 @@
             "breakdown_pct": 2.4
           },
           "signal_close": 53.470001220703125,
-          "entry_open": null,
-          "observed_sessions": [],
-          "outcomes": {},
-          "status": "pending_entry",
+          "entry_open": 46.290000915527344,
+          "observed_sessions": [
+            "2026-12-16"
+          ],
+          "outcomes": {
+            "1": {
+              "status": "valid",
+              "session_date": "2026-12-16",
+              "actual_etf_return_pct": -5.055,
+              "price_source": "inverse_etf_own_ohlc"
+            }
+          },
+          "status": "tracking",
           "quarantine_reason": null
         },
         {
@@ -5405,9 +5421,9 @@
             "median_change_pct": 0.18,
             "breakdown_pct": 25.0
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -1.07,
           "product_opening_gap_pct": 0.96,
-          "product_volume_ratio_20d": 0.86,
+          "product_volume_ratio_20d": 0.87,
           "no_chase": false
         },
         {
@@ -5415,16 +5431,16 @@
           "inverse_symbol": "SPXS",
           "inverse_name": "Direxion Daily S&P 500 Bear 3X",
           "daily_target": -3,
-          "bear_score": 25.2,
+          "bear_score": 24.8,
           "status": "waiting",
           "constituent_count": 64,
           "evidence": {
             "coverage": 64,
-            "negative_breadth_pct": 43.8,
-            "median_change_pct": 0.17,
-            "breakdown_pct": 4.7
+            "negative_breadth_pct": 42.2,
+            "median_change_pct": 0.35,
+            "breakdown_pct": 6.2
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -1.8,
           "product_opening_gap_pct": -1.35,
           "product_volume_ratio_20d": 0.68,
           "no_chase": false
@@ -5440,10 +5456,10 @@
           "evidence": {
             "coverage": 65,
             "negative_breadth_pct": 35.4,
-            "median_change_pct": 1.43,
+            "median_change_pct": 1.48,
             "breakdown_pct": 6.2
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -2.15,
           "product_opening_gap_pct": -6.84,
           "product_volume_ratio_20d": 1.32,
           "no_chase": false
@@ -5460,7 +5476,7 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -3.27,
           "product_opening_gap_pct": 0.16,
           "product_volume_ratio_20d": 0.69,
           "no_chase": false
@@ -5477,7 +5493,7 @@
             "coverage": 2,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -0.19,
           "product_opening_gap_pct": -0.56,
           "product_volume_ratio_20d": 0.83,
           "no_chase": false
@@ -5496,7 +5512,7 @@
             "median_change_pct": 1.95,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -1.81,
           "product_opening_gap_pct": -4.15,
           "product_volume_ratio_20d": 0.9,
           "no_chase": false
@@ -5513,7 +5529,7 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -3.41,
           "product_opening_gap_pct": 1.76,
           "product_volume_ratio_20d": 0.69,
           "no_chase": false
@@ -5532,17 +5548,17 @@
             "median_change_pct": 6.15,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": null,
-          "product_opening_gap_pct": -15.01,
-          "product_volume_ratio_20d": 1.15,
+          "product_session_change_pct": -5.06,
+          "product_opening_gap_pct": -15.0,
+          "product_volume_ratio_20d": 1.16,
           "no_chase": false
         }
       ],
       "summary": {
         "1": {
-          "samples": 71,
-          "win_rate_pct": 53.5,
-          "average_return_pct": 1.278
+          "samples": 72,
+          "win_rate_pct": 52.8,
+          "average_return_pct": 1.191
         },
         "2": {
           "samples": 71,
@@ -5550,9 +5566,9 @@
           "average_return_pct": 1.302
         },
         "3": {
-          "samples": 70,
-          "win_rate_pct": 58.6,
-          "average_return_pct": 2.964
+          "samples": 71,
+          "win_rate_pct": 57.7,
+          "average_return_pct": 2.921
         },
         "5": {
           "samples": 70,
