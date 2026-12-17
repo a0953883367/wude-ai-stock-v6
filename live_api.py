@@ -58,6 +58,18 @@ PRIVATE_RESEARCH_BROWSER_ORIGIN = "https://wude-ai-stock-app.vercel.app"
 PRIVATE_RESEARCH_BROWSER_PATH = "/api/private/us-research"
 
 
+def _n8n_quote_header_values(handler: Any) -> list[str]:
+    """Read the dedicated header, preserving duplicate values on HTTP requests."""
+    headers = getattr(handler, "headers", None)
+    if headers is None:
+        return []
+    get_all = getattr(headers, "get_all", None)
+    if callable(get_all):
+        return get_all("X-N8N-Quote-Token", [])
+    value = headers.get("X-N8N-Quote-Token")
+    return [] if value is None else [value]
+
+
 def _free_us_quote_mode() -> bool:
     return os.getenv("ALPACA_DATA_MODE", "").strip().lower() == "free_delayed"
 
@@ -847,6 +859,16 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
         except (TypeError, ValueError):
             return False
 
+    def _n8n_quote_authorized(self, path: str) -> bool:
+        """Dedicated, opt-in server credential for GET /api/live only."""
+        if getattr(self, "command", "") != "GET" or path != "/api/live":
+            return False
+        values = _n8n_quote_header_values(self)
+        expected = os.getenv("N8N_QUOTE_READ_TOKEN", "").strip()
+        if len(values) != 1 or len(expected) < 32:
+            return False
+        return hmac.compare_digest(values[0].strip().encode("utf-8"), expected.encode("utf-8"))
+
     def _authorized(self) -> bool:
         supplied = self.headers.get("X-Live-Token", "").strip()
         return (
@@ -904,6 +926,10 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
+        quote_token_present = bool(_n8n_quote_header_values(self))
+        if quote_token_present and parsed.path != "/api/live":
+            self._send(HTTPStatus.FORBIDDEN, {"ok": False, "error": "read-only quote credential"})
+            return
         if parsed.path == "/health":
             health = self.service.health()
             health["private_us_research_view"] = "US-PRIVATE-RESEARCH-VIEW-V1"
@@ -997,7 +1023,11 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
             self._send(HTTPStatus.NOT_FOUND, {"ok": False, "error": "not found"})
             return
         requires_owner = parsed.path.startswith("/api/trading/")
-        if not (self._owner_authorized() if requires_owner else self._authorized()):
+        if quote_token_present:
+            authorized = self._n8n_quote_authorized(parsed.path)
+        else:
+            authorized = self._owner_authorized() if requires_owner else self._authorized()
+        if not authorized:
             self._send(HTTPStatus.UNAUTHORIZED, {"ok": False, "error": "owner authentication required"})
             return
         if not self.rate_limiter.allow():
@@ -1045,7 +1075,7 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
             result = self.service.fetch(
                 query.get("symbol", [""])[0],
                 query.get("market", [""])[0],
-                include_options=query.get("options", ["1"])[0] != "0",
+                include_options=not quote_token_present and query.get("options", ["1"])[0] != "0",
             )
         except ValueError as exc:
             self._send(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
@@ -1072,6 +1102,9 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
+        if _n8n_quote_header_values(self):
+            self._send(HTTPStatus.FORBIDDEN, {"ok": False, "error": "read-only credential"})
+            return
         if parsed.path == "/api/agent/stock-analysis":
             # Existing signed read-only devices may read public report research.
             # Reuse the explicit owner/device validator, never public/site/proxy fallbacks.
