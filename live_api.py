@@ -847,6 +847,16 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
         except (TypeError, ValueError):
             return False
 
+    def _n8n_quote_authorized(self, path: str) -> bool:
+        """Dedicated, opt-in server credential for GET /api/live only."""
+        if getattr(self, "command", "") != "GET" or path != "/api/live":
+            return False
+        values = self.headers.get_all("X-N8N-Quote-Token", [])
+        expected = os.getenv("N8N_QUOTE_READ_TOKEN", "").strip()
+        if len(values) != 1 or len(expected) < 32:
+            return False
+        return hmac.compare_digest(values[0].strip().encode("utf-8"), expected.encode("utf-8"))
+
     def _authorized(self) -> bool:
         supplied = self.headers.get("X-Live-Token", "").strip()
         return (
@@ -997,7 +1007,11 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
             self._send(HTTPStatus.NOT_FOUND, {"ok": False, "error": "not found"})
             return
         requires_owner = parsed.path.startswith("/api/trading/")
-        if not (self._owner_authorized() if requires_owner else self._authorized()):
+        if self.headers.get_all("X-N8N-Quote-Token", []):
+            authorized = self._n8n_quote_authorized(parsed.path)
+        else:
+            authorized = self._owner_authorized() if requires_owner else self._authorized()
+        if not authorized:
             self._send(HTTPStatus.UNAUTHORIZED, {"ok": False, "error": "owner authentication required"})
             return
         if not self.rate_limiter.allow():
@@ -1072,6 +1086,9 @@ class LiveRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
+        if self.headers.get_all("X-N8N-Quote-Token", []):
+            self._send(HTTPStatus.FORBIDDEN, {"ok": False, "error": "read-only credential"})
+            return
         if parsed.path == "/api/agent/stock-analysis":
             # Existing signed read-only devices may read public report research.
             # Reuse the explicit owner/device validator, never public/site/proxy fallbacks.
