@@ -156,7 +156,20 @@ def attest_frozen_tw_row(row: dict[str, Any], record: dict[str, Any] | None) -> 
         proof["reason"] = "previous_source_session_mismatch"
         return result
     previous_source = row.get("tw_price_source")
-    if previous_source is not None and previous_source != source:
+    # TWSE's CSV and OpenAPI both supply STOCK_DAY_ALL. Only accept
+    # independent OpenAPI re-verification of an already verified CSV candle.
+    # Do not bypass the raw record, session, price or volume checks.
+    csv_recheck = (
+        previous_source == "TWSE Open Data" and source == "TWSE OpenAPI"
+        and previous_session == session
+        and row.get("tw_official_price_available") is True
+        and row.get("market_contract_valid") is True
+        and row.get("source_daily_ohlcv_complete") is True
+        and row.get("source_daily_ohlcv_session_date") == session
+        and row.get("tw_price_unit") == "TWD/shares"
+        and row.get("official_volume") is not None
+    )
+    if previous_source is not None and previous_source != source and not csv_recheck:
         proof["reason"] = "previous_source_mismatch"
         return result
     if row.get("tw_price_unit") not in (None, "TWD/shares"):
@@ -175,6 +188,8 @@ def attest_frozen_tw_row(row: dict[str, Any], record: dict[str, Any] | None) -> 
         tw_official_price_available=True, tw_official_session_date=session,
         tw_price_source=source, tw_price_unit="TWD/shares",
     )
+    if csv_recheck:
+        proof["previous_source"] = previous_source
     proof.update(status="attested", reason="exact_frozen_candle_match")
     return result
 

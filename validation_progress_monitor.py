@@ -558,6 +558,23 @@ def _observe_market(
         })
         return
 
+    # A capped validation window cannot accumulate another day. Keep
+    # regression detection above this guard and signal health independent.
+    track = ((validation.get("tracks") or {}).get("million_forward_60d") or {}).get(market) or {}
+    target = int(track.get("target_days") or validation.get("target_trading_days") or 60)
+    if target > 0 and completed == previous and completed >= target:
+        delivered = _resolve_alert(state, market)
+        detail = f"{session_date} 已達 {target} 天目標，停止累計停滯次數"
+        market_state.update({
+            "status": "ok", "last_session_date": session_date,
+            "stalled_sessions": 0, "alert_notified": False, "detail": detail,
+        })
+        if delivered and old_status in {"warning", "critical"}:
+            event = _recovery_event(market, session_date, previous, completed, updated_at)
+            event["message"] = f"✅ {MARKET_LABEL[market]}驗證已達 {target} 天，解除停滯警示。"
+            _queue(state, event)
+        return
+
     if session_date == last_session:
         if completed > previous:
             market_state.update({
