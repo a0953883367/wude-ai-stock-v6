@@ -296,3 +296,23 @@ def test_lowercase_market_and_symbol_share_existing_normalization():
     assert output[0]['shadow_daily_ohlcv_proof']['reason'] == 'unsupported_emerging_market'
     assert output[0]['symbol'] == '7815.two'
     assert output[0]['market'] == 'tw'
+
+
+def test_twse_csv_recheck_requires_two_matching_complete_candles():
+    row = frozen(tw_price_source="TWSE Open Data", tw_official_price_available=True,
+                 official_volume=23145193, source_daily_ohlcv_complete=True,
+                 source_daily_ohlcv_session_date="2026-10-08")
+    original = copy.deepcopy(row)
+    result = attestation.attest_frozen_tw_row(row, record())
+    assert row == original
+    assert result["source_daily_ohlcv_complete"] is True
+    assert result["shadow_daily_ohlcv_proof"]["previous_source"] == "TWSE Open Data"
+    assert result["tw_price_source"] == "TWSE OpenAPI"
+    assert result["price"] == row["price"]
+    for key in ("official_volume", "tw_official_session_date", "tw_price_unit",
+                "market_contract_valid", "source_daily_ohlcv_complete",
+                "source_daily_ohlcv_session_date", "tw_official_price_available"):
+        bad = attestation.attest_frozen_tw_row({**row, key: None}, record())
+        assert bad["source_daily_ohlcv_complete"] is False
+    for changed in (record(TradeVolume="1"), record(ClosingPrice="2551")):
+        assert not attestation.attest_frozen_tw_row(row, changed)["source_daily_ohlcv_complete"]
