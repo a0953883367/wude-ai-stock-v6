@@ -440,3 +440,24 @@ def test_intraday_and_non_close_periods_do_not_advance_observer(tmp_path: Path) 
         period="noon", updated_at="2026-08-24 12:00:00",
     )
     assert state["markets"]["TW"]["last_session_date"] == ""
+
+
+def test_capped_window_clears_stall_but_keeps_regression(tmp_path: Path) -> None:
+    def observe(day):
+        return update_validation_progress_monitor(
+            tmp_path, _rows("TW", day), period="evening", updated_at=day+" 20:00:00",
+        )
+    _source(tmp_path, 60, 42)
+    observe("2026-08-24")
+    state = observe("2026-08-25")
+    assert state["markets"]["TW"]["status"] == "ok"
+    path = tmp_path / "validation_progress_monitor.json"
+    state["markets"]["TW"].update(status="critical", stalled_sessions=20, alert_notified=True)
+    state["pending_notifications"].append(dict(type="validation_stall", market="TW", id="old"))
+    _write(path, state)
+    for day in ("2026-08-25", "2026-08-26"):
+        state = observe(day)
+        assert state["markets"]["TW"]["stalled_sessions"] == 0
+        assert [x["type"] for x in state["pending_notifications"]] == ["validation_recovery"]
+    _source(tmp_path, 59, 42)
+    assert observe("2026-08-27")["markets"]["TW"]["status"] == "critical"
