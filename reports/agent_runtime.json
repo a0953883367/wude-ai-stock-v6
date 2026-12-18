@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-17T20:41:09+00:00",
+  "generated_at": "2026-12-18T00:51:19+00:00",
   "status": "attention",
   "status_label": "Agent 執行需要注意",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-18T04:41:06.349477+08:00",
+    "checked_at": "2026-12-18T08:51:14.821406+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-18T04:41:04.335826+08:00",
+    "checked_at": "2026-12-18T08:51:12.907747+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -2228,8 +2228,8 @@
       "2026-12-18:morning": {
         "period": "morning",
         "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
       },
       "2026-12-18:noon": {
         "period": "noon",
@@ -4327,6 +4327,11 @@
             "at": "2026-12-18T04:40:58.279204+08:00",
             "guard_run_id": "50152587817",
             "state": "dispatch_accepted"
+          },
+          {
+            "at": "2026-12-18T08:51:06.655318+08:00",
+            "guard_run_id": "50195945930",
+            "state": "dispatch_accepted"
           }
         ],
         "status": "awaiting_verification",
@@ -4385,7 +4390,7 @@
           "research"
         ],
         "files": 9,
-        "bytes": 166080,
+        "bytes": 75933,
         "truncated": true,
         "cross_domain_reads": false
       },
@@ -4727,7 +4732,7 @@
   },
   "context_efficiency": {
     "status": "passed",
-    "average_reduction_pct": 36.36,
+    "average_reduction_pct": 36.39,
     "exact_provider_tokens": false,
     "dynamic_skill_loading": true,
     "dynamic_tool_schema_loading": true,

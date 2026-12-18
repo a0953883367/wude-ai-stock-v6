@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-18T08:51:06.655318+08:00",
+  "checked_at": "2026-12-18T08:51:12.907747+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2182,13 +2182,7 @@
       "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [
-    {
-      "incident_key": "2026-12-18:morning",
-      "period": "morning",
-      "kind": "data_refresh"
-    }
-  ],
+  "next_actions": [],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -4293,10 +4287,10 @@
         {
           "at": "2026-12-18T08:51:06.655318+08:00",
           "guard_run_id": "50195945930",
-          "state": "reserved"
+          "state": "dispatch_accepted"
         }
       ],
-      "status": "reserved",
+      "status": "awaiting_verification",
       "verified_at": "2026-12-18T01:54:10.064076+08:00",
       "report_updated_at": "2026-12-18 01:27:28",
       "reason": "current data requires silent refresh; no delivery receipt is created"
