@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-18T08:51:12.907747+08:00",
+  "checked_at": "2026-12-18T09:28:57.353040+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2194,7 +2194,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-18 04:42:54",
+        "updated_at": "2026-12-18 09:12:28",
         "error": null
       }
     },
@@ -4290,7 +4290,7 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
+      "status": "exhausted",
       "verified_at": "2026-12-18T01:54:10.064076+08:00",
       "report_updated_at": "2026-12-18 01:27:28",
       "reason": "current data requires silent refresh; no delivery receipt is created"
@@ -4313,17 +4313,15 @@
   "diagnosis": [
     "invalid_free_us_data"
   ],
-  "data_recovery_status": "ready_silent_refresh",
+  "data_recovery_status": "exhausted",
   "us_direction_verification": {
-    "status": "verified_current",
-    "reason": "immutable_eligible_snapshot_matches_official_session",
+    "status": "blocked_manual",
+    "reason": "calendar_refresh_failed_stopped",
     "needs_silent_refresh": false,
-    "verified_recovered": true,
+    "verified_recovered": false,
     "last_source_session_date": "2026-12-16",
-    "latest_official_session_date": "2026-12-16",
-    "historical_backfill_allowed": false,
-    "snapshot_id": "US:2026-12-16",
-    "captured_at": "2026-12-17 10:22:16"
+    "latest_official_session_date": "2026-12-17",
+    "historical_backfill_allowed": false
   },
   "capabilities": {
     "actions_read_confirmed": true,

@@ -2,14 +2,14 @@
   "system": "武得 AI 系統值班員 V1",
   "status": "critical",
   "status_label": "🔴 需要處理",
-  "checked_at": "2026-12-18T09:16:17+08:00",
+  "checked_at": "2026-12-18T09:28:53+08:00",
   "timezone": "Asia/Taipei",
   "report_updated_at": "2026-12-18 09:12:28",
-  "report_age_minutes": 3.8,
+  "report_age_minutes": 16.4,
   "counts": {
-    "ok": 24,
+    "ok": 25,
     "info": 9,
-    "warning": 5,
+    "warning": 4,
     "critical": 1
   },
   "checks": [
@@ -42,7 +42,7 @@
       "title": "股票資料更新",
       "level": "ok",
       "label": "正常",
-      "detail": "最近更新距今 3 分鐘",
+      "detail": "最近更新距今 16 分鐘",
       "action": ""
     },
     {
@@ -291,10 +291,10 @@
     {
       "code": "telegram_delivery",
       "title": "Telegram 即時通知",
-      "level": "warning",
-      "label": "注意",
-      "detail": "最近一次通知未送達：HTTPError；後端與串流未停止",
-      "action": "檢查專用 Bot 對話與 Railway Telegram 設定"
+      "level": "ok",
+      "label": "正常",
+      "detail": "最近一次已送達：2026-12-18T01:28:44+00:00",
+      "action": ""
     },
     {
       "code": "device_authorization",
@@ -317,7 +317,7 @@
       "title": "舊本人版同步（非主 App）",
       "level": "info",
       "label": "資訊",
-      "detail": "舊入口同步結果：failure；已與主 App 及正式計算隔離",
+      "detail": "本次未檢查舊入口；不影響主 App、Railway、報表或排名",
       "action": ""
     },
     {
@@ -334,7 +334,6 @@
     "現有 Agent 檢查固定快照；僅在合格窗口靜默補跑，禁止補造歷史預測",
     "檢查完成交易日、隔離紀錄、買點門檻與資料契約；只啟動影子診斷，不自動修改模型、權重或正式排名",
     "檢查對應行情授權與重新連線紀錄；另一市場、正式報表及排名維持獨立",
-    "檢查專用 Bot 對話與 Railway Telegram 設定",
     "檢查朋友版發布狀態與授權；不要把主 App、Railway 或正式排名一起判成失敗"
   ],
   "safety": {
