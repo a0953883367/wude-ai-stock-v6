@@ -319,7 +319,7 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18 04:42:54",
+  "updated_at": "2026-12-18 08:52:28",
   "mode": "event_level_shadow_learning_only",
   "status": "manual_review_available",
   "progress": {
@@ -64272,12 +64272,12 @@
         "source": "missed_strength_validation.json",
         "baseline_valid_sessions": {
           "TW": 72,
-          "US": 65
+          "US": 66
         },
         "paired_rule_registered": false,
         "related_experiment": {
           "source": "market_rotation_shadow.json",
-          "updated_at": "2026-12-18 04:42:54",
+          "updated_at": "2026-12-18 08:52:28",
           "status": "reported",
           "same_candidate": false,
           "scope": "正式V6 TOP10 對照 85%原分數＋15%同市場族群輪動排序；不是看跌反轉規則。",
@@ -64332,31 +64332,31 @@
             "US": {
               "summary_matches_outcomes": true,
               "summary": {
-                "valid_trading_days": 69,
+                "valid_trading_days": 70,
                 "invalid_trading_days": 0,
-                "baseline_net_profit_twd": -331467.55,
-                "rotation_net_profit_twd": -329172.78,
-                "rotation_incremental_net_profit_twd": 2294.77,
-                "baseline_net_return_pct": -33.1468,
-                "rotation_net_return_pct": -32.9173,
+                "baseline_net_profit_twd": -301687.29,
+                "rotation_net_profit_twd": -296494.29,
+                "rotation_incremental_net_profit_twd": 5193.0,
+                "baseline_net_return_pct": -30.1687,
+                "rotation_net_return_pct": -29.6494,
                 "strict_5of5_net_profit_twd": null,
                 "practical_4of5_net_profit_twd": null,
                 "review_status": "candidate_review",
                 "formal_ranking_locked": true,
                 "model_metrics": {
                   "baseline": {
-                    "samples": 690,
-                    "win_rate_pct": 42.6087,
-                    "misjudgment_rate_pct": 57.3913,
-                    "avg_net_return_pct": -0.4804,
-                    "opening_gap_invalidated": 64
+                    "samples": 700,
+                    "win_rate_pct": 43.2857,
+                    "misjudgment_rate_pct": 56.7143,
+                    "avg_net_return_pct": -0.431,
+                    "opening_gap_invalidated": 71
                   },
                   "rotation": {
-                    "samples": 690,
-                    "win_rate_pct": 42.7536,
-                    "misjudgment_rate_pct": 57.2464,
-                    "avg_net_return_pct": -0.4771,
-                    "opening_gap_invalidated": 60
+                    "samples": 700,
+                    "win_rate_pct": 43.4286,
+                    "misjudgment_rate_pct": 56.5714,
+                    "avg_net_return_pct": -0.4236,
+                    "opening_gap_invalidated": 66
                   },
                   "strict_5of5": {
                     "samples": 0,
@@ -64643,8 +64643,8 @@
         "monitoring": 3
       },
       "by_decision_usage": {
-        "usable": 9,
-        "limited_reference": 33,
+        "usable": 8,
+        "limited_reference": 34,
         "shadow_only": 7,
         "not_applicable": 6
       }
@@ -65928,7 +65928,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 77,
-              "samples": 25530,
+              "samples": 25718,
               "streams": 4
             },
             "stage": "manual_review_available",
@@ -65976,7 +65976,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 56,
-              "samples": 22787,
+              "samples": 22975,
               "streams": 4
             },
             "stage": "manual_review_available",
@@ -66024,7 +66024,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 38,
-              "samples": 15727,
+              "samples": 15915,
               "streams": 4
             },
             "stage": "manual_review_available",
@@ -66072,7 +66072,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 64,
-              "samples": 21029,
+              "samples": 21217,
               "streams": 4
             },
             "stage": "manual_review_available",
@@ -66120,7 +66120,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 57,
-              "samples": 18262,
+              "samples": 18450,
               "streams": 4
             },
             "stage": "manual_review_available",
@@ -66168,7 +66168,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 0,
-              "samples": 0,
+              "samples": 6487,
               "streams": 4
             },
             "stage": "collecting",
@@ -66408,11 +66408,11 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 67,
-              "samples": 141,
+              "sessions": 68,
+              "samples": 142,
               "by_market": {
                 "TW": 74,
-                "US": 67
+                "US": 68
               }
             },
             "stage": "manual_review_available",
@@ -66460,8 +66460,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 22638,
+              "sessions": 69,
+              "samples": 22802,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 9648,
@@ -66488,28 +66488,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
-                  "scored_samples": 9569,
-                  "session_count": 68,
-                  "direction_hit_pct": 51.46,
-                  "holdout_hit_pct": 45.38,
-                  "holdout_samples": 1851,
-                  "average_return_pct": -0.051,
-                  "average_strength": 74.56,
-                  "average_confidence": 74.56,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 10527,
+                  "scored_samples": 9709,
+                  "session_count": 69,
+                  "direction_hit_pct": 51.51,
+                  "holdout_hit_pct": 46.3,
+                  "holdout_samples": 1838,
+                  "average_return_pct": 0.044,
+                  "average_strength": 74.5,
+                  "average_confidence": 74.5,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
-                  "scored_samples": 2027,
-                  "session_count": 68,
-                  "direction_hit_pct": 49.48,
-                  "holdout_hit_pct": 40.69,
-                  "holdout_samples": 376,
-                  "average_return_pct": -0.2841,
-                  "average_strength": 70.29,
-                  "average_confidence": 70.29,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 2411,
+                  "scored_samples": 2051,
+                  "session_count": 69,
+                  "direction_hit_pct": 49.98,
+                  "holdout_hit_pct": 42.47,
+                  "holdout_samples": 365,
+                  "average_return_pct": -0.2319,
+                  "average_strength": 70.26,
+                  "average_confidence": 70.26,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -66519,12 +66519,12 @@
             "automatic_shadow_upgrade": false,
             "automatic_shadow_trust": true,
             "shadow_upgrade_status": "controlled_shadow_trust",
-            "decision_usage_level": "usable",
-            "decision_usage_label": "可使用",
-            "decision_usage_reason": "已通過專屬前向帳本守門，只能調整中央AI影子信任",
-            "may_affect_central_decision": true,
+            "decision_usage_level": "limited_reference",
+            "decision_usage_label": "限制參考",
+            "decision_usage_reason": "已達初評區間，只能輔助說明，不得直接改分或產生買點",
+            "may_affect_central_decision": false,
             "may_affect_formal_ranking": false,
-            "active_unit_trust": true,
+            "active_unit_trust": false,
             "formal_v6_automatic_promotion": false,
             "broker_orders": false
           }
@@ -66566,8 +66566,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 21182,
+              "sessions": 69,
+              "samples": 21345,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 9648,
@@ -66594,28 +66594,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
-                  "scored_samples": 8944,
-                  "session_count": 68,
-                  "direction_hit_pct": 50.86,
-                  "holdout_hit_pct": 49.51,
-                  "holdout_samples": 1745,
-                  "average_return_pct": -0.0855,
-                  "average_strength": 63.41,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 10527,
+                  "scored_samples": 9083,
+                  "session_count": 69,
+                  "direction_hit_pct": 51.06,
+                  "holdout_hit_pct": 50.57,
+                  "holdout_samples": 1744,
+                  "average_return_pct": 0.0191,
+                  "average_strength": 63.43,
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
-                  "scored_samples": 1996,
-                  "session_count": 68,
-                  "direction_hit_pct": 48.6,
-                  "holdout_hit_pct": 42.86,
-                  "holdout_samples": 357,
-                  "average_return_pct": -0.2472,
-                  "average_strength": 60.81,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 2411,
+                  "scored_samples": 2020,
+                  "session_count": 69,
+                  "direction_hit_pct": 48.96,
+                  "holdout_hit_pct": 43.55,
+                  "holdout_samples": 349,
+                  "average_return_pct": -0.1913,
+                  "average_strength": 60.61,
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -66666,8 +66666,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 16581,
+              "sessions": 69,
+              "samples": 16666,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 9648,
@@ -66694,28 +66694,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
-                  "scored_samples": 6316,
-                  "session_count": 68,
-                  "direction_hit_pct": 49.43,
-                  "holdout_hit_pct": 50.21,
-                  "holdout_samples": 1197,
-                  "average_return_pct": -0.3541,
-                  "average_strength": 41.14,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 10527,
+                  "scored_samples": 6381,
+                  "session_count": 69,
+                  "direction_hit_pct": 49.57,
+                  "holdout_hit_pct": 50.9,
+                  "holdout_samples": 1165,
+                  "average_return_pct": -0.29,
+                  "average_strength": 40.97,
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
-                  "scored_samples": 1658,
-                  "session_count": 68,
-                  "direction_hit_pct": 48.01,
-                  "holdout_hit_pct": 48.38,
-                  "holdout_samples": 308,
-                  "average_return_pct": -0.2908,
-                  "average_strength": 49.15,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 2411,
+                  "scored_samples": 1678,
+                  "session_count": 69,
+                  "direction_hit_pct": 48.21,
+                  "holdout_hit_pct": 52.17,
+                  "holdout_samples": 299,
+                  "average_return_pct": -0.2383,
+                  "average_strength": 49.01,
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -66766,7 +66766,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
+              "sessions": 69,
               "samples": 1684,
               "by_cohort": {
                 "TW_STOCK": {
@@ -66794,28 +66794,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
+                  "matured_rows": 10527,
                   "scored_samples": 301,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": 48.84,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": -0.3399,
-                  "average_strength": 2.15,
-                  "average_confidence": 2.15,
-                  "latest_session": "2026-12-15"
+                  "average_strength": 2.12,
+                  "average_confidence": 2.12,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
+                  "matured_rows": 2411,
                   "scored_samples": 179,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": 46.37,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": -0.0096,
-                  "average_strength": 5.79,
-                  "average_confidence": 5.79,
-                  "latest_session": "2026-12-15"
+                  "average_strength": 5.7,
+                  "average_confidence": 5.7,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -66915,7 +66915,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
+              "sessions": 69,
               "samples": 337,
               "by_cohort": {
                 "TW_STOCK": {
@@ -66943,28 +66943,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
+                  "matured_rows": 10527,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
+                  "matured_rows": 2411,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -67015,7 +67015,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
+              "sessions": 69,
               "samples": 3094,
               "by_cohort": {
                 "TW_STOCK": {
@@ -67043,28 +67043,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
+                  "matured_rows": 10527,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
+                  "matured_rows": 2411,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -67163,8 +67163,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 69,
-              "samples": 143
+              "sessions": 70,
+              "samples": 144
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -67213,8 +67213,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 17783,
+              "sessions": 69,
+              "samples": 17971,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 9648,
@@ -67241,28 +67241,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
-                  "scored_samples": 7642,
-                  "session_count": 68,
-                  "direction_hit_pct": 51.64,
-                  "holdout_hit_pct": 50.82,
+                  "matured_rows": 10527,
+                  "scored_samples": 7795,
+                  "session_count": 69,
+                  "direction_hit_pct": 50.66,
+                  "holdout_hit_pct": 47.39,
                   "holdout_samples": 1836,
-                  "average_return_pct": 0.1638,
-                  "average_strength": 46.62,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "average_return_pct": 0.289,
+                  "average_strength": 46.88,
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
-                  "scored_samples": 1749,
-                  "session_count": 68,
-                  "direction_hit_pct": 50.09,
-                  "holdout_hit_pct": 48.33,
+                  "matured_rows": 2411,
+                  "scored_samples": 1784,
+                  "session_count": 69,
+                  "direction_hit_pct": 49.1,
+                  "holdout_hit_pct": 43.57,
                   "holdout_samples": 420,
-                  "average_return_pct": -0.0508,
-                  "average_strength": 46.59,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "average_return_pct": 0.0351,
+                  "average_strength": 46.84,
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -67313,7 +67313,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
+              "sessions": 69,
               "samples": 0,
               "by_cohort": {
                 "TW_STOCK": {
@@ -67341,28 +67341,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
+                  "matured_rows": 10527,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
                   "average_confidence": 30.0,
-                  "latest_session": "2026-12-15"
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
+                  "matured_rows": 2411,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
                   "average_confidence": 30.0,
-                  "latest_session": "2026-12-15"
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -67413,8 +67413,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 16410,
+              "sessions": 69,
+              "samples": 16550,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 9648,
@@ -67441,28 +67441,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
-                  "scored_samples": 9174,
-                  "session_count": 68,
-                  "direction_hit_pct": 47.6,
-                  "holdout_hit_pct": 51.59,
-                  "holdout_samples": 1824,
-                  "average_return_pct": -0.0021,
-                  "average_strength": 60.03,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 10527,
+                  "scored_samples": 9314,
+                  "session_count": 69,
+                  "direction_hit_pct": 48.27,
+                  "holdout_hit_pct": 54.53,
+                  "holdout_samples": 1823,
+                  "average_return_pct": 0.0956,
+                  "average_strength": 60.07,
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
+                  "matured_rows": 2411,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -67512,7 +67512,7 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 24,
+              "sessions": 27,
               "samples": 8000
             },
             "stage": "collecting",
@@ -67562,8 +67562,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 3510,
+              "sessions": 69,
+              "samples": 3544,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 9648,
@@ -67590,28 +67590,28 @@
                   "latest_session": "2026-12-16"
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
+                  "matured_rows": 10527,
                   "scored_samples": 0,
-                  "session_count": 68,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 0,
                   "average_return_pct": null,
                   "average_strength": 0.0,
-                  "average_confidence": 82.86,
-                  "latest_session": "2026-12-15"
+                  "average_confidence": 82.82,
+                  "latest_session": "2026-12-16"
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
-                  "scored_samples": 1889,
-                  "session_count": 68,
-                  "direction_hit_pct": 51.83,
-                  "holdout_hit_pct": 43.24,
-                  "holdout_samples": 407,
-                  "average_return_pct": -0.2771,
-                  "average_strength": 58.01,
-                  "average_confidence": 82.49,
-                  "latest_session": "2026-12-15"
+                  "matured_rows": 2411,
+                  "scored_samples": 1923,
+                  "session_count": 69,
+                  "direction_hit_pct": 51.43,
+                  "holdout_hit_pct": 40.89,
+                  "holdout_samples": 406,
+                  "average_return_pct": -0.1961,
+                  "average_strength": 58.2,
+                  "average_confidence": 82.45,
+                  "latest_session": "2026-12-16"
                 }
               }
             },
@@ -67662,8 +67662,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 68,
-              "samples": 24966,
+              "sessions": 69,
+              "samples": 25154,
               "by_cohort": {
                 "TW_STOCK": {
                   "matured_rows": 10105,
@@ -67692,30 +67692,30 @@
                   "source_reliability_pct": 93.98
                 },
                 "US_STOCK": {
-                  "matured_rows": 10374,
-                  "scored_samples": 10374,
-                  "session_count": 68,
+                  "matured_rows": 10527,
+                  "scored_samples": 10527,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 1989,
                   "average_return_pct": null,
-                  "average_strength": 82.86,
+                  "average_strength": 82.82,
                   "average_confidence": 100.0,
-                  "latest_session": "2026-12-15",
-                  "source_reliability_pct": 99.07
+                  "latest_session": "2026-12-16",
+                  "source_reliability_pct": 99.09
                 },
                 "US_ETF": {
-                  "matured_rows": 2376,
-                  "scored_samples": 2376,
-                  "session_count": 68,
+                  "matured_rows": 2411,
+                  "scored_samples": 2411,
+                  "session_count": 69,
                   "direction_hit_pct": null,
                   "holdout_hit_pct": null,
                   "holdout_samples": 455,
                   "average_return_pct": null,
-                  "average_strength": 82.49,
+                  "average_strength": 82.45,
                   "average_confidence": 100.0,
-                  "latest_session": "2026-12-15",
-                  "source_reliability_pct": 99.16
+                  "latest_session": "2026-12-16",
+                  "source_reliability_pct": 99.17
                 }
               }
             },
@@ -68011,7 +68011,7 @@
             "connected_to_learning_governance": true,
             "progress": {
               "sessions": 20,
-              "samples": 401
+              "samples": 403
             },
             "stage": "manual_review_available",
             "uses_future_data": false,
@@ -68254,8 +68254,8 @@
             "source_available": true,
             "connected_to_learning_governance": true,
             "progress": {
-              "sessions": 65,
-              "samples": 1532
+              "sessions": 66,
+              "samples": 1549
             },
             "stage": "manual_review_available",
             "uses_future_data": false,

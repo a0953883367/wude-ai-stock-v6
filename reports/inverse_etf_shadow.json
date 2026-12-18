@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18 04:42:54",
+  "updated_at": "2026-12-18 08:52:28",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -5330,7 +5330,8 @@
             "2026-12-14",
             "2026-12-14",
             "2026-12-16",
-            "2026-12-16"
+            "2026-12-16",
+            "2026-12-17"
           ],
           "outcomes": {
             "1": {
@@ -5350,9 +5351,15 @@
               "session_date": "2026-12-16",
               "actual_etf_return_pct": -0.12,
               "price_source": "inverse_etf_own_ohlc"
+            },
+            "5": {
+              "status": "valid",
+              "session_date": "2026-12-17",
+              "actual_etf_return_pct": -3.516,
+              "price_source": "inverse_etf_own_ohlc"
             }
           },
-          "status": "tracking",
+          "status": "complete",
           "quarantine_reason": null
         },
         {
@@ -5373,7 +5380,8 @@
           "entry_open": 46.290000915527344,
           "observed_sessions": [
             "2026-12-16",
-            "2026-12-16"
+            "2026-12-16",
+            "2026-12-17"
           ],
           "outcomes": {
             "1": {
@@ -5386,6 +5394,12 @@
               "status": "valid",
               "session_date": "2026-12-16",
               "actual_etf_return_pct": -5.055,
+              "price_source": "inverse_etf_own_ohlc"
+            },
+            "3": {
+              "status": "valid",
+              "session_date": "2026-12-17",
+              "actual_etf_return_pct": -30.244,
               "price_source": "inverse_etf_own_ohlc"
             }
           },
@@ -5416,60 +5430,22 @@
       ],
       "current_candidates": [
         {
-          "group": "us_utilities",
-          "inverse_symbol": "SDP",
-          "inverse_name": "ProShares UltraShort Utilities",
-          "daily_target": -2,
-          "bear_score": 13.1,
-          "status": "waiting",
-          "constituent_count": 8,
-          "evidence": {
-            "coverage": 8,
-            "negative_breadth_pct": 12.5,
-            "median_change_pct": 1.61,
-            "breakdown_pct": 25.0
-          },
-          "product_session_change_pct": -1.07,
-          "product_opening_gap_pct": 0.96,
-          "product_volume_ratio_20d": 0.87,
-          "no_chase": false
-        },
-        {
-          "group": "us_broad",
-          "inverse_symbol": "SPXS",
-          "inverse_name": "Direxion Daily S&P 500 Bear 3X",
-          "daily_target": -3,
-          "bear_score": 12.7,
-          "status": "waiting",
-          "constituent_count": 64,
-          "evidence": {
-            "coverage": 64,
-            "negative_breadth_pct": 20.3,
-            "median_change_pct": 4.96,
-            "breakdown_pct": 6.2
-          },
-          "product_session_change_pct": -1.8,
-          "product_opening_gap_pct": -1.35,
-          "product_volume_ratio_20d": 0.69,
-          "no_chase": false
-        },
-        {
           "group": "us_technology",
           "inverse_symbol": "TECS",
           "inverse_name": "Direxion Daily Technology Bear 3X",
           "daily_target": -3,
-          "bear_score": 6.6,
+          "bear_score": 1.7,
           "status": "waiting",
           "constituent_count": 65,
           "evidence": {
             "coverage": 65,
-            "negative_breadth_pct": 9.2,
-            "median_change_pct": 6.46,
-            "breakdown_pct": 6.2
+            "negative_breadth_pct": 3.1,
+            "median_change_pct": 5.08,
+            "breakdown_pct": 0.0
           },
-          "product_session_change_pct": -2.15,
-          "product_opening_gap_pct": -6.84,
-          "product_volume_ratio_20d": 1.32,
+          "product_session_change_pct": -9.8,
+          "product_opening_gap_pct": -7.93,
+          "product_volume_ratio_20d": 1.08,
           "no_chase": false
         },
         {
@@ -5484,9 +5460,28 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": -3.27,
-          "product_opening_gap_pct": 0.16,
-          "product_volume_ratio_20d": 0.69,
+          "product_session_change_pct": -2.39,
+          "product_opening_gap_pct": -5.48,
+          "product_volume_ratio_20d": 0.88,
+          "no_chase": false
+        },
+        {
+          "group": "us_broad",
+          "inverse_symbol": "SPXS",
+          "inverse_name": "Direxion Daily S&P 500 Bear 3X",
+          "daily_target": -3,
+          "bear_score": 0.0,
+          "status": "waiting",
+          "constituent_count": 64,
+          "evidence": {
+            "coverage": 64,
+            "negative_breadth_pct": 0.0,
+            "median_change_pct": 4.16,
+            "breakdown_pct": 0.0
+          },
+          "product_session_change_pct": -6.34,
+          "product_opening_gap_pct": -3.79,
+          "product_volume_ratio_20d": 0.87,
           "no_chase": false
         },
         {
@@ -5501,9 +5496,9 @@
             "coverage": 2,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": -0.19,
-          "product_opening_gap_pct": -0.56,
-          "product_volume_ratio_20d": 0.83,
+          "product_session_change_pct": -2.78,
+          "product_opening_gap_pct": -2.61,
+          "product_volume_ratio_20d": 0.77,
           "no_chase": false
         },
         {
@@ -5517,12 +5512,12 @@
           "evidence": {
             "coverage": 6,
             "negative_breadth_pct": 0.0,
-            "median_change_pct": 6.21,
+            "median_change_pct": 4.42,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": -1.81,
-          "product_opening_gap_pct": -4.15,
-          "product_volume_ratio_20d": 0.91,
+          "product_session_change_pct": -8.19,
+          "product_opening_gap_pct": -5.5,
+          "product_volume_ratio_20d": 0.93,
           "no_chase": false
         },
         {
@@ -5537,9 +5532,9 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": -3.41,
-          "product_opening_gap_pct": 1.76,
-          "product_volume_ratio_20d": 0.69,
+          "product_session_change_pct": -4.61,
+          "product_opening_gap_pct": 1.58,
+          "product_volume_ratio_20d": 2.06,
           "no_chase": false
         },
         {
@@ -5553,12 +5548,31 @@
           "evidence": {
             "coverage": 41,
             "negative_breadth_pct": 0.0,
-            "median_change_pct": 13.88,
+            "median_change_pct": 8.06,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": -5.06,
-          "product_opening_gap_pct": -15.0,
-          "product_volume_ratio_20d": 1.2,
+          "product_session_change_pct": -17.5,
+          "product_opening_gap_pct": -10.94,
+          "product_volume_ratio_20d": 1.38,
+          "no_chase": false
+        },
+        {
+          "group": "us_utilities",
+          "inverse_symbol": "SDP",
+          "inverse_name": "ProShares UltraShort Utilities",
+          "daily_target": -2,
+          "bear_score": 0.0,
+          "status": "waiting",
+          "constituent_count": 8,
+          "evidence": {
+            "coverage": 8,
+            "negative_breadth_pct": 0.0,
+            "median_change_pct": 1.6,
+            "breakdown_pct": 0.0
+          },
+          "product_session_change_pct": -2.22,
+          "product_opening_gap_pct": -1.2,
+          "product_volume_ratio_20d": 0.72,
           "no_chase": false
         }
       ],
@@ -5574,14 +5588,14 @@
           "average_return_pct": 1.214
         },
         "3": {
-          "samples": 71,
-          "win_rate_pct": 57.7,
-          "average_return_pct": 2.921
+          "samples": 72,
+          "win_rate_pct": 56.9,
+          "average_return_pct": 2.46
         },
         "5": {
-          "samples": 70,
-          "win_rate_pct": 62.9,
-          "average_return_pct": 5.602
+          "samples": 71,
+          "win_rate_pct": 62.0,
+          "average_return_pct": 5.473
         }
       }
     }

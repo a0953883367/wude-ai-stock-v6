@@ -1,17 +1,20 @@
 {
-  "updated_at": "2026-12-18 04:42:54",
+  "updated_at": "2026-12-18 08:52:28",
   "period": "morning",
   "status": "blocked",
-  "reason": "forecast_window_missed_no_backfill",
+  "reason": "official_calendar_unavailable",
   "historical_predictions_backfilled": false,
-  "source_session_date": "2026-12-16",
-  "next_session_date": "2026-12-17",
-  "next_session_open": "2026-12-17T09:30:00-05:00",
+  "source_session_date": "2026-12-17",
   "calendar_refresh_attempts": [
     {
       "years": "2026",
       "attempted_at": "2026-10-10 00:09:35",
       "status": "verified"
+    },
+    {
+      "years": "2026,2027",
+      "attempted_at": "2026-12-18 08:52:28",
+      "status": "failed_stop_no_retry"
     }
   ],
   "calendar_relay_available": true,
@@ -508,6 +511,14 @@
       "source_session_date": "2026-12-16",
       "next_session_date": "2026-12-17",
       "next_session_open": "2026-12-17T09:30:00-05:00"
+    },
+    {
+      "updated_at": "2026-12-18 08:52:28",
+      "period": "morning",
+      "status": "blocked",
+      "reason": "official_calendar_unavailable",
+      "historical_predictions_backfilled": false,
+      "source_session_date": "2026-12-17"
     }
   ],
   "unrecorded_source_sessions": [
@@ -553,7 +564,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-14",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
   "last_captured_session_date": "2026-12-16"
 }
