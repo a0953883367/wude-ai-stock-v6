@@ -1,0 +1,33 @@
+name: V7 read-only OpenAI availability
+on:
+  push:
+    branches: [codex/v7-credential-check-1218]
+    paths: ['.github/workflows/v7-availability.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check model catalog only
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CONFIG_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.6-luna' }}
+        run: |
+          python3 - <<'PY'
+          import os,http.client,json
+          key=os.environ.get('OPENAI_API_KEY')
+          if not key:
+              raise SystemExit("credential unavailable")
+          c=http.client.HTTPSConnection('api.openai.com',timeout=15)
+          try:
+              c.request('GET','/v1/models',headers={'Authorization':'Bearer '+key})
+              r=c.getresponse()
+              print('catalog status',r.status)
+              if r.status!=200: raise SystemExit(1)
+              print('coach model listed',any(x.get('id')==os.environ['CONFIG_MODEL'] for x in json.loads(r.read())['data']))
+          except Exception:
+              raise SystemExit("catalog check unavailable") from None
+          finally:
+              c.close()
+          PY
