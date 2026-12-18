@@ -1,0 +1,19 @@
+name: Verify US history once
+on:
+  push:
+    branches: [codex/verify-us-1218-once]
+    paths: ['.github/workflows/check-history-once.yml']
+permissions: {}
+jobs:
+  validate:
+    if: github.run_attempt == 1 && github.event.before == 'b4067368e3f29a8e754963cfcbb293ce13c2339c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch existing source validation only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run stock-briefing.yml --repo a0953883367/wude-ai-stock-v6 --ref main -f source_validation_only=true -f us_daily_history=true
