@@ -2,24 +2,24 @@
   "system": "武得 AI 系統值班員 V1",
   "status": "warning",
   "status_label": "🟡 需要注意",
-  "checked_at": "2026-12-19T23:58:20+08:00",
+  "checked_at": "2026-12-20T00:08:32+08:00",
   "timezone": "Asia/Taipei",
-  "report_updated_at": "2026-12-19 23:53:31",
-  "report_age_minutes": 4.8,
+  "report_updated_at": "2026-12-20 00:03:51",
+  "report_age_minutes": 4.7,
   "counts": {
-    "ok": 25,
+    "ok": 23,
     "info": 12,
-    "warning": 3,
+    "warning": 4,
     "critical": 0
   },
   "checks": [
     {
       "code": "history_archive_storage",
       "title": "歷史資料保存",
-      "level": "ok",
-      "label": "正常",
-      "detail": "封存容量 598.2 MB；可壓縮 0 份；未發現校驗錯誤",
-      "action": ""
+      "level": "warning",
+      "label": "注意",
+      "detail": "報表容量 601.6 MB，已有 0 份可進入受控壓縮",
+      "action": "先建立並驗證壓縮副本；未通過不得移除原檔"
     },
     {
       "code": "prediction_evidence_backup",
@@ -43,14 +43,6 @@
       "level": "ok",
       "label": "正常",
       "detail": "週末休市；最近完成交易日 2026-12-18 已正確入帳，報表距今 0.1 小時",
-      "action": ""
-    },
-    {
-      "code": "report_period_alignment",
-      "title": "晚報時段同步",
-      "level": "ok",
-      "label": "正常",
-      "detail": "20:00 後的最新固定報表已是 evening",
       "action": ""
     },
     {
@@ -130,7 +122,7 @@
       "title": "台股核心資料",
       "level": "ok",
       "label": "正常",
-      "detail": "價格 192、法人 191、信用 188",
+      "detail": "價格 192、法人 189、信用 188",
       "action": ""
     },
     {
@@ -170,7 +162,7 @@
       "title": "Tiingo 免費版覆蓋測試",
       "level": "info",
       "label": "資訊",
-      "detail": "免費版分批收集中，目前已嘗試 94 檔；尚未切換半套快取",
+      "detail": "免費版分批收集中，目前已嘗試 141 檔；尚未切換半套快取",
       "action": "後續固定報告會自動續抓；只測涵蓋率，不影響正式排名與結算"
     },
     {
@@ -229,7 +221,7 @@
       "detail": "台美股共 133 組事前樣本；5／45／60／126日依到期順序結算，正式V6未變更",
       "action": "",
       "cohort_count": 133,
-      "ledger_updated_at": "2026-12-19 23:53:31"
+      "ledger_updated_at": "2026-12-20 00:03:51"
     },
     {
       "code": "unified_evidence",
@@ -338,6 +330,7 @@
     }
   ],
   "action_required": [
+    "先建立並驗證壓縮副本；未通過不得移除原檔",
     "現有 Agent 檢查固定快照；僅在合格窗口靜默補跑，禁止補造歷史預測",
     "檢查對應行情授權與重新連線紀錄；另一市場、正式報表及排名維持獨立",
     "檢查朋友版發布狀態與授權；不要把主 App、Railway 或正式排名一起判成失敗"
