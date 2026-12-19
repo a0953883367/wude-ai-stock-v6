@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-19T09:15:02.611194+08:00",
+  "checked_at": "2026-12-19T10:24:40.722820+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2190,8 +2190,8 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "generated_suppressed",
-      "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable",
+      "status": "expired",
+      "reason": "no valid receipt; expired reports must not be sent",
       "diagnosis": [
         "invalid_free_us_data",
         "missing_fixed_generation"
@@ -2222,7 +2222,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-19 06:58:50",
+        "updated_at": "2026-12-19 09:17:19",
         "error": null
       }
     },
@@ -4361,8 +4361,8 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
-      "reason": "current data requires silent refresh; no delivery receipt is created"
+      "status": "blocked_manual",
+      "reason": "calendar_refresh_failed_stopped"
     }
   },
   "permission_probe": {
@@ -4379,10 +4379,8 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [
-    "invalid_free_us_data"
-  ],
-  "data_recovery_status": "ready_silent_refresh",
+  "diagnosis": [],
+  "data_recovery_status": "blocked_manual",
   "us_direction_verification": {
     "status": "blocked_manual",
     "reason": "calendar_refresh_failed_stopped",
