@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-20T23:21:50.269068+08:00",
+  "checked_at": "2026-12-21T01:15:41.291400+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2236,9 +2236,33 @@
       "attempts": [],
       "status": "expired",
       "reason": "no valid receipt; expired reports must not be sent"
+    },
+    "2026-12-21:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-21:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-21:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-21:morning",
+      "period": "morning",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -2250,7 +2274,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-20 18:00:10",
+        "updated_at": "2026-12-21 00:32:39",
         "error": null
       }
     },
@@ -4455,6 +4479,18 @@
         }
       ],
       "status": "awaiting_verification",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
+    },
+    "2026-12-21:morning": {
+      "period": "morning",
+      "attempts": [
+        {
+          "at": "2026-12-21T01:15:41.291400+08:00",
+          "guard_run_id": "50655323646",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
       "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
