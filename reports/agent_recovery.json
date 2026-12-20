@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-20T10:03:24.913532+08:00",
+  "checked_at": "2026-12-20T16:29:58.156809+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2228,8 +2228,8 @@
     "2026-12-20:noon": {
       "period": "noon",
       "attempts": [],
-      "status": "waiting_window",
-      "reason": "primary delivery grace / future period"
+      "status": "expired",
+      "reason": "no valid receipt; expired reports must not be sent"
     },
     "2026-12-20:evening": {
       "period": "evening",
@@ -2238,7 +2238,13 @@
       "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-20:noon",
+      "period": "noon",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -4432,6 +4438,18 @@
       ],
       "status": "exhausted",
       "reason": "current data requires silent refresh; no delivery receipt is created"
+    },
+    "2026-12-20:noon": {
+      "period": "noon",
+      "attempts": [
+        {
+          "at": "2026-12-20T16:29:58.156809+08:00",
+          "guard_run_id": "50602013459",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
   "permission_probe": {
@@ -4451,7 +4469,7 @@
   "diagnosis": [
     "invalid_free_us_data"
   ],
-  "data_recovery_status": "exhausted",
+  "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
     "status": "blocked_manual",
     "reason": "calendar_refresh_failed_stopped",
