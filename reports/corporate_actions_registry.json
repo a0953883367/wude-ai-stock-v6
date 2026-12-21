@@ -1,6 +1,6 @@
 {
   "schema": "wude.corporate_actions_registry.v1",
-  "updated_at": "2026-12-19T23:51:56.395243+00:00",
+  "updated_at": "2026-12-21T00:25:34.648311+00:00",
   "records": {
     "6781.TW": {
       "symbol": "6781.TW",
@@ -3935,7 +3935,8 @@
       "source": "tpex_securities",
       "display_name": "永豐美國科技",
       "asset_type": "ETF",
-      "present": true
+      "present": null,
+      "source_unavailable": true
     },
     "00770.TW": {
       "symbol": "00770.TW",
@@ -4619,7 +4620,8 @@
       "source": "tpex_emerging_securities",
       "display_name": "元澄半導體",
       "asset_type": "STOCK",
-      "present": true
+      "present": false,
+      "missing_observations": 1
     },
     "7815.TWO": {
       "symbol": "7815.TWO",
@@ -4632,7 +4634,8 @@
       "source": "tpex_emerging_securities",
       "display_name": "新特",
       "asset_type": "STOCK",
-      "present": true
+      "present": false,
+      "missing_observations": 1
     },
     "2324.TW": {
       "symbol": "2324.TW",
@@ -5296,7 +5299,10 @@
       "present": true
     }
   },
-  "missing_observations": {},
+  "missing_observations": {
+    "7415.TWO": 1,
+    "7815.TWO": 1
+  },
   "policy": {
     "shadow_only": true,
     "updates_active_universe": false,
