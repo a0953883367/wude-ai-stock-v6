@@ -2,14 +2,14 @@
   "system": "武得 AI 系統值班員 V1",
   "status": "warning",
   "status_label": "🟡 需要注意",
-  "checked_at": "2026-12-22T11:19:11+08:00",
+  "checked_at": "2026-12-22T12:00:22+08:00",
   "timezone": "Asia/Taipei",
   "report_updated_at": "2026-12-22 07:12:03",
-  "report_age_minutes": 247.1,
+  "report_age_minutes": 288.3,
   "counts": {
-    "ok": 25,
+    "ok": 24,
     "info": 9,
-    "warning": 5,
+    "warning": 6,
     "critical": 0
   },
   "checks": [
@@ -40,10 +40,10 @@
     {
       "code": "report_freshness",
       "title": "股票資料更新",
-      "level": "ok",
-      "label": "正常",
-      "detail": "最近更新距今 247 分鐘",
-      "action": ""
+      "level": "warning",
+      "label": "注意",
+      "detail": "最近更新距今 4.8 小時",
+      "action": "若已跨過下一個排程時間，檢查排程是否延遲"
     },
     {
       "code": "report_delivery",
@@ -293,7 +293,7 @@
       "title": "Telegram 即時通知",
       "level": "ok",
       "label": "正常",
-      "detail": "最近一次已送達：2026-12-22T03:19:09+00:00",
+      "detail": "最近一次已送達：2026-12-22T04:00:10+00:00",
       "action": ""
     },
     {
@@ -332,6 +332,7 @@
   "action_required": [
     "先建立並驗證壓縮副本；未通過不得移除原檔",
     "核對官方事件或失效來源；正式名單、歷史資料、排名與下單維持鎖定",
+    "若已跨過下一個排程時間，檢查排程是否延遲",
     "現有 Agent 檢查固定快照；僅在合格窗口靜默補跑，禁止補造歷史預測",
     "檢查對應行情授權與重新連線紀錄；另一市場、正式報表及排名維持獨立",
     "檢查朋友版發布狀態與授權；不要把主 App、Railway 或正式排名一起判成失敗"
