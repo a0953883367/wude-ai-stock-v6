@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-22T06:56:40+00:00",
+  "generated_at": "2026-12-22T11:28:53+00:00",
   "status": "active",
   "status_label": "三個 Agent 已實際工作；2 項等待輸入",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-22T12:00:36.200269+08:00",
+    "checked_at": "2026-12-22T19:28:48.262186+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-22T12:00:35.338693+08:00",
+    "checked_at": "2026-12-22T19:28:47.413641+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -2346,14 +2346,14 @@
       "2026-12-22:noon": {
         "period": "noon",
         "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "status": "expired",
+        "reason": "no valid receipt; expired reports must not be sent"
       },
       "2026-12-22:evening": {
         "period": "evening",
         "attempts": [],
-        "status": "waiting_window",
-        "reason": "primary delivery grace / future period"
+        "status": "generated_suppressed",
+        "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
       }
     },
     "data_incidents": {
@@ -4607,8 +4607,8 @@
       "2026-12-22:noon": {
         "period": "noon",
         "attempts": [],
-        "status": "waiting_primary_or_active_run",
-        "reason": "current data requires silent refresh; no delivery receipt is created"
+        "status": "blocked_manual",
+        "reason": "calendar_refresh_failed_stopped"
       }
     },
     "us_direction_verification": {
@@ -4659,7 +4659,7 @@
           "research"
         ],
         "files": 9,
-        "bytes": 76162,
+        "bytes": 164923,
         "truncated": true,
         "cross_domain_reads": false
       },
@@ -4714,7 +4714,7 @@
       },
       "status": "completed",
       "status_label": "已實際核對影子進度與安全鎖",
-      "summary": "已讀取影子證據：向前驗證 60/60 日、錯誤事件 2115 筆、成熟學習 278484 筆；影子升退版是否啟用以安全政策與有效樣本為準。",
+      "summary": "已讀取影子證據：向前驗證 60/60 日、錯誤事件 2155 筆、成熟學習 279525 筆；影子升退版是否啟用以安全政策與有效樣本為準。",
       "evidence": {
         "checked_files": {
           "validation_60d.json": true,
@@ -4726,11 +4726,11 @@
         },
         "validation_days": 60,
         "target_days": 60,
-        "eligible_samples": 5348,
-        "independent_error_events": 2115,
+        "eligible_samples": 5421,
+        "independent_error_events": 2155,
         "guard_status": "warning",
         "learning_units": 11,
-        "matured_learning_rows": 278484,
+        "matured_learning_rows": 279525,
         "active_shadow_trust_streams": 10,
         "self_learning_enabled": true,
         "automatic_shadow_promotion": true,
@@ -5001,7 +5001,7 @@
   },
   "context_efficiency": {
     "status": "passed",
-    "average_reduction_pct": 36.39,
+    "average_reduction_pct": 36.37,
     "exact_provider_tokens": false,
     "dynamic_skill_loading": true,
     "dynamic_tool_schema_loading": true,
