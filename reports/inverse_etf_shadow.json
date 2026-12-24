@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25 02:07:27",
+  "updated_at": "2026-12-25 02:44:29",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -5480,29 +5480,57 @@
             "breakdown_pct": 2.4
           },
           "signal_close": 37.7599983215332,
-          "entry_open": null,
-          "observed_sessions": [],
-          "outcomes": {},
-          "status": "pending_entry",
+          "entry_open": 39.470001220703125,
+          "observed_sessions": [
+            "2026-12-23"
+          ],
+          "outcomes": {
+            "1": {
+              "status": "valid",
+              "session_date": "2026-12-23",
+              "actual_etf_return_pct": -9.02,
+              "price_source": "inverse_etf_own_ohlc"
+            }
+          },
+          "status": "tracking",
           "quarantine_reason": null
         }
       ],
       "current_candidates": [
         {
+          "group": "us_semiconductor",
+          "inverse_symbol": "SOXS",
+          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
+          "daily_target": -3,
+          "bear_score": 24.1,
+          "status": "waiting",
+          "constituent_count": 41,
+          "evidence": {
+            "coverage": 41,
+            "negative_breadth_pct": 43.9,
+            "median_change_pct": 0.36,
+            "breakdown_pct": 0.0
+          },
+          "product_session_change_pct": -9.02,
+          "product_opening_gap_pct": 4.53,
+          "product_volume_ratio_20d": 0.83,
+          "no_chase": false
+        },
+        {
           "group": "us_technology",
           "inverse_symbol": "TECS",
           "inverse_name": "Direxion Daily Technology Bear 3X",
           "daily_target": -3,
-          "bear_score": 26.2,
+          "bear_score": 11.8,
           "status": "waiting",
           "constituent_count": 65,
           "evidence": {
             "coverage": 65,
-            "negative_breadth_pct": 47.7,
-            "median_change_pct": 0.14,
+            "negative_breadth_pct": 21.5,
+            "median_change_pct": 1.25,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -5.01,
           "product_opening_gap_pct": 1.76,
           "product_volume_ratio_20d": 0.48,
           "no_chase": false
@@ -5512,37 +5540,18 @@
           "inverse_symbol": "SPXS",
           "inverse_name": "Direxion Daily S&P 500 Bear 3X",
           "daily_target": -3,
-          "bear_score": 12.4,
+          "bear_score": 10.7,
           "status": "waiting",
           "constituent_count": 64,
           "evidence": {
             "coverage": 64,
-            "negative_breadth_pct": 21.9,
-            "median_change_pct": 0.84,
+            "negative_breadth_pct": 18.8,
+            "median_change_pct": 1.36,
             "breakdown_pct": 1.6
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -2.43,
           "product_opening_gap_pct": 0.11,
           "product_volume_ratio_20d": 0.56,
-          "no_chase": false
-        },
-        {
-          "group": "us_semiconductor",
-          "inverse_symbol": "SOXS",
-          "inverse_name": "Direxion Daily Semiconductor Bear 3X",
-          "daily_target": -3,
-          "bear_score": 6.7,
-          "status": "waiting",
-          "constituent_count": 41,
-          "evidence": {
-            "coverage": 41,
-            "negative_breadth_pct": 12.2,
-            "median_change_pct": 1.49,
-            "breakdown_pct": 0.0
-          },
-          "product_session_change_pct": null,
-          "product_opening_gap_pct": 4.53,
-          "product_volume_ratio_20d": 0.81,
           "no_chase": false
         },
         {
@@ -5557,7 +5566,7 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -2.32,
           "product_opening_gap_pct": -0.87,
           "product_volume_ratio_20d": 0.64,
           "no_chase": false
@@ -5574,7 +5583,7 @@
             "coverage": 2,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -2.04,
           "product_opening_gap_pct": 1.97,
           "product_volume_ratio_20d": 0.58,
           "no_chase": false
@@ -5590,12 +5599,12 @@
           "evidence": {
             "coverage": 6,
             "negative_breadth_pct": 0.0,
-            "median_change_pct": 1.16,
+            "median_change_pct": 1.72,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": null,
-          "product_opening_gap_pct": -1.2,
-          "product_volume_ratio_20d": 0.63,
+          "product_session_change_pct": -4.1,
+          "product_opening_gap_pct": -1.18,
+          "product_volume_ratio_20d": 0.64,
           "no_chase": false
         },
         {
@@ -5610,9 +5619,9 @@
             "coverage": 1,
             "reason": "樣本不足"
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -2.13,
           "product_opening_gap_pct": -0.56,
-          "product_volume_ratio_20d": 1.13,
+          "product_volume_ratio_20d": 1.14,
           "no_chase": false
         },
         {
@@ -5626,10 +5635,10 @@
           "evidence": {
             "coverage": 8,
             "negative_breadth_pct": 0.0,
-            "median_change_pct": 0.56,
+            "median_change_pct": 1.52,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -1.17,
           "product_opening_gap_pct": -0.17,
           "product_volume_ratio_20d": 0.21,
           "no_chase": false
@@ -5637,9 +5646,9 @@
       ],
       "summary": {
         "1": {
-          "samples": 72,
-          "win_rate_pct": 52.8,
-          "average_return_pct": 1.191
+          "samples": 73,
+          "win_rate_pct": 52.1,
+          "average_return_pct": 1.051
         },
         "2": {
           "samples": 72,
