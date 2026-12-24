@@ -1,7 +1,7 @@
 {
   "schema": "wude.central_agent_runtime.v1",
   "version": "CENTRAL-AGENT-RUNTIME-V3",
-  "generated_at": "2026-12-24T11:25:50+00:00",
+  "generated_at": "2026-12-24T17:52:04+00:00",
   "status": "active",
   "status_label": "三個 Agent 已實際工作；2 項等待輸入",
   "control_version": "CENTRAL-AGENT-CONTROL-V1",
@@ -26,7 +26,7 @@
       "pr_number": 297,
       "url": "https://github.com/a0953883367/wude-ai-stock-v6/pull/297"
     },
-    "checked_at": "2026-12-24T19:25:45.331725+08:00",
+    "checked_at": "2026-12-25T01:51:59.887090+08:00",
     "scope": "exact approved DOM-null repair only; unknown bugs require review",
     "allowed_paths": [
       "decision_hub.js"
@@ -56,7 +56,7 @@
       "note": "Telegram disabled; silent generation prevents retries; ChatGPT delivery is not observable"
     },
     "executor": "existing system-guard workflow / stock_shadow maintenance",
-    "checked_at": "2026-12-24T19:25:44.459566+08:00",
+    "checked_at": "2026-12-25T01:51:59.023276+08:00",
     "capabilities": {
       "actions_read_confirmed": true,
       "protected_briefing_retry": true,
@@ -2390,6 +2390,24 @@
         "attempts": [],
         "status": "generated_suppressed",
         "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
+      },
+      "2026-12-25:morning": {
+        "period": "morning",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
+      },
+      "2026-12-25:noon": {
+        "period": "noon",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
+      },
+      "2026-12-25:evening": {
+        "period": "evening",
+        "attempts": [],
+        "status": "waiting_window",
+        "reason": "primary delivery grace / future period"
       }
     },
     "data_incidents": {
@@ -4705,6 +4723,12 @@
         ],
         "status": "waiting_primary_or_active_run",
         "reason": "current data requires silent refresh; no delivery receipt is created"
+      },
+      "2026-12-25:morning": {
+        "period": "morning",
+        "attempts": [],
+        "status": "blocked_manual",
+        "reason": "calendar_refresh_failed_stopped"
       }
     },
     "us_direction_verification": {
@@ -4755,7 +4779,7 @@
           "research"
         ],
         "files": 9,
-        "bytes": 164862,
+        "bytes": 164838,
         "truncated": true,
         "cross_domain_reads": false
       },
