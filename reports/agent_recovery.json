@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-25T18:54:32.875223+08:00",
+  "checked_at": "2026-12-25T19:29:24.951811+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2354,8 +2354,8 @@
     "2026-12-25:evening": {
       "period": "evening",
       "attempts": [],
-      "status": "waiting_window",
-      "reason": "primary delivery grace / future period"
+      "status": "generated_suppressed",
+      "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
     }
   },
   "next_actions": [],
@@ -2370,7 +2370,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-25 10:32:51",
+        "updated_at": "2026-12-25 19:20:36",
         "error": null
       }
     },
@@ -4716,8 +4716,8 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
-      "reason": "current data requires silent refresh; no delivery receipt is created"
+      "status": "blocked_manual",
+      "reason": "github_alpaca_calendar_credentials_missing"
     }
   },
   "permission_probe": {
@@ -4734,19 +4734,20 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [
-    "invalid_free_us_data",
-    "report_freshness"
-  ],
-  "data_recovery_status": "ready_silent_refresh",
+  "diagnosis": [],
+  "data_recovery_status": "blocked_manual",
   "us_direction_verification": {
     "status": "blocked_manual",
-    "reason": "calendar_refresh_failed_stopped",
+    "reason": "github_alpaca_calendar_credentials_missing",
     "needs_silent_refresh": false,
     "verified_recovered": false,
     "last_source_session_date": "2026-12-16",
     "latest_official_session_date": "2026-12-24",
-    "historical_backfill_allowed": false
+    "historical_backfill_allowed": false,
+    "required_secrets": [
+      "ALPACA_API_KEY_ID",
+      "ALPACA_API_SECRET_KEY"
+    ]
   },
   "capabilities": {
     "actions_read_confirmed": true,
