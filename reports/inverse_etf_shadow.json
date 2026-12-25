@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-25 18:56:13",
+  "updated_at": "2026-12-25 19:09:33",
   "mode": "isolated_inverse_etf_shadow",
   "policy": {
     "actual_etf_prices_only": true,
@@ -1537,10 +1537,17 @@
           "signal_close": 11.699999809265137,
           "entry_open": 11.460000038146973,
           "observed_sessions": [
+            "2026-12-24",
             "2026-12-24"
           ],
           "outcomes": {
             "1": {
+              "status": "valid",
+              "session_date": "2026-12-24",
+              "actual_etf_return_pct": -0.611,
+              "price_source": "inverse_etf_own_ohlc"
+            },
+            "2": {
               "status": "valid",
               "session_date": "2026-12-24",
               "actual_etf_return_pct": -0.611,
@@ -1566,7 +1573,7 @@
             "median_change_pct": 0.95,
             "breakdown_pct": 1.1
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": -0.61,
           "product_opening_gap_pct": -2.05,
           "product_volume_ratio_20d": 0.92,
           "no_chase": false
@@ -1585,7 +1592,7 @@
             "median_change_pct": 1.6,
             "breakdown_pct": 0.0
           },
-          "product_session_change_pct": null,
+          "product_session_change_pct": 0.0,
           "product_opening_gap_pct": -1.55,
           "product_volume_ratio_20d": 0.82,
           "no_chase": false
@@ -1598,9 +1605,9 @@
           "average_return_pct": 0.011
         },
         "2": {
-          "samples": 29,
-          "win_rate_pct": 55.2,
-          "average_return_pct": 0.177
+          "samples": 30,
+          "win_rate_pct": 53.3,
+          "average_return_pct": 0.151
         },
         "3": {
           "samples": 29,
