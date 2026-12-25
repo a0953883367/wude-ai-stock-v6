@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-25T07:08:55.485263+08:00",
+  "checked_at": "2026-12-25T10:30:45.640024+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2338,8 +2338,8 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
-      "reason": "retry missing fixed report generation inside protected window; Telegram disabled",
+      "status": "generated_suppressed",
+      "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable",
       "diagnosis": [
         "invalid_free_us_data",
         "missing_fixed_generation"
@@ -2358,7 +2358,13 @@
       "reason": "primary delivery grace / future period"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-25:morning",
+      "period": "morning",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -2370,7 +2376,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-25 02:44:29",
+        "updated_at": "2026-12-25 07:11:00",
         "error": null
       }
     },
@@ -4697,9 +4703,14 @@
           "at": "2026-12-25T02:42:02.561200+08:00",
           "guard_run_id": "51645891219",
           "state": "dispatch_accepted"
+        },
+        {
+          "at": "2026-12-25T10:30:45.640024+08:00",
+          "guard_run_id": "51709710334",
+          "state": "reserved"
         }
       ],
-      "status": "waiting_primary_or_active_run",
+      "status": "reserved",
       "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
@@ -4720,14 +4731,14 @@
   "diagnosis": [
     "invalid_free_us_data"
   ],
-  "data_recovery_status": "waiting_primary_or_active_run",
+  "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
     "status": "blocked_manual",
     "reason": "calendar_refresh_failed_stopped",
     "needs_silent_refresh": false,
     "verified_recovered": false,
     "last_source_session_date": "2026-12-16",
-    "latest_official_session_date": "2026-12-23",
+    "latest_official_session_date": "2026-12-24",
     "historical_backfill_allowed": false
   },
   "capabilities": {
