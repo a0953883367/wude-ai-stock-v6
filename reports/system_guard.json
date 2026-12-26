@@ -2,14 +2,14 @@
   "system": "武得 AI 系統值班員 V1",
   "status": "warning",
   "status_label": "🟡 需要注意",
-  "checked_at": "2026-12-27T00:55:51+08:00",
+  "checked_at": "2026-12-27T01:09:59+08:00",
   "timezone": "Asia/Taipei",
-  "report_updated_at": "2026-12-27 00:51:38",
-  "report_age_minutes": 4.2,
+  "report_updated_at": "2026-12-27 01:04:48",
+  "report_age_minutes": 5.2,
   "counts": {
     "ok": 23,
-    "info": 10,
-    "warning": 6,
+    "info": 11,
+    "warning": 5,
     "critical": 0
   },
   "checks": [
@@ -40,10 +40,10 @@
     {
       "code": "report_freshness",
       "title": "股票資料更新",
-      "level": "warning",
-      "label": "注意",
-      "detail": "最近更新距今 6.1 小時",
-      "action": "若已跨過下一個排程時間，檢查排程是否延遲"
+      "level": "ok",
+      "label": "正常",
+      "detail": "最近更新距今 5 分鐘",
+      "action": ""
     },
     {
       "code": "report_delivery",
@@ -162,7 +162,7 @@
       "title": "Tiingo 免費版覆蓋測試",
       "level": "info",
       "label": "資訊",
-      "detail": "免費版分批收集中，目前已嘗試 47 檔；尚未切換半套快取",
+      "detail": "免費版分批收集中，目前已嘗試 94 檔；尚未切換半套快取",
       "action": "後續固定報告會自動續抓；只測涵蓋率，不影響正式排名與結算"
     },
     {
@@ -221,7 +221,7 @@
       "detail": "台美股共 136 組事前樣本；5／45／60／126日依到期順序結算，正式V6未變更",
       "action": "",
       "cohort_count": 136,
-      "ledger_updated_at": "2026-12-27 00:51:38"
+      "ledger_updated_at": "2026-12-27 01:04:48"
     },
     {
       "code": "unified_evidence",
@@ -323,20 +323,18 @@
     {
       "code": "stock_agent_recovery",
       "title": "股票三報產報檢查",
-      "level": "warning",
-      "label": "注意",
-      "detail": "最近執行 2026-12-26T18:56:24.641430+08:00；待驗收 0、停止重試 0；每日期時段最多 2 次",
+      "level": "info",
+      "label": "資訊",
+      "detail": "最近執行 2026-12-27T00:55:58.583314+08:00；待驗收 0、停止重試 0；每日期時段最多 2 次",
       "action": "股票 Telegram 已停用；驗收有效產報證據以避免重複補跑，產報不等於送達。ChatGPT 原對話送達狀態不可觀測；缺權限、耗盡重試或網頁程式錯誤仍保留阻塞紀錄"
     }
   ],
   "action_required": [
     "先建立並驗證壓縮副本；未通過不得移除原檔",
     "核對官方事件或失效來源；正式名單、歷史資料、排名與下單維持鎖定",
-    "若已跨過下一個排程時間，檢查排程是否延遲",
     "現有 Agent 檢查固定快照；僅在合格窗口靜默補跑，禁止補造歷史預測",
     "檢查對應行情授權與重新連線紀錄；另一市場、正式報表及排名維持獨立",
-    "檢查朋友版發布狀態與授權；不要把主 App、Railway 或正式排名一起判成失敗",
-    "股票 Telegram 已停用；驗收有效產報證據以避免重複補跑，產報不等於送達。ChatGPT 原對話送達狀態不可觀測；缺權限、耗盡重試或網頁程式錯誤仍保留阻塞紀錄"
+    "檢查朋友版發布狀態與授權；不要把主 App、Railway 或正式排名一起判成失敗"
   ],
   "safety": {
     "changes_rankings": false,
