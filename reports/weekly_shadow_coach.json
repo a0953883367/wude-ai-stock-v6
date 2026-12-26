@@ -1,44 +1,44 @@
 {
   "schema": "wude.weekly_shadow_coach.v1",
-  "generated_at": "2026-12-19T21:53:34.731214+00:00",
+  "generated_at": "2026-12-26T22:36:24.839950+00:00",
   "status": "ok",
   "mode": "openai",
   "source": {
-    "report_updated_at": "2026-12-20 03:56:56",
-    "trading_days_collected": 85,
+    "report_updated_at": "2026-12-27 01:04:48",
+    "trading_days_collected": 89,
     "promotion_review_days": 60,
-    "raw_error_rows": 11086,
-    "independent_events": 2092,
-    "duplicate_rows_collapsed": 8994,
+    "raw_error_rows": 11428,
+    "independent_events": 2222,
+    "duplicate_rows_collapsed": 9206,
     "cause_counts": {
       "etf_model_separation": 226,
-      "missed_strength_rotation": 395,
-      "event_gap_risk": 236,
-      "direction_calibration": 1228,
-      "intraday_reversal": 7
+      "missed_strength_rotation": 398,
+      "event_gap_risk": 244,
+      "direction_calibration": 1345,
+      "intraday_reversal": 9
     },
     "signal_health": {
       "TW_STOCK": {
         "label": "台股個股",
-        "direction_samples": 4202,
-        "trade_signal_samples": 51,
+        "direction_samples": 4505,
+        "trade_signal_samples": 52,
         "status": "collecting_trade_outcomes",
-        "detail": "已有 51 筆完整交易訊號結果，繼續前向驗證。",
+        "detail": "已有 52 筆完整交易訊號結果，繼續前向驗證。",
         "requires_diagnostic": false,
         "trade_signal_diagnostics": {
           "contract_version": 2,
           "diagnosis": "healthy_triggered",
-          "qualified_setups": 72,
-          "evaluated_setups": 72,
-          "triggered_setups": 51,
+          "qualified_setups": 73,
+          "evaluated_setups": 73,
+          "triggered_setups": 52,
           "pending_setups": 0,
           "untouched_entry_zones": 21,
-          "source_ineligible_rows": 8966,
-          "guard_blocked_rows": 4226,
+          "source_ineligible_rows": 9563,
+          "guard_blocked_rows": 4431,
           "data_contract_errors": 0,
           "evaluation_status_counts": {
             "entry_zone_not_touched": 21,
-            "completed_session_zone_touch": 51
+            "completed_session_zone_touch": 52
           },
           "affects_formal_v6": false,
           "places_orders": false
@@ -414,32 +414,32 @@
       }
     ],
     "backup": {
-      "created_at": "2026-12-20 03:56:56",
+      "created_at": "2026-12-27 01:04:48",
       "verified": true,
       "table_counts": {
         "metadata": 1,
-        "market_sessions": 161,
-        "prices": 26922,
-        "predictions": 249828,
-        "model_versions": 831,
-        "portfolios": 635,
-        "portfolio_positions": 3045,
-        "source_usage": 161,
-        "model_control": 22,
-        "model_control_events": 796,
-        "unit_learning_predictions": 285054,
+        "market_sessions": 168,
+        "prices": 27826,
+        "predictions": 258868,
+        "model_versions": 901,
+        "portfolios": 677,
+        "portfolio_positions": 3255,
+        "source_usage": 168,
+        "model_control": 23,
+        "model_control_events": 866,
+        "unit_learning_predictions": 299640,
         "unit_trust_control": 44,
-        "unit_trust_events": 2970,
-        "forward_outcome_cohorts": 133,
-        "forward_outcome_candidates": 20623,
-        "forward_outcome_results": 97194
+        "unit_trust_events": 3124,
+        "forward_outcome_cohorts": 136,
+        "forward_outcome_candidates": 21082,
+        "forward_outcome_results": 100854
       }
     },
     "cloud_archive": {
       "verified": true,
-      "total": 333,
+      "total": 352,
       "uploaded": 0,
-      "verified_existing": 54,
+      "verified_existing": 55,
       "errors": 0
     },
     "tw_signal_confirmation_shadow": {
@@ -451,10 +451,10 @@
         "rejected": 0,
         "settled": 0,
         "confirmation_rate_pct": null,
-        "diagnostic_rows": 0,
-        "kd_aligned": 0,
-        "kd_divergent": 0,
-        "rsi_sideways": 0
+        "diagnostic_rows": 192,
+        "kd_aligned": 123,
+        "kd_divergent": 69,
+        "rsi_sideways": 40
       },
       "rules": {
         "intraday_to_close": "盤中訊號只標暫定；同一交易日收盤後才確認或否決",
@@ -464,68 +464,68 @@
     }
   },
   "coach": {
-    "headline": "本週重點：方向錯誤與漏抓輪動仍是主要成熟問題，ETF需獨立驗證。",
+    "headline": "本週重點：方向偏差與強勢輪動為主，ETF需獨立驗證",
     "root_causes": [
       {
         "cause": "方向校準偏差",
-        "evidence_events": 1228,
-        "explanation": "成熟事件最多；不同strength與持有期的方向表現仍可能不一致。",
-        "shadow_experiment": "新預測按市場、strength區間與1/2/3/5日分層追蹤命中率及最差方向報酬。",
-        "risk": "樣本分層後可能不足，結果僅供影子比較，不改正式模型。"
+        "evidence_events": 1345,
+        "explanation": "成熟事件中占比最高，顯示方向判斷仍需按資產與持有期拆解。",
+        "shadow_experiment": "維持原方向，按資產、strength區間與1/2/3/5日比較命中率及最差報酬。",
+        "risk": "strength不是機率；樣本分層後可能不足，僅作影子觀察。"
       },
       {
         "cause": "漏抓強勢／族群輪動",
-        "evidence_events": 395,
-        "explanation": "多起看跌後轉強事件，需檢查量能、突破與族群共振。",
-        "shadow_experiment": "新預測僅記錄強勢反轉條件，前向比較原方向與反轉訊號，不回填歷史排名。",
-        "risk": "反轉訊號可能追高，且目前缺乏前向確認樣本。"
+        "evidence_events": 398,
+        "explanation": "多起看跌後轉強事件，集中於台股個股，反映突破與族群共振可能遲滯。",
+        "shadow_experiment": "前向記錄量能、突破、攻擊量及族群廣度，測試反轉標記，不回填歷史排名。",
+        "risk": "不可事後挑選贏家；反轉標記可能增加噪音與錯誤翻轉。"
       },
       {
         "cause": "ETF規則需分離",
         "evidence_events": 226,
-        "explanation": "ETF成分與結構不同，個股判斷直接移用可能造成方向失真。",
-        "shadow_experiment": "新ETF預測分市場建立影子分組，按1/2/3/5日比較專屬規則與現行規則。",
-        "risk": "ETF樣本與觸發數偏少，暫不能形成穩定結論。"
+        "explanation": "ETF成分與結構不同，近期美國ETF事件顯示個股規則不可直接套用。",
+        "shadow_experiment": "美國ETF獨立記錄方向、結構與追蹤誤差，與個股規則分開前向比較。",
+        "risk": "US_ETF完整交易結果尚少，不能據此調整正式模型或權重。"
       }
     ],
     "priority_actions": [
-      "先完成方向strength與持有期分層追蹤。",
-      "持續記錄台股個股的量能、突破及族群廣度。",
-      "ETF僅做新資料影子驗證，不放寬買進門檻。"
+      "優先完成方向偏差的資產、strength與期限分層審計。",
+      "建立台股個股強勢輪動影子標記，僅以前向資料驗證。",
+      "維持ETF與個股規則分離，不放寬目前交易門檻。"
     ],
     "data_gaps": [
+      "各原因尚缺按cohort與持有期的命中率及報酬分布。",
       "TW_ETF僅6筆方向結果，尚無完整交易訊號結果。",
-      "US_ETF目前僅1筆合格設定且未觸及買進區。",
-      "盤中反轉確認影子目前0筆，尚無可驗證樣本。"
+      "US_STOCK完整交易結果10筆、US_ETF合格買點1筆，樣本偏少。"
     ],
     "confidence_notes": [
-      "2092個獨立事件已合併重複觀察窗，僅採成熟結果。",
-      "TW_STOCK已有51筆完整交易訊號，仍屬持續收集階段。",
-      "事件跳空與反轉案例可辨識原因，但因果仍待新資料前向驗證。"
+      "事件已合併重複觀察窗，僅使用成熟且已結算事件。",
+      "事件原因計數可支持優先順序，但不足以證明因果。",
+      "交易訊號健康狀態不代表方向規則已完成驗證。"
     ],
     "candidate_proposals": [
       {
         "rule_id": "direction_calibration",
         "cohort": "ALL",
-        "hypothesis": "不同市場與strength區間的方向效果，可能隨1至5日持有期明顯變化。",
-        "measurement": "新預測按TW/US及股票/ETF分層，固定strength 0/50/65/80/100，比較1/2/3/5日命中率與最差方向報酬。",
-        "risk_control": "保持原方向；不將strength視為機率，不計算機率校準誤差，不影響正式權重。",
+        "hypothesis": "方向表現可能隨市場資產、strength區間與持有期顯著不同。",
+        "measurement": "維持原方向，分資產、0/50/65/80/100及1/2/3/5交易日比較命中率與最差方向報酬。",
+        "risk_control": "不改正式方向、權重或下單；strength不轉為機率，不計校準誤差。",
         "execution_template": "direction_strength_horizon_audit_v1"
-      },
-      {
-        "rule_id": "etf_model_separation",
-        "cohort": "US_ETF",
-        "hypothesis": "ETF結構差異可能使個股規則在美國ETF上產生較高方向錯誤。",
-        "measurement": "接入後的新預測分別記錄ETF專屬與現行規則，按1/2/3/5日比較方向命中率及最差報酬。",
-        "risk_control": "僅影子追蹤，不回填舊資料、不修改正式V6、不產生下單內容。",
-        "execution_template": "unsupported"
       },
       {
         "rule_id": "missed_strength_rotation",
         "cohort": "TW_STOCK",
-        "hypothesis": "量能放大、突破及族群廣度同步，可能提前辨識看跌後的強勢輪動。",
-        "measurement": "新預測記錄上述條件與原方向，前向比較反轉標記的命中率及最差方向報酬。",
-        "risk_control": "不事後改排名；樣本不足時維持觀察，不改正式分數或權重。",
+        "hypothesis": "量能、突破與族群廣度共振可能提前識別看跌後的強勢輪動。",
+        "measurement": "新接入預測後，前向比較反轉標記與原方向的命中率及最差報酬。",
+        "risk_control": "只作影子標記，不反轉正式方向，不回填歷史排名或挑選個股。",
+        "execution_template": "unsupported"
+      },
+      {
+        "rule_id": "etf_model_separation",
+        "cohort": "US_ETF",
+        "hypothesis": "ETF結構與成分差異可能使個股方向特徵在美國ETF失效。",
+        "measurement": "新預測起按ETF結構分組，前向比較原個股規則與ETF專屬影子規則。",
+        "risk_control": "維持正式規則與權重不變；樣本不足時不作結論。",
         "execution_template": "unsupported"
       }
     ]
@@ -538,7 +538,7 @@
   "api": {
     "called": true,
     "model": "gpt-5.6-luna",
-    "response_id": "resp_0b021bccc3fa01e4016b26fcd3d8b487d1a7d34e2fed6b16a0",
+    "response_id": "resp_0554bc2d1040eb40016b30415f3b6087d2a1aca871535c813a",
     "usage": {
       "input_tokens": 4223,
       "input_tokens_details": {
@@ -549,11 +549,11 @@
         },
         "cached_tokens": 0
       },
-      "output_tokens": 1452,
+      "output_tokens": 1209,
       "output_tokens_details": {
-        "reasoning_tokens": 516
+        "reasoning_tokens": 295
       },
-      "total_tokens": 5675
+      "total_tokens": 5432
     },
     "attempts": 1,
     "store": false
