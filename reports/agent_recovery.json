@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-26T18:25:27.139535+08:00",
+  "checked_at": "2026-12-26T18:56:15.455165+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2398,7 +2398,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-26 10:19:35",
+        "updated_at": "2026-12-26 18:42:57",
         "error": null
       }
     },
@@ -4773,8 +4773,8 @@
           "state": "dispatch_accepted"
         }
       ],
-      "status": "awaiting_verification",
-      "reason": "current data requires silent refresh; no delivery receipt is created"
+      "status": "blocked_manual",
+      "reason": "calendar_refresh_failed_stopped"
     }
   },
   "permission_probe": {
@@ -4791,11 +4791,8 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [
-    "invalid_free_us_data",
-    "report_freshness"
-  ],
-  "data_recovery_status": "ready_silent_refresh",
+  "diagnosis": [],
+  "data_recovery_status": "blocked_manual",
   "us_direction_verification": {
     "status": "blocked_manual",
     "reason": "calendar_refresh_failed_stopped",
