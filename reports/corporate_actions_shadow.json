@@ -1,26 +1,26 @@
 {
   "schema": "wude.corporate_actions_shadow.v1",
-  "generated_at": "2026-12-27T00:41:27.364637+00:00",
+  "generated_at": "2026-12-28T01:01:54.944347+00:00",
   "status": "warning",
   "summary": {
     "tracked_total": 380,
     "tracked_stocks": 312,
     "tracked_etfs": 68,
-    "officially_matched": 379,
-    "officially_matched_stocks": 311,
-    "officially_matched_etfs": 68,
-    "unmatched": 1,
+    "officially_matched": 339,
+    "officially_matched_stocks": 272,
+    "officially_matched_etfs": 67,
+    "unmatched": 41,
     "event_count": 1,
     "warning_count": 1,
     "critical_count": 0,
-    "source_failure_count": 0,
+    "source_failure_count": 3,
     "degraded_source_count": 1,
     "degraded_sources": [
       "sec_registry"
     ],
-    "registry_source_failure_count": 0,
+    "registry_source_failure_count": 3,
     "event_source_failure_count": 0,
-    "available_registry_source_count": 7
+    "available_registry_source_count": 4
   },
   "events": [
     {
@@ -31,7 +31,7 @@
       "entity_id": "TW-BN-47255762",
       "source": "twse_registry",
       "asset_type": "STOCK",
-      "consecutive_observations": 7,
+      "consecutive_observations": 8,
       "action": "停止把缺值冒充今日價格並等待人工核對；不得刪除股票或歷史資料",
       "event_id": "e1003d1c237523072c12",
       "requires_manual_approval": true
@@ -47,17 +47,14 @@
       "live_ok": true
     },
     "tpex_registry": {
-      "ok": true,
-      "record_count": 903,
-      "error": "",
-      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
-      "mode": "live",
-      "live_ok": true
+      "ok": false,
+      "record_count": 0,
+      "error": "ConnectionError: HTTPSConnectionPool(host='www.tpex.org.tw', port=443): Read timed out."
     },
     "sec_registry": {
       "ok": false,
       "record_count": 0,
-      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 110.6 days exceeds 7"
+      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 111.6 days exceeds 7"
     },
     "twse_securities": {
       "ok": true,
@@ -68,20 +65,14 @@
       "live_ok": true
     },
     "tpex_securities": {
-      "ok": true,
-      "record_count": 13776,
-      "error": "",
-      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
-      "mode": "live",
-      "live_ok": true
+      "ok": false,
+      "record_count": 0,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
     },
     "tpex_emerging_securities": {
-      "ok": true,
-      "record_count": 376,
-      "error": "",
-      "url": "https://www.tpex.org.tw/openapi/v1/tpex_esb_latest_statistics",
-      "mode": "live",
-      "live_ok": true
+      "ok": false,
+      "record_count": 0,
+      "error": "HTTPError: 525 Server Error: <none> for url: https://www.tpex.org.tw/openapi/v1/tpex_esb_latest_statistics"
     },
     "otc_reference_registry": {
       "ok": true,
@@ -109,7 +100,7 @@
     },
     "tpex_announcements": {
       "ok": true,
-      "record_count": 5,
+      "record_count": 4,
       "event_count": 0,
       "error": ""
     },
