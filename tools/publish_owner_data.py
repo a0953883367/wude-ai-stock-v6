@@ -92,7 +92,7 @@ def build_chunked_bodies(payload: bytes, *, generation: int, chunk_size: int = C
     return bodies, commit
 
 
-def _publish(request: urllib.request.Request) -> dict:
+def _publish(request: urllib.request.Request, *, stage: str = "unknown") -> dict:
     """Retry bounded transient HTTP/network failures without delaying reports."""
     last_error: Exception | None = None
     for attempt, delay in enumerate(RETRY_DELAYS, 1):
@@ -100,20 +100,30 @@ def _publish(request: urllib.request.Request) -> dict:
             time.sleep(delay)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                return json.loads(response.read().decode("utf-8"))
+                try:
+                    result = json.loads(response.read().decode("utf-8"))
+                except (ValueError, UnicodeError):
+                    raise RuntimeError("owner-site reply is invalid; publication not confirmed") from None
+                if not isinstance(result, dict):
+                    raise RuntimeError("owner-site reply is not an object; publication not confirmed")
+                return result
         except urllib.error.HTTPError as exc:
             last_error = exc
             if exc.code < 500 or attempt == len(RETRY_DELAYS):
-                raise
+                # No response body, auth header, URL query, or payload in diagnostics.
+                diagnostic = "access_denied" if exc.code in (401, 403) else "http_error"
+                safe_stage = stage if stage in ("chunk", "commit") else "unknown"
+                print(f"owner_publish_failure stage={safe_stage} http_status={exc.code} classification={diagnostic} attempt={attempt}", flush=True)
+                raise RuntimeError(f"owner-site HTTP {exc.code}; publication not confirmed") from None
             print(
                 f"Owner-site publish attempt {attempt} failed with HTTP {exc.code}; retrying."
             )
         except (urllib.error.URLError, TimeoutError) as exc:
             last_error = exc
             if attempt == len(RETRY_DELAYS):
-                raise
-            print(f"Owner-site publish attempt {attempt} failed: {exc}; retrying.")
-    raise RuntimeError(f"owner-site publish failed: {last_error}")
+                raise RuntimeError("owner-site network failure; publication not confirmed") from None
+            print(f"Owner-site publish attempt {attempt} failed: network error; retrying.")
+    raise RuntimeError("owner-site publish failed; publication not confirmed") from None
 
 
 def _request(body: dict, token: str) -> urllib.request.Request:
@@ -138,12 +148,12 @@ def main():
     generation = int(time.time() * 1000)
     chunks, commit = build_chunked_bodies(payload, generation=generation)
     for index, body in enumerate(chunks):
-        result = _publish(_request(body, token))
+        result = _publish(_request(body, token), stage="chunk")
         if not result.get("ok") or result.get("index") != index or result.get("count") != len(body["data"]):
-            raise RuntimeError(f"owner-site chunk {index + 1}/{len(chunks)} was not accepted: {result}")
-    result = _publish(_request(commit, token))
+            raise RuntimeError(f"owner-site chunk {index + 1}/{len(chunks)} was not accepted; publication not confirmed")
+    result = _publish(_request(commit, token), stage="commit")
     if not result.get("ok") or result.get("count") != row_count:
-        raise RuntimeError(f"owner-site publish was not accepted: {result}")
+        raise RuntimeError("owner-site commit was not accepted; publication not confirmed")
     print(f"Published {row_count} complete rows in {len(chunks)} verified chunks to the owner site.")
     return 0
 if __name__=="__main__":
