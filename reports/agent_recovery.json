@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-29T20:55:20.780333+08:00",
+  "checked_at": "2026-12-30T04:39:04.331511+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2441,6 +2441,24 @@
       "attempts": [],
       "status": "generated_suppressed",
       "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
+    },
+    "2026-12-30:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-30:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-30:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
   "next_actions": [],
@@ -2455,7 +2473,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-29 20:04:57",
+        "updated_at": "2026-12-30 03:19:12",
         "error": null
       }
     },
@@ -4927,6 +4945,12 @@
       ],
       "status": "waiting_primary_or_active_run",
       "reason": "current data requires silent refresh; no delivery receipt is created"
+    },
+    "2026-12-30:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "blocked_manual",
+      "reason": "calendar_refresh_failed_stopped"
     }
   },
   "permission_probe": {
@@ -4943,10 +4967,8 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [
-    "invalid_free_us_data"
-  ],
-  "data_recovery_status": "waiting_primary_or_active_run",
+  "diagnosis": [],
+  "data_recovery_status": "blocked_manual",
   "us_direction_verification": {
     "status": "blocked_manual",
     "reason": "calendar_refresh_failed_stopped",
