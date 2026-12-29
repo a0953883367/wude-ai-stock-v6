@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import tempfile
 from typing import Callable, Sequence
 
@@ -39,7 +40,27 @@ class PublishError(RuntimeError):
 
 
 def run_command(args: Sequence[str], *, cwd: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(list(args), cwd=cwd, text=True, capture_output=True, check=False)
+    # Print only a fixed stage label, never command arguments, output or environment.
+    if args[0] == "git":
+        stage = args[1] if len(args) > 1 and args[1] in {
+            "fetch", "rev-parse", "merge-base", "worktree", "status", "add", "diff", "push"
+        } else "other"
+        stage = "git_" + stage
+    elif len(args) > 1 and args[1] in {
+        "decision_hub.py", "trade_plan_shadow.py", "trade_plan_validation.py", "-m"
+    }:
+        stage = {"-m": "focused_tests"}.get(args[1], args[1])
+    else:
+        stage = "other"
+    started = time.monotonic()
+    print(f"shadow_stage_start stage={stage}", flush=True)
+    try:
+        result = subprocess.run(list(args), cwd=cwd, text=True, capture_output=True, check=False)
+    except (OSError, subprocess.SubprocessError):
+        print(f"shadow_stage_error stage={stage} elapsed_s={time.monotonic()-started:.3f}", flush=True)
+        raise
+    print(f"shadow_stage_end stage={stage} elapsed_s={time.monotonic()-started:.3f} exit={result.returncode}", flush=True)
+    return result
 
 
 def _checked(runner: Runner, args: Sequence[str], *, cwd: Path) -> str:
@@ -128,6 +149,7 @@ def run(repo: Path | str = ".", *, max_attempts: int = MAX_ATTEMPTS,
     repo = Path(repo).resolve()
     generate = generate or (lambda worktree: generate_and_test(worktree, runner=runner))
     for attempt in range(1, max_attempts + 1):
+        print(f"shadow_attempt_start attempt={attempt}", flush=True)
         base = _fetch_main(repo, runner)
         with tempfile.TemporaryDirectory(prefix="wude-shadow-publish-") as temporary:
             worktree = Path(temporary) / "worktree"
