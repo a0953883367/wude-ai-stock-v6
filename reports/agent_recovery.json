@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-29T12:13:12.944002+08:00",
+  "checked_at": "2026-12-29T20:54:00.330820+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2430,8 +2430,8 @@
     "2026-12-29:noon": {
       "period": "noon",
       "attempts": [],
-      "status": "waiting_active_run",
-      "reason": "an existing briefing is active; no competing dispatch",
+      "status": "expired",
+      "reason": "no valid receipt; expired reports must not be sent",
       "diagnosis": [
         "missing_fixed_generation"
       ]
@@ -2439,11 +2439,17 @@
     "2026-12-29:evening": {
       "period": "evening",
       "attempts": [],
-      "status": "waiting_window",
-      "reason": "primary delivery grace / future period"
+      "status": "generated_suppressed",
+      "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
     }
   },
-  "next_actions": [],
+  "next_actions": [
+    {
+      "incident_key": "2026-12-29:evening",
+      "period": "evening",
+      "kind": "data_refresh"
+    }
+  ],
   "web_probe": {
     "ok": true,
     "endpoints": {
@@ -2455,7 +2461,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-29 11:58:35",
+        "updated_at": "2026-12-29 20:04:57",
         "error": null
       }
     },
@@ -4915,6 +4921,18 @@
       "attempts": [],
       "status": "blocked_manual",
       "reason": "calendar_refresh_failed_stopped"
+    },
+    "2026-12-29:evening": {
+      "period": "evening",
+      "attempts": [
+        {
+          "at": "2026-12-29T20:54:00.330820+08:00",
+          "guard_run_id": "52524752758",
+          "state": "reserved"
+        }
+      ],
+      "status": "reserved",
+      "reason": "current data requires silent refresh; no delivery receipt is created"
     }
   },
   "permission_probe": {
@@ -4931,8 +4949,10 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [],
-  "data_recovery_status": "blocked_manual",
+  "diagnosis": [
+    "invalid_free_us_data"
+  ],
+  "data_recovery_status": "ready_silent_refresh",
   "us_direction_verification": {
     "status": "blocked_manual",
     "reason": "calendar_refresh_failed_stopped",
