@@ -1,26 +1,26 @@
 {
   "schema": "wude.corporate_actions_shadow.v1",
-  "generated_at": "2026-12-29T03:43:49.702086+00:00",
+  "generated_at": "2026-12-30T01:52:50.409021+00:00",
   "status": "warning",
   "summary": {
     "tracked_total": 380,
     "tracked_stocks": 312,
     "tracked_etfs": 68,
-    "officially_matched": 376,
-    "officially_matched_stocks": 309,
-    "officially_matched_etfs": 67,
-    "unmatched": 4,
-    "event_count": 3,
-    "warning_count": 3,
+    "officially_matched": 379,
+    "officially_matched_stocks": 311,
+    "officially_matched_etfs": 68,
+    "unmatched": 1,
+    "event_count": 1,
+    "warning_count": 1,
     "critical_count": 0,
-    "source_failure_count": 2,
+    "source_failure_count": 0,
     "degraded_source_count": 1,
     "degraded_sources": [
       "sec_registry"
     ],
-    "registry_source_failure_count": 2,
+    "registry_source_failure_count": 0,
     "event_source_failure_count": 0,
-    "available_registry_source_count": 5
+    "available_registry_source_count": 7
   },
   "events": [
     {
@@ -31,35 +31,9 @@
       "entity_id": "TW-BN-47255762",
       "source": "twse_registry",
       "asset_type": "STOCK",
-      "consecutive_observations": 9,
+      "consecutive_observations": 10,
       "action": "停止把缺值冒充今日價格並等待人工核對；不得刪除股票或歷史資料",
       "event_id": "e1003d1c237523072c12",
-      "requires_manual_approval": true
-    },
-    {
-      "type": "MISSING_FROM_REGISTRY",
-      "label": "官方名單暫時缺少",
-      "level": "warning",
-      "symbol": "7815.TWO",
-      "entity_id": "TW-ISSUE-TPEx Emerging-7815",
-      "source": "tpex_registry",
-      "asset_type": "STOCK",
-      "consecutive_observations": 1,
-      "action": "停止把缺值冒充今日價格並等待人工核對；不得刪除股票或歷史資料",
-      "event_id": "cc37f802cd214b14d866",
-      "requires_manual_approval": true
-    },
-    {
-      "type": "MISSING_FROM_REGISTRY",
-      "label": "官方名單暫時缺少",
-      "level": "warning",
-      "symbol": "7415.TWO",
-      "entity_id": "TW-ISSUE-TPEx Emerging-7415",
-      "source": "tpex_registry",
-      "asset_type": "STOCK",
-      "consecutive_observations": 1,
-      "action": "停止把缺值冒充今日價格並等待人工核對；不得刪除股票或歷史資料",
-      "event_id": "6438ea093084eecc10f7",
       "requires_manual_approval": true
     }
   ],
@@ -74,7 +48,7 @@
     },
     "tpex_registry": {
       "ok": true,
-      "record_count": 903,
+      "record_count": 906,
       "error": "",
       "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
       "mode": "live",
@@ -83,7 +57,7 @@
     "sec_registry": {
       "ok": false,
       "record_count": 0,
-      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 112.7 days exceeds 7"
+      "error": "SourceError: https://www.sec.gov/files/company_tickers_exchange.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers_exchange.json; https://www.sec.gov/files/company_tickers.json: HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/files/company_tickers.json; AAOI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=AAOI; ACHR: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACHR; ACLS: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ACLS; ADBE: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADBE; ADI: HTTPError: 403 Client Error: Forbidden for url: https://efts.sec.gov/LATEST/search-index?keysTyped=ADI; snapshot: SourceError: SEC snapshot age 113.6 days exceeds 7"
     },
     "twse_securities": {
       "ok": true,
@@ -94,14 +68,20 @@
       "live_ok": true
     },
     "tpex_securities": {
-      "ok": false,
-      "record_count": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='www.tpex.org.tw', port=443): Read timed out."
+      "ok": true,
+      "record_count": 13837,
+      "error": "",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+      "mode": "live",
+      "live_ok": true
     },
     "tpex_emerging_securities": {
-      "ok": false,
-      "record_count": 0,
-      "error": "ConnectionError: HTTPSConnectionPool(host='www.tpex.org.tw', port=443): Read timed out."
+      "ok": true,
+      "record_count": 374,
+      "error": "",
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_esb_latest_statistics",
+      "mode": "live",
+      "live_ok": true
     },
     "otc_reference_registry": {
       "ok": true,
@@ -123,20 +103,20 @@
     },
     "twse_announcements": {
       "ok": true,
-      "record_count": 169,
+      "record_count": 140,
       "event_count": 0,
       "error": ""
     },
     "tpex_announcements": {
       "ok": true,
-      "record_count": 3,
+      "record_count": 53,
       "event_count": 0,
       "error": ""
     },
     "nasdaq_halts": {
       "ok": true,
-      "record_count": 96,
-      "event_count": 96,
+      "record_count": 71,
+      "event_count": 71,
       "error": ""
     }
   },
