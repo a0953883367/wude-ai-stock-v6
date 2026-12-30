@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2026-12-30T19:49:09.093983+08:00",
+  "checked_at": "2026-12-31T01:51:45.507594+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2459,6 +2459,24 @@
       "attempts": [],
       "status": "generated_suppressed",
       "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
+    },
+    "2026-12-31:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-31:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2026-12-31:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
   "next_actions": [],
@@ -2473,7 +2491,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2026-12-30 19:27:33",
+        "updated_at": "2026-12-31 00:59:30",
         "error": null
       }
     },
@@ -4969,6 +4987,12 @@
       ],
       "status": "blocked_manual",
       "reason": "github_alpaca_calendar_credentials_missing"
+    },
+    "2026-12-31:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "blocked_manual",
+      "reason": "calendar_refresh_failed_stopped"
     }
   },
   "permission_probe": {
@@ -4985,22 +5009,16 @@
     "inference_verified": false,
     "reason": "model listing only; no paid inference performed"
   },
-  "diagnosis": [
-    "live_backend"
-  ],
+  "diagnosis": [],
   "data_recovery_status": "blocked_manual",
   "us_direction_verification": {
     "status": "blocked_manual",
-    "reason": "github_alpaca_calendar_credentials_missing",
+    "reason": "calendar_refresh_failed_stopped",
     "needs_silent_refresh": false,
     "verified_recovered": false,
     "last_source_session_date": "2026-12-16",
     "latest_official_session_date": "2026-12-29",
-    "historical_backfill_allowed": false,
-    "required_secrets": [
-      "ALPACA_API_KEY_ID",
-      "ALPACA_API_SECRET_KEY"
-    ]
+    "historical_backfill_allowed": false
   },
   "capabilities": {
     "actions_read_confirmed": true,
