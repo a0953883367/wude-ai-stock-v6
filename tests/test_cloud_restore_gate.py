@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import signal
+import time
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -62,6 +64,22 @@ class CloudRestoreTests(unittest.TestCase):
         self.assertEqual(len(approved), 7)
         self.assertEqual(len(pending), 3)
         self.assertNotIn(names[0].name, approved)
+
+    @unittest.skipUnless(hasattr(signal, "setitimer"), "requires POSIX wall clock timer")
+    def test_wall_clock_deadline_preserves_completed_proofs_and_defers_slow_reads(self):
+        names = [Path("2026-12-01-morning.json"), Path("2026-12-02-morning.json")]
+        class Gate:
+            def verify(self, path):
+                if path == names[1]:
+                    time.sleep(1)
+                return {"source": path.name, "verified": True}
+        started = time.monotonic()
+        with patch("cloud_restore_gate.MAX_SECONDS_PER_RUN", 0.05):
+            approved, pending = verify_candidates(names, gate_factory=Gate)
+        self.assertLess(time.monotonic() - started, 0.8)
+        self.assertIn(names[0].name, approved)
+        self.assertEqual(pending, [{"source": names[1].name, "reason": "cloud_deadline_reached"}])
+        self.assertEqual(signal.getitimer(signal.ITIMER_REAL), (0.0, 0.0))
 
     def test_cutoff_and_duplicate_reader(self):
         with tempfile.TemporaryDirectory() as directory:

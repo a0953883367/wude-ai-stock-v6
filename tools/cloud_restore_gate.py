@@ -12,13 +12,15 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
+import threading
 import time
 
 MAX_RAW_BYTES = 32 * 1024 * 1024
 MAX_GZIP_BYTES = 16 * 1024 * 1024
 MAX_MATCHES = 20
 MAX_CANDIDATES_PER_RUN = 8
-MAX_SECONDS_PER_RUN = 100
+MAX_SECONDS_PER_RUN = 45
 FILE_NAME = re.compile(r"^(\d{4})-(\d{2})-\d{2}-(morning|noon|evening)\.json$")
 
 
@@ -110,12 +112,43 @@ class CloudRestoreGate:
         raise ValueError("no_exact_cloud_restore")
 
 
+class _CloudDeadline(BaseException):
+    """Escape per-request exception handling; no cloud write is in flight."""
+
+
 def verify_candidates(candidates, *, gate_factory=None, clock=time.monotonic):
-    """A bounded batch: unverified/deferred source files remain in place."""
+    """Bound wall-clock reads, including authentication and streaming.
+
+    Only the read-only phase runs under the timer; local archive writes occur
+    after it is cancelled. Unsupported timing environments fail closed.
+    """
+    candidates = list(candidates)
     if not candidates:
         return {}, []
-    started = clock()
     approved, pending = {}, []
+    if (not hasattr(signal, "setitimer") or threading.current_thread() is not threading.main_thread()
+            or any(signal.getitimer(signal.ITIMER_REAL))):
+        return {}, [{"source": p.name, "reason": "cloud_deadline_unavailable"} for p in candidates]
+
+    def expire(_signum, _frame):
+        raise _CloudDeadline()
+
+    previous = signal.signal(signal.SIGALRM, expire)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, MAX_SECONDS_PER_RUN)
+        return _verify_candidates(candidates, gate_factory, clock, approved, pending)
+    except _CloudDeadline:
+        handled = set(approved) | {item["source"] for item in pending}
+        pending.extend({"source": p.name, "reason": "cloud_deadline_reached"}
+                       for p in candidates if p.name not in handled)
+        return approved, pending
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def _verify_candidates(candidates, gate_factory, clock, approved, pending):
+    started = clock()
     try:
         if gate_factory is None:
             from google_drive_archive import DriveArchiveClient
