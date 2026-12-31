@@ -486,12 +486,17 @@ jobs:
         run: python tools/publish_owner_data.py
       - name: Verify and compact historical archive storage
         if: ${{ always() && steps.generate.outcome == 'success' }}
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
         run: >-
           python tools/compact_history_archive.py
           --archive-dir reports/archive
           --reports-dir reports
           --health-file reports/history_archive_health.json
-          --older-than-days 30
+          --older-than-days 14
+          --require-cloud-restore
           --compress
           --remove-source-after-verify
       - name: Run independent system guard
@@ -583,6 +588,7 @@ jobs:
           steps.delivery_window.outputs.timely != 'true' }}
         run: >-
           echo "Stale report delivery suppressed; fresh public data and private evidence saved."
+
 
 
 

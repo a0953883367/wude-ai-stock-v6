@@ -130,7 +130,8 @@ def test_history_archive_phase2_only_removes_verified_duplicate_source() -> None
     text = WORKFLOW.read_text(encoding="utf-8")
 
     assert "python tools/compact_history_archive.py" in text
-    assert "--older-than-days 30" in text
+    assert "--older-than-days 14" in text
+    assert "--require-cloud-restore" in text
     assert "--compress" in text
     assert "--remove-source-after-verify" in text
     assert "-delete" not in text
@@ -190,3 +191,4 @@ def test_silent_refresh_selection_never_enables_delivery(tmp_path):
     assert values['defer_delivery'] == 'false'
     assert values['delivery_target'] == ''
     assert values['save_prediction'] == 'true'
+
