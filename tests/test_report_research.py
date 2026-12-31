@@ -128,3 +128,37 @@ def test_comparable_model_disagreement_and_matched_outcome_survive(reports):
     assert f['review_sample_count']==1
     assert f['recent_outcomes'][0]['outcome']['return_error_pp']==3
     assert f['recent_outcomes'][0]['outcome']['expected_direction_correct'] is False
+
+
+def test_projection_warning_compacts_before_hard_limit(monkeypatch, caplog):
+    import report_research as m
+    h = {'status': 'frozen_research', 'direction': 'UP',
+         'expected_return_pct': 2, 'outcome': {'status': 'pending'},
+         'recent_outcomes': [{'outcome': {'status': 'matured', 'note': 'x' * 1000}},
+                             {'outcome': {'status': 'matured', 'note': 'y' * 1000}}],
+         'review_sample_count': 2}
+    p = {'data': [{'market': 'US', 'symbol': 'TEST', 'research': {'horizons': [h]}}],
+         'research_integration': {'status': 'complete_projection'}}
+    original = deepcopy(p)
+    size = m._projection_size(p)
+    monkeypatch.setattr(m, 'MAX_PROJECTION_BYTES', size + 1)
+    result = m._fit_projection(p)
+    after = result['data'][0]['research']['horizons'][0]
+    assert m._projection_size(result) < size
+    assert after['recent_outcomes'] == original['data'][0]['research']['horizons'][0]['recent_outcomes'][:1]
+    assert after['review_sample_count'] == 2 and after['recent_outcomes_inline_count'] == 1
+    assert after['expected_return_pct'] == 2 and after['outcome'] == {'status': 'pending'}
+    assert 'near capacity' in caplog.text and 'compacted' in caplog.text
+    assert m._fit_projection(deepcopy(result)) == result
+
+
+def test_projection_warning_is_soft_and_hard_limit_remains(monkeypatch):
+    import report_research as m
+    p = {'data': [], 'research_integration': {}, 'padding': 'x' * 1000}
+    size = m._projection_size(p)
+    monkeypatch.setattr(m, 'MAX_PROJECTION_BYTES', size)
+    assert m._fit_projection(deepcopy(p)) == p
+    monkeypatch.setattr(m, 'MAX_PROJECTION_BYTES', size - 1)
+    with pytest.raises(m.ResearchProjectionSizeError) as err:
+        m._fit_projection(deepcopy(p))
+    assert err.value.measured_bytes == size and err.value.limit_bytes == size - 1
