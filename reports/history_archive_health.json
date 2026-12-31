@@ -2,18 +2,105 @@
   "version": 1,
   "checked_on": "2026-12-31",
   "mode": "compress_and_remove_verified_source",
-  "status": "warning",
-  "reports_bytes": 680226997,
+  "status": "ok",
+  "reports_bytes": 535535493,
   "warning_bytes": 629145600,
   "critical_bytes": 786432000,
-  "plain_archive_count": 87,
-  "compressed_archive_count": 278,
-  "eligible_plain_count": 0,
-  "older_than_days": 30,
-  "verified_count": 0,
-  "source_removed_count": 0,
+  "plain_archive_count": 43,
+  "compressed_archive_count": 322,
+  "eligible_plain_count": 4,
+  "older_than_days": 14,
+  "verified_count": 4,
+  "source_removed_count": 4,
   "errors": [],
-  "results": [],
+  "results": [
+    {
+      "source": "2026-12-15-noon.json",
+      "compressed": "2026-12-15-noon.json.gz",
+      "source_sha256": "2c756e970c12814eff1ca5439e3e39dbff2c6c1cf994b6c44059ec4bace779e2",
+      "compressed_sha256": "3dd9cfba44dcf68bf9bba5387f3dd231e3bf6eac10defd37d6963ef7a0d425b9",
+      "source_bytes": 3773254,
+      "compressed_bytes": 412527,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": true,
+      "error": ""
+    },
+    {
+      "source": "2026-12-16-evening.json",
+      "compressed": "2026-12-16-evening.json.gz",
+      "source_sha256": "76cb2aecebd114d39624b93c9c69fbe1fc9aeea9ea5ffdc6b3c443864d7a51ba",
+      "compressed_sha256": "ab974e56b602f6e3da6e9e2bbb826a067a7722b54709f047d9365c6a6d6479f8",
+      "source_bytes": 3734462,
+      "compressed_bytes": 418053,
+      "record_count": 172,
+      "verified": true,
+      "source_removed": true,
+      "error": ""
+    },
+    {
+      "source": "2026-12-16-morning.json",
+      "compressed": "2026-12-16-morning.json.gz",
+      "source_sha256": "2ca3b5ed8d2300958a3c8830e4d19e30b84c515d172090adac33c79982856669",
+      "compressed_sha256": "4ee0dd34eb1e7a48f028ed3a5a6d93b2f170e635d77f3c98a989a5765fb559ce",
+      "source_bytes": 3665431,
+      "compressed_bytes": 407268,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": true,
+      "error": ""
+    },
+    {
+      "source": "2026-12-16-noon.json",
+      "compressed": "2026-12-16-noon.json.gz",
+      "source_sha256": "6c136db95c7431f63871171aa9df0fcbdd461fada09f83c86af4ecef559a69c2",
+      "compressed_sha256": "2ba97dbb9265821574e5da665b34f37944839d6fa28cd0c5bf2287b9dc52ab36",
+      "source_bytes": 3636010,
+      "compressed_bytes": 407928,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": true,
+      "error": ""
+    }
+  ],
   "formal_v6_changed": false,
-  "broker_orders": false
+  "broker_orders": false,
+  "cloud_restore": {
+    "required": true,
+    "verified": [
+      {
+        "source": "2026-12-15-noon.json",
+        "source_sha256": "2c756e970c12814eff1ca5439e3e39dbff2c6c1cf994b6c44059ec4bace779e2",
+        "source_bytes": 3773254,
+        "cloud_gzip_sha256": "3dd9cfba44dcf68bf9bba5387f3dd231e3bf6eac10defd37d6963ef7a0d425b9",
+        "cloud_name": "2026-12-15-noon.json.gz",
+        "verified": true
+      },
+      {
+        "source": "2026-12-16-evening.json",
+        "source_sha256": "76cb2aecebd114d39624b93c9c69fbe1fc9aeea9ea5ffdc6b3c443864d7a51ba",
+        "source_bytes": 3734462,
+        "cloud_gzip_sha256": "ab974e56b602f6e3da6e9e2bbb826a067a7722b54709f047d9365c6a6d6479f8",
+        "cloud_name": "2026-12-16-evening.json.gz",
+        "verified": true
+      },
+      {
+        "source": "2026-12-16-morning.json",
+        "source_sha256": "2ca3b5ed8d2300958a3c8830e4d19e30b84c515d172090adac33c79982856669",
+        "source_bytes": 3665431,
+        "cloud_gzip_sha256": "4ee0dd34eb1e7a48f028ed3a5a6d93b2f170e635d77f3c98a989a5765fb559ce",
+        "cloud_name": "2026-12-16-morning.json.gz",
+        "verified": true
+      },
+      {
+        "source": "2026-12-16-noon.json",
+        "source_sha256": "6c136db95c7431f63871171aa9df0fcbdd461fada09f83c86af4ecef559a69c2",
+        "source_bytes": 3636010,
+        "cloud_gzip_sha256": "2ba97dbb9265821574e5da665b34f37944839d6fa28cd0c5bf2287b9dc52ab36",
+        "cloud_name": "2026-12-16-noon.json.gz",
+        "verified": true
+      }
+    ],
+    "pending": []
+  }
 }
