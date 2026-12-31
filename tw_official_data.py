@@ -11,9 +11,10 @@ from __future__ import annotations
 import json
 import logging
 import math
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -27,6 +28,7 @@ from tw_report_only_quotes import ReportOnlyQuoteCollector
 
 LOG = logging.getLogger(__name__)
 TWSE_BASE = "https://openapi.twse.com.tw/v1"
+TWSE_MARGIN = "https://www.twse.com.tw/exchangeReport/MI_MARGN"
 TWSE_T86 = "https://www.twse.com.tw/rwd/zh/fund/T86"
 TPEX_BASE = "https://www.tpex.org.tw/openapi/v1"
 TWSE_T86_SELECT_TYPE = "ALLBUT0999"
@@ -101,6 +103,89 @@ def _twse_t86_rows() -> list[dict[str, Any]]:
         row["_date"] = trade_date
         rows.append(row)
     return rows
+
+
+def _credit_report_date(value: Any) -> str | None:
+    normalized = _iso_date(value)
+    try:
+        return datetime.fromisoformat(normalized).date().isoformat() if normalized else None
+    except ValueError:
+        return None
+
+
+def _dated_twse_margin_rows(payload: Any) -> list[dict[str, Any]]:
+    """Require the response's own date and the unambiguous detailed table."""
+    if not isinstance(payload, dict) or payload.get("stat") != "OK":
+        return []
+    report_date = _credit_report_date(payload.get("date"))
+    if not report_date:
+        return []
+    expected = [
+        "代號", "名稱", "買進", "賣出", "現金償還", "前日餘額", "今日餘額",
+        "次一營業日限額", "買進", "賣出", "現券償還", "前日餘額", "今日餘額",
+        "次一營業日限額", "資券互抵", "註記",
+    ]
+    tables = payload.get("tables") or []
+    output = {}
+    for table in tables:
+        if not isinstance(table, dict) or table.get("fields") != expected:
+            continue
+        title_date = re.search(r"(\d{3,4})年(\d{1,2})月(\d{1,2})日", str(table.get("title", "")))
+        if not title_date:
+            continue
+        y, m, d = map(int, title_date.groups())
+        if y < 1911:
+            y += 1911
+        if _credit_report_date(f"{y:04d}{m:02d}{d:02d}") != report_date:
+            continue
+        for row in table.get("data") or []:
+            if not isinstance(row, list) or len(row) != len(expected):
+                continue
+            sid = str(row[0]).strip()
+            if not re.fullmatch(r"[0-9A-Z]{4,8}", sid):
+                continue
+            if sid in output:
+                return []  # ambiguous duplicate even if values appear equal
+            output[sid] = {
+                "股票代號": sid, "融資前日餘額": row[5], "融資今日餘額": row[6],
+                "融券前日餘額": row[11], "融券今日餘額": row[12],
+                "_date": report_date, "_source": "TWSE dated MI_MARGN",
+            }
+    return list(output.values())
+
+
+def _twse_credit_query_dates(now: datetime | None = None) -> list[str]:
+    """Use only completed sessions from the existing verified local calendar."""
+    from market_calendar import OfficialMarketCalendar
+
+    now = now or datetime.now(TAIPEI)
+    today = now.astimezone(TAIPEI).date()
+    calendar = OfficialMarketCalendar(SETTINGS.reports_dir / "official_market_calendar.json",
+                                      auto_refresh=False, allow_network=False)
+    result = calendar.lookup("TW", (today - timedelta(days=14)).isoformat(), today.isoformat())
+    if result.get("status") != "verified":
+        return []
+    dates = [day for day in result.get("sessions", [])
+             if calendar.session_complete("TW", day, at_epoch=now.timestamp())]
+    return sorted(set(dates), reverse=True)[:2]
+
+
+def _safe_twse_credit_rows() -> list[dict[str, Any]]:
+    try:
+        dates = _twse_credit_query_dates()
+        # A same-day report may not be ready by the evening briefing. Try the
+        # previous verified session at most once; freshness gates still apply.
+        for day in dates or [None]:
+            params = {"selectType": "ALL", "response": "json"}
+            if day:
+                params["date"] = day.replace("-", "")
+            rows = _dated_twse_margin_rows(_get_json(TWSE_MARGIN, params=params))
+            if rows and (day is None or all(row["_date"] == day for row in rows)):
+                return rows
+    except Exception as exc:
+        LOG.warning("TWSE dated margin unavailable: %s", exc)
+    # Date-less OpenAPI is diagnostic only; never infer a date from stock quotes.
+    return _safe_rows(f"{TWSE_BASE}/exchangeReport/MI_MARGN")
 
 
 def _safe_rows(url: str) -> list[dict[str, Any]]:
@@ -197,7 +282,7 @@ def _parse_twse(
         jobs = {
             "price": pool.submit(_safe_rows, f"{TWSE_BASE}/exchangeReport/STOCK_DAY_ALL"),
             "institution": pool.submit(_safe_twse_t86_rows),
-            "credit": pool.submit(_safe_rows, f"{TWSE_BASE}/exchangeReport/MI_MARGN"),
+            "credit": pool.submit(_safe_twse_credit_rows),
             "valuation": pool.submit(_safe_rows, f"{TWSE_BASE}/exchangeReport/BWIBBU_ALL"),
             "revenue": pool.submit(_safe_rows, f"{TWSE_BASE}/opendata/t187ap05_L"),
             "announcement": pool.submit(_safe_rows, f"{TWSE_BASE}/opendata/t187ap04_L"),
@@ -226,11 +311,6 @@ def _parse_twse(
                 "tw_price_source": "TWSE OpenAPI",
                 "tw_price_unit": "TWD/shares",
             }
-
-    latest_price_date = max(
-        (str(item.get("date")) for item in prices.values() if item.get("date")),
-        default=None,
-    )
 
     for row in datasets["institution"]:
         sid = str(row.get("證券代號") or "").strip()
@@ -279,8 +359,8 @@ def _parse_twse(
                 short_balance - short_previous
                 if short_balance is not None and short_previous is not None else None
             ),
-            "credit_date": latest_price_date,
-            "credit_source": "TWSE OpenAPI MI_MARGN",
+            "credit_date": _credit_report_date(row.get("_date") or row.get("Date")),
+            "credit_source": row.get("_source") or "TWSE OpenAPI MI_MARGN",
             "credit_unit": "lots",
             "credit_official": True,
         }
@@ -427,7 +507,7 @@ def _parse_tpex(
                 short_balance - short_previous
                 if short_balance is not None and short_previous is not None else None
             ),
-            "credit_date": _iso_date(row.get("Date")),
+            "credit_date": _credit_report_date(row.get("Date")),
             "credit_source": "TPEx OpenAPI",
             "credit_unit": "lots",
             "credit_official": True,
@@ -439,16 +519,17 @@ def _parse_tpex(
             continue
         current = _number(row.get("SecuritiesBorrowingBalanceOfTheMarketDay"))
         previous = _number(row.get("SecuritiesBorrowingBalancePreviousDay"))
-        item = credit.setdefault(sid, {"credit_available": 1.0})
+        item = credit.get(sid)
+        sbl_date = _credit_report_date(row.get("Date"))
+        if not item or not sbl_date or sbl_date != item.get("credit_date"):
+            continue  # cannot attach SBL to another session or undated margin
         item.update({
             "sbl_balance": current,
             "sbl_1d_change": (
                 current - previous
                 if current is not None and previous is not None else None
             ),
-            "credit_date": _iso_date(row.get("Date")),
-            "credit_source": "TPEx OpenAPI",
-            "credit_official": True,
+            "sbl_date": sbl_date,
             "sbl_unit": "shares",
         })
 
@@ -571,33 +652,39 @@ def _merge_latest_credit(
     fallback: dict[str, Any], official: dict[str, Any]
 ) -> dict[str, Any]:
     """Merge current official balances without presenting stale 5-day deltas."""
-    merged = dict(fallback)
-    same_date = bool(
-        fallback.get("credit_date")
-        and fallback.get("credit_date") == official.get("credit_date")
-    )
-    history_ready = bool(fallback.get(
-        "credit_multiday_available",
-        any(fallback.get(f"{prefix}_5d_change") is not None for prefix in (
-            "margin", "short", "sbl"
-        )),
-    ))
-    if same_date and history_ready:
-        for prefix in ("margin", "short", "sbl"):
-            latest_key = f"{prefix}_1d_change"
-            window_key = f"{prefix}_5d_change"
-            old_latest = _number(fallback.get(latest_key))
-            new_latest = _number(official.get(latest_key))
-            old_window = _number(fallback.get(window_key))
-            if old_window is not None and old_latest is not None and new_latest is not None:
-                merged[window_key] = old_window + new_latest - old_latest
-        merged["credit_multiday_available"] = True
-    else:
+    old_date = _credit_report_date(fallback.get("credit_date"))
+    new_date = _credit_report_date(official.get("credit_date"))
+    # Prefer proven newer fallback rather than undated/older official balances.
+    if old_date and (not new_date or old_date > new_date):
+        return dict(fallback)
+    same_date = bool(old_date and old_date == new_date)
+    # Never splice older or undated balance fields into a newer record.
+    if not same_date:
+        merged = dict(official)
         for prefix in ("margin", "short", "sbl"):
             merged[f"{prefix}_5d_change"] = None
         merged["credit_multiday_available"] = False
-    usable = {key: value for key, value in official.items() if value is not None}
-    merged.update(usable)
+        return merged
+    # Only merge like-unit, same-day data. Keep SBL only if its own date is proven.
+    merged = dict(fallback) if fallback.get("credit_unit") == official.get("credit_unit") == "lots" else {}
+    history_ready = bool(merged.get("credit_multiday_available"))
+    for prefix in ("margin", "short", "sbl"):
+        if prefix == "sbl" and (
+            merged.get("sbl_date") != old_date or merged.get("sbl_unit") != "shares"
+        ):
+            for suffix in ("balance", "1d_change", "5d_change", "date", "unit"):
+                merged.pop(f"sbl_{suffix}", None)
+        old_latest = _number(merged.get(f"{prefix}_1d_change"))
+        new_latest = _number(official.get(f"{prefix}_1d_change"))
+        old_window = _number(merged.get(f"{prefix}_5d_change"))
+        if history_ready and old_window is not None and old_latest is not None and new_latest is not None:
+            merged[f"{prefix}_5d_change"] = old_window + new_latest - old_latest
+        elif new_latest is not None or not history_ready:
+            merged[f"{prefix}_5d_change"] = None
+    merged.update({k: v for k,v in official.items() if v is not None})
+    merged["credit_multiday_available"] = bool(history_ready and any(
+        merged.get(f"{prefix}_5d_change") is not None for prefix in ("margin", "short", "sbl")
+    ))
     return merged
 
 
