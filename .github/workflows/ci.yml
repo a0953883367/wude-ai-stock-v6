@@ -1,103 +1,102 @@
 name: 股票模型品質檢查
-
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - "*.py"
-      - "*.js"
-      - "*.html"
-      - "tests/**"
-      - "requirements.txt"
-      - "watchlist_manifest.json"
-      - ".github/workflows/**"
-  push:
-    branches: [main]
-    paths:
-      - "*.py"
-      - "*.js"
-      - "*.html"
-      - "tests/**"
-      - "requirements.txt"
-      - "watchlist_manifest.json"
-      - ".github/workflows/**"
-
 permissions:
   contents: read
-
 jobs:
-  test:
+  initial_archive_only:
+    if: github.ref == 'refs/heads/wude-history-one-time-20261231'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: fa369b7dbf42efb0c239df963832dee29e601ada
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt pytest
-      - name: Report runner prediction storage capacity
-        run: python tools/prediction_capacity_status.py
-      - name: Check complete canonical watchlist manifest
-        run: python watchlist_manifest.py --check
-      - name: 執行完整測試
-        run: python -m pytest -q
-      - name: 檢查主要程式可編譯
-        run: python -m py_compile briefing.py data_fetcher.py market_models.py strategy.py performance.py us_market_data.py sec_edgar.py tiingo_us_close.py live_api.py market_calendar.py capital_flow_shadow.py flow_weight_shadow.py large_buy_monitor.py large_buy_streams.py web_push.py million_simulation.py weight_experiment.py holding_simulation.py exit_horizon_experiment.py inverse_experiment.py inverse_etf_shadow.py missed_strength_validation.py market_rotation_shadow.py valuation_risk_shadow.py tw_financial_official.py stockq_market_context.py evidence_contract.py validation_60d.py validation_progress_monitor.py model_graduation.py model_learning.py model_learning_catalog.py model_unit_learning.py portfolio_control.py decision_hub.py historical_lab.py system_guard.py stock_growth_control.py cost_monitor.py weekly_shadow_coach.py tw_signal_confirmation_shadow.py corporate_actions_shadow.py agent_control.py agent_runtime.py agent_tasks.py trade_plan_shadow.py trade_plan_validation.py tools/update_sec_company_snapshot.py tools/google_drive_agent_inputs.py
-      - name: 檢查 2 萬元實測規則
-        run: node tests/test_capital_test.js
-      - name: 檢查 100 萬元五日網頁試走
-        run: node tests/test_million_simulation_ui.js
-      - name: 檢查法人權重五日比較
-        run: node tests/test_weight_experiment_ui.js
-      - name: 檢查跳空追高影子對照
-        run: node tests/test_gap_entry_shadow_ui.js
-      - name: 檢查中期與長期網頁試走
-        run: node tests/test_holding_simulation_ui.js
-      - name: 檢查獨立歷史驗證實驗室
-        run: node tests/test_historical_lab_ui.js
-      - name: 檢查 AI 模型訓練中心
-        run: node tests/test_training_center_ui.js
-      - name: 檢查空頭反向影子實驗
-        run: node tests/test_inverse_experiment_ui.js
-      - name: 檢查反向 ETF 獨立資料庫與影子頁
-        run: node tests/test_inverse_etf_shadow_ui.js
-      - name: 檢查獨立估值風險雷達
-        run: node tests/test_valuation_risk_shadow_ui.js
-      - name: 檢查中央 AI 決策中樞
+      - run: pip install requests
+      - name: Compact verified existing history in bounded batches (no stock or backup upload)
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        shell: bash
         run: |
-          node tests/test_decision_hub_ui.js
-          node tests/test_decision_overview_ui.js
-      - name: 檢查影子交易計畫
-        run: node tests/test_trade_plan_shadow_ui.js
-      - name: 檢查影子交易計畫前向驗證
-        run: python -m pytest -q tests/test_trade_plan_validation.py
-      - name: 檢查中央 AI Agent 控制中心
+          python - <<'PY'
+          import json, subprocess
+          from datetime import date
+          from pathlib import Path
+          from history_archive import eligible_plain_archives
+          archive = Path("reports/archive")
+          health = Path("reports/history_archive_health.json")
+          as_of = date(2026, 12, 31)
+          original = eligible_plain_archives(archive, as_of=as_of, older_than_days=14)
+          assert len(original) == 44 and sum(p.stat().st_size for p in original) == 162026961, "Unexpected baseline"
+          total = 0
+          for round_no in range(1, 9):
+              if not eligible_plain_archives(archive, as_of=as_of, older_than_days=14):
+                  break
+              subprocess.run(["python", "tools/compact_history_archive.py", "--as-of", str(as_of),
+                              "--older-than-days", "14", "--require-cloud-restore", "--compress",
+                              "--remove-source-after-verify"], check=True)
+              row = json.loads(health.read_text())
+              assert not row["errors"], "Archive audit did not pass"
+              removed = row["source_removed_count"]
+              total += removed
+              print(f"round={round_no} verified_replacements={removed} total={total} reports_bytes={row['reports_bytes']}", flush=True)
+              if not removed:
+                  break
+          assert total > 0, "No verified source was replaced"
+          print(f"Verified replacement batch total={total}; no paid model, no cloud writes", flush=True)
+          PY
+      - name: Validate every replacement and publish only isolated result branch
+        shell: bash
         run: |
-          node tests/test_agent_control_ui.js
-          node tests/test_stock_agent_ui.js
-      - name: 檢查 K 線型態影子核對站
-        run: node tests/test_chart_pattern_shadow_ui.js
-      - name: 檢查強勢股漏選驗證
-        run: node tests/test_missed_strength_validation_ui.js
-      - name: 檢查自動即時判斷
-        run: node tests/test_live_analysis.js
-      - name: 檢查所有排名資格與 TOP 標示
-        run: node tests/test_ranking.js
-      - name: 檢查 ETF 停牌報價展示隔離
-        run: node tests/test_tw_etf_suspension_display.js
-      - name: 檢查即時服務前端接線
-        run: node tests/test_live_client.js
-      - name: 檢查大量買賣與資金流網頁
-        run: node tests/test_live_flow_ui.js
-      - name: 檢查市場輪動與收盤資金流日結
-        run: node tests/test_market_rotation_shadow_ui.js
-      - name: 檢查 AI 系統值班員前端接線
-        run: node tests/test_system_guard_ui.js
-      - name: 檢查股票成長控制塔
-        run: node tests/test_stock_growth_control_ui.js
-
-      - name: Check private research UI privacy boundaries
-        run: node tests/test_private_research_ui.js
-
+          git add reports/archive reports/history_archive_manifest.json reports/history_archive_health.json
+          python - <<'PY'
+          import gzip, hashlib, json, re, subprocess
+          from pathlib import Path
+          from history_archive import audit_manifest, load_manifest
+          archive = Path("reports/archive")
+          manifest = load_manifest(Path("reports/history_archive_manifest.json"))
+          assert not audit_manifest(archive, manifest), "Full manifest re-audit failed"
+          changes = subprocess.check_output(["git", "diff", "--cached", "--name-status", "--no-renames"], text=True).splitlines()
+          removed, added = set(), set()
+          allowed_meta = {"reports/history_archive_manifest.json", "reports/history_archive_health.json"}
+          for row in changes:
+              status, path = row.split("\t")
+              if status == "M" and path in allowed_meta:
+                  continue
+              assert re.fullmatch(r"reports/archive/2026-12-(0[1-9]|1[0-6])-(morning|noon|evening)\.json(?:\.gz)?", path), "Unrelated file change"
+              if status == "D" and path.endswith(".json"):
+                  removed.add(path)
+              elif status == "A" and path.endswith(".json.gz"):
+                  added.add(path)
+              else:
+                  raise AssertionError("Unexpected history change")
+          assert removed and added == {p + ".gz" for p in removed} and len(removed) <= 44
+          digest = lambda x: hashlib.sha256(x).hexdigest()
+          raw_total = gzip_total = 0
+          for path in sorted(removed):
+              raw = subprocess.check_output(["git", "show", f"HEAD:{path}"])
+              compressed = Path(path + ".gz").read_bytes()
+              entry = manifest["entries"][Path(path + ".gz").name]
+              proof = entry["cloud_restore"]
+              assert gzip.decompress(compressed) == raw
+              assert proof["verified"] is True and proof["source_sha256"] == digest(raw)
+              assert proof["cloud_gzip_sha256"] == digest(compressed)
+              assert entry["source_sha256"] == digest(raw) and entry["compressed_sha256"] == digest(compressed)
+              raw_total += len(raw); gzip_total += len(compressed)
+          print(f"FINAL_VERIFIED replacements={len(removed)} old_bytes={raw_total} gzip_bytes={gzip_total} saved_bytes={raw_total-gzip_total}")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Replace verified historical JSON duplicates with exact cloud gzip (initial 14-day batch)"
+          if git ls-remote --exit-code --heads origin refs/heads/wude-history-compacted-20261231; then
+            echo "Result branch already exists; stopping without overwrite."
+            exit 1
+          fi
+          git push origin HEAD:refs/heads/wude-history-compacted-20261231
