@@ -2,8 +2,9 @@ import pathlib,json,gzip,hashlib,datetime,sys,collections
 from zoneinfo import ZoneInfo
 root=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(root))
 from weight_experiment import select_picks
+from history_archive import iter_archive_documents
 state=json.loads((root/'reports/tw_weight_experiment.json').read_text());ref=json.loads((root/'reports/tw_weight_price_audit.json').read_text());sessions=ref['calendar']['sessions'];archives=[]
-for p in sorted((root/'reports/archive').glob('*json*')):
+for p in iter_archive_documents(root/'reports/archive'):
  try:
   b=p.read_bytes(); a=json.loads(gzip.decompress(b) if p.suffix=='.gz' else b)
   archives.append((p.name,a,hashlib.sha256(b).hexdigest()))
@@ -40,3 +41,4 @@ for name,m in state['models'].items():
  result['models'][name]={'days':dates,'timing_counts':dict(collections.Counter(d['status'] for d in dates)),'gap_comparison':groups,'archive_supported_gap_comparison':supported_groups,'positions':positions,'causal_conclusion_allowed':False,'limitations':['archived_report_timestamp_is_not_proof_of_first_pending_creation','snapshot_digest_reconstruction_uses_current_selection_recipe','partial_official_price_sample_selection_bias','gap_is_not_intraday_execution_slippage','no_alternative_entry_price_or_strategy_performance_claim']}
 (root/'reports/tw_weight_signal_timing_audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 for name,m in result['models'].items():print(name,m['timing_counts'],m['gap_comparison'])
+

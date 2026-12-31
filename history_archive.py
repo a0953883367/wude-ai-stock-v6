@@ -84,7 +84,9 @@ class CompressionResult:
     error: str = ""
 
 
-def compress_verified_json(source: Path, *, remove_source: bool = False) -> CompressionResult:
+def compress_verified_json(
+    source: Path, *, remove_source: bool = False, verified_gzip: bytes | None = None,
+) -> CompressionResult:
     """Create a deterministic gzip copy and remove source only after verification."""
     destination = source.with_suffix(source.suffix + ".gz")
     base = {
@@ -110,6 +112,15 @@ def compress_verified_json(source: Path, *, remove_source: bool = False) -> Comp
             "source_bytes": len(raw),
             "record_count": _record_count(payload),
         })
+        if verified_gzip is not None:
+            # Preserve the already verified cloud representation byte-for-byte,
+            # so the next existing Drive backup does not create another revision.
+            from io import BytesIO
+            with gzip.GzipFile(fileobj=BytesIO(verified_gzip)) as stream:
+                if stream.read(len(raw) + 1) != raw:
+                    return CompressionResult(**base, error="cloud_gzip_content_mismatch")
+            if destination.exists() and destination.read_bytes() != verified_gzip:
+                return CompressionResult(**base, error="local_cloud_gzip_representation_conflict")
         if destination.exists():
             with gzip.open(destination, "rb") as stream:
                 existing = stream.read()
@@ -118,8 +129,11 @@ def compress_verified_json(source: Path, *, remove_source: bool = False) -> Comp
         else:
             temporary = destination.with_suffix(destination.suffix + ".tmp")
             with temporary.open("wb") as output:
-                with gzip.GzipFile(fileobj=output, mode="wb", compresslevel=9, mtime=0) as stream:
-                    stream.write(raw)
+                if verified_gzip is not None:
+                    output.write(verified_gzip)
+                else:
+                    with gzip.GzipFile(fileobj=output, mode="wb", compresslevel=9, mtime=0) as stream:
+                        stream.write(raw)
             temporary.replace(destination)
         compressed_raw = destination.read_bytes()
         with gzip.open(destination, "rb") as stream:
@@ -137,7 +151,7 @@ def compress_verified_json(source: Path, *, remove_source: bool = False) -> Comp
             source.unlink()
             base["source_removed"] = True
         return CompressionResult(**base)
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+    except (OSError, EOFError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         return CompressionResult(**base, error=f"{type(exc).__name__}: {exc}")
 
 
@@ -284,3 +298,4 @@ def build_health(
         "formal_v6_changed": False,
         "broker_orders": False,
     }
+

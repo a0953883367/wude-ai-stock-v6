@@ -9,6 +9,7 @@ requires both ``--compress`` and the explicit ``--remove-source-after-verify``.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -37,20 +38,44 @@ def main() -> int:
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
     parser.add_argument("--compress", action="store_true")
     parser.add_argument("--remove-source-after-verify", action="store_true")
+    parser.add_argument("--require-cloud-restore", action="store_true")
     args = parser.parse_args()
     if args.remove_source_after_verify and not args.compress:
         parser.error("--remove-source-after-verify requires --compress")
 
+    if args.older_than_days < 30 and args.remove_source_after_verify and not args.require_cloud_restore:
+        parser.error("retention below 30 days requires --require-cloud-restore")
+
     candidates = eligible_plain_archives(
         args.archive_dir, as_of=args.as_of, older_than_days=args.older_than_days,
     )
+    cloud_proofs, cloud_pending = {}, []
+    if args.require_cloud_restore and args.remove_source_after_verify:
+        from cloud_restore_gate import verify_candidates
+        cloud_proofs, cloud_pending = verify_candidates(candidates)
     results = []
     if args.compress:
         for source in candidates:
+            if args.require_cloud_restore and args.remove_source_after_verify and source.name not in cloud_proofs:
+                continue
             # Manifest durability is established before any source can be
             # removed. A crash can therefore leave duplicates, never data loss.
-            results.append(compress_verified_json(source, remove_source=False))
+            proof = cloud_proofs.get(source.name)
+            cloud_bytes = proof.pop("_gzip_bytes", None) if proof else None
+            if proof and (cloud_bytes is None or hashlib.sha256(cloud_bytes).hexdigest() != proof["cloud_gzip_sha256"]):
+                cloud_pending.append({"source": source.name, "reason": "cloud_gzip_proof_missing"})
+                continue
+            results.append(compress_verified_json(source, remove_source=False, verified_gzip=cloud_bytes))
     manifest = update_manifest(load_manifest(args.manifest_file), results)
+    if args.require_cloud_restore:
+        for item in results:
+            proof = cloud_proofs.get(item.source)
+            if (item.verified and not item.error and proof
+                    and proof["source_sha256"] == item.source_sha256
+                    and proof["source_bytes"] == item.source_bytes):
+                manifest["entries"][item.compressed]["cloud_restore"] = proof
+            else:
+                cloud_pending.append({"source": item.source, "reason": "local_and_cloud_proof_not_matched"})
     if args.compress:
         write_json_atomic(args.manifest_file, manifest)
     audit_errors = audit_manifest(args.archive_dir, manifest)
@@ -58,7 +83,14 @@ def main() -> int:
         removed_results = []
         for item in results:
             source = args.archive_dir / item.source
-            if item.verified and not item.error and source.exists():
+            proof = cloud_proofs.get(item.source)
+            cloud_ok = not args.require_cloud_restore or (
+                proof is not None and proof["source_sha256"] == item.source_sha256
+                and proof["source_bytes"] == item.source_bytes
+            )
+            if item.verified and not item.error and source.exists() and cloud_ok and (
+                hashlib.sha256(source.read_bytes()).hexdigest() == item.source_sha256
+            ):
                 source.unlink()
                 item = replace(item, source_removed=True)
             removed_results.append(item)
@@ -78,6 +110,14 @@ def main() -> int:
         eligible_count=len(candidates),
         mode=mode,
     )
+    if args.require_cloud_restore:
+        health["cloud_restore"] = {
+            "required": True,
+            "verified": list(cloud_proofs.values()),
+            "pending": cloud_pending,
+        }
+        if cloud_pending and health["status"] == "ok":
+            health["status"] = "warning"
     write_json_atomic(args.health_file, health)
     print(
         f"history archive: status={health['status']} mode={mode} "
@@ -89,3 +129,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
