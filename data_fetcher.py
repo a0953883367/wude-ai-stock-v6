@@ -1133,13 +1133,13 @@ def _aggregate_credit_rows(
                 "short_5d_change": short_balance - float(oldest.get("ShortSaleYesterdayBalance", 0) or 0),
             })
         short_dates = sorted(kinds.get("short", {}), reverse=True)
-        if short_dates:
+        if short_dates and margin_dates and short_dates[0] == margin_dates[0]:
             latest = kinds["short"][short_dates[0]]
             oldest = kinds["short"][short_dates[min(4, len(short_dates) - 1)]]
             sbl_balance = float(latest.get("SBLShortSalesCurrentDayBalance", 0) or 0)
             item.update({
                 "credit_available": 1.0,
-                "credit_date": max(str(item.get("credit_date") or ""), short_dates[0]),
+                "sbl_date": short_dates[0],
                 "credit_source": "FinMind",
                 "credit_official": False,
                 "sbl_unit": "shares",
