@@ -7,6 +7,7 @@ from copy import deepcopy
 from datetime import datetime
 import hashlib
 import json
+import logging
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -14,6 +15,57 @@ from prediction_engine.models import HORIZONS
 from stock_prediction_evidence import load_catalog, build_evidence
 
 MAX_PROJECTION_BYTES = 15 * 1024 * 1024  # leave headroom below stock_agent MAX_REPORT_BYTES
+LOG = logging.getLogger(__name__)
+PROJECTION_WARNING_PERCENT = 70
+PROJECTION_ARCHIVE_REVIEW_PERCENT = 80
+PROJECTION_CRITICAL_PERCENT = 90
+
+class ResearchProjectionSizeError(ValueError):
+    def __init__(self, measured_bytes, limit_bytes):
+        super().__init__('research_projection_size_limit')
+        self.measured_bytes = measured_bytes
+        self.limit_bytes = limit_bytes
+
+def _projection_size(value):
+    return len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode())
+
+def _fit_projection(result):
+    # Keep historical source shards unchanged. At the warning threshold, reduce
+    # only duplicate inline examples; preserve full reviewed count and forecast.
+    size = _projection_size(result)
+    if size * 100 < MAX_PROJECTION_BYTES * PROJECTION_WARNING_PERCENT:
+        return result
+    LOG.warning('Research projection near capacity: measured_bytes=%d limit_bytes=%d',
+                size, MAX_PROJECTION_BYTES)
+    compacted = 0
+    for row in result['data']:
+        for horizon in row['research']['horizons']:
+            old = horizon.get('recent_outcomes')
+            if not isinstance(old, list) or len(old) <= 1:
+                continue
+            horizon['recent_outcomes'] = old[:1]
+            horizon['recent_outcomes_inline_count'] = 1
+            horizon['recent_outcomes_reference'] = 'same_batch_prediction_source_shard_recent_outcomes'
+            compacted += 1
+    if compacted:
+        result['research_integration']['inline_example_policy'] = 'capacity_fallback_first_example_only_full_examples_in_verified_prediction_sources'
+        result['research_integration']['projection_bytes_before_compaction'] = size
+    measured = _projection_size(result)
+    if compacted:
+        LOG.warning('Research projection compacted: measured_bytes=%d limit_bytes=%d compacted_horizons=%d',
+                    measured, MAX_PROJECTION_BYTES, compacted)
+    # The existing daily Drive archive is independent of this projection.
+    # Signal archive review rather than upload or remove data from this path.
+    if measured * 100 >= MAX_PROJECTION_BYTES * PROJECTION_ARCHIVE_REVIEW_PERCENT:
+        LOG.warning('Research projection archive review: measured_bytes=%d limit_bytes=%d',
+                    measured, MAX_PROJECTION_BYTES)
+    if measured * 100 >= MAX_PROJECTION_BYTES * PROJECTION_CRITICAL_PERCENT:
+        LOG.error('Research projection critical capacity: measured_bytes=%d limit_bytes=%d',
+                  measured, MAX_PROJECTION_BYTES)
+    if measured > MAX_PROJECTION_BYTES:
+        raise ResearchProjectionSizeError(measured, MAX_PROJECTION_BYTES)
+    return result
+
 
 SEMANTICS = {
     'research': '凍結方向與證據不是買賣指令；負方向也是研究結果。',
@@ -125,7 +177,10 @@ def _research_judgment(row, research, learning, context):
         missing += [str(g.get('reason') or g.get('code')) for g in conclusion.get('gates',[]) if g.get('passed') is not True]
         for field, relation in (('evaluated_at','future'),('expires_at','expired')):
             try:
-                at = datetime.fromisoformat(conclusion[field].replace('Z','+00:00'))
+                raw_time = conclusion.get(field)
+                if not isinstance(raw_time, str):
+                    raise ValueError('missing or invalid plan timestamp')
+                at = datetime.fromisoformat(raw_time.replace('Z','+00:00'))
                 if at.tzinfo is None or (at>context['now'] if relation=='future' else at<=context['now']):
                     missing.append('計畫核對時間未生效或已過期')
             except (KeyError,TypeError,ValueError): missing.append('計畫核對／失效時間缺失')
@@ -297,18 +352,24 @@ def integrate_research(payload, reports, *, engine_succeeded, judgment_now=None,
         'pending_candidates': 'unchanged; not silently promoted into analyzed rows',
     }
     assert [(r['market'], r['symbol']) for r in result['data']] == identities
-    if len(json.dumps(result, ensure_ascii=False, separators=(',', ':')).encode()) > MAX_PROJECTION_BYTES:
-        raise ValueError('research_projection_size_limit')
-    return result
+    return _fit_projection(result)
 
 
 def integrate_research_safely(payload, reports, *, engine_succeeded, judgment_now=None, calendar=None):
     try:
         return integrate_research(payload, reports, engine_succeeded=engine_succeeded, judgment_now=judgment_now, calendar=calendar)
-    except Exception:
+    except Exception as exc:
         result = deepcopy(payload)
+        permitted = {'analysis_census_mismatch', 'analysis_identity_invalid_or_duplicate', 'judgment_clock_must_be_aware'}
+        reason = ('research_projection_size_limit' if isinstance(exc, ResearchProjectionSizeError)
+                  else str(exc) if type(exc) is ValueError and str(exc) in permitted
+                  else 'unexpected_projection_error')
         result['research_integration'] = {'status': 'integration_failed', 'source_batch_at': payload.get('updated_at'),
-                                         'identity_accounting_complete': False, 'semantics': SEMANTICS}
+                                         'identity_accounting_complete': False, 'semantics': SEMANTICS,
+                                         'failure_code': reason}
+        if isinstance(exc, ResearchProjectionSizeError):
+            result['research_integration'].update(measured_bytes=exc.measured_bytes, limit_bytes=exc.limit_bytes)
+        LOG.warning('Research integration failed: code=%s', reason)
         # Never preserve a carried-forward object as this batch's research.
         for row in result.get('data', []):
             row.pop('research', None)
