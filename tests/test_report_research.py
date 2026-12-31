@@ -162,3 +162,18 @@ def test_projection_warning_is_soft_and_hard_limit_remains(monkeypatch):
     with pytest.raises(m.ResearchProjectionSizeError) as err:
         m._fit_projection(deepcopy(p))
     assert err.value.measured_bytes == size and err.value.limit_bytes == size - 1
+
+
+def test_projection_thresholds_70_80_90(monkeypatch, caplog):
+    import report_research as m
+    monkeypatch.setattr(m, 'MAX_PROJECTION_BYTES', 10000)
+    base = {'data': [], 'research_integration': {}, 'padding': ''}
+    for percent in (69, 70, 79, 80, 89, 90):
+        caplog.clear()
+        p = deepcopy(base)
+        p['padding'] = 'x' * (percent * 100 - m._projection_size(base))
+        assert m._projection_size(p) == percent * 100
+        assert m._fit_projection(deepcopy(p)) == p
+        assert ('near capacity' in caplog.text) == (percent >= 70)
+        assert ('archive review' in caplog.text) == (percent >= 80)
+        assert ('critical capacity' in caplog.text) == (percent >= 90)

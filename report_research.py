@@ -16,7 +16,9 @@ from stock_prediction_evidence import load_catalog, build_evidence
 
 MAX_PROJECTION_BYTES = 15 * 1024 * 1024  # leave headroom below stock_agent MAX_REPORT_BYTES
 LOG = logging.getLogger(__name__)
-PROJECTION_WARNING_PERCENT = 95
+PROJECTION_WARNING_PERCENT = 70
+PROJECTION_ARCHIVE_REVIEW_PERCENT = 80
+PROJECTION_CRITICAL_PERCENT = 90
 
 class ResearchProjectionSizeError(ValueError):
     def __init__(self, measured_bytes, limit_bytes):
@@ -52,6 +54,14 @@ def _fit_projection(result):
     if compacted:
         LOG.warning('Research projection compacted: measured_bytes=%d limit_bytes=%d compacted_horizons=%d',
                     measured, MAX_PROJECTION_BYTES, compacted)
+    # The existing daily Drive archive is independent of this projection.
+    # Signal archive review rather than upload or remove data from this path.
+    if measured * 100 >= MAX_PROJECTION_BYTES * PROJECTION_ARCHIVE_REVIEW_PERCENT:
+        LOG.warning('Research projection archive review: measured_bytes=%d limit_bytes=%d',
+                    measured, MAX_PROJECTION_BYTES)
+    if measured * 100 >= MAX_PROJECTION_BYTES * PROJECTION_CRITICAL_PERCENT:
+        LOG.error('Research projection critical capacity: measured_bytes=%d limit_bytes=%d',
+                  measured, MAX_PROJECTION_BYTES)
     if measured > MAX_PROJECTION_BYTES:
         raise ResearchProjectionSizeError(measured, MAX_PROJECTION_BYTES)
     return result
@@ -167,7 +177,10 @@ def _research_judgment(row, research, learning, context):
         missing += [str(g.get('reason') or g.get('code')) for g in conclusion.get('gates',[]) if g.get('passed') is not True]
         for field, relation in (('evaluated_at','future'),('expires_at','expired')):
             try:
-                at = datetime.fromisoformat(conclusion[field].replace('Z','+00:00'))
+                raw_time = conclusion.get(field)
+                if not isinstance(raw_time, str):
+                    raise ValueError('missing or invalid plan timestamp')
+                at = datetime.fromisoformat(raw_time.replace('Z','+00:00'))
                 if at.tzinfo is None or (at>context['now'] if relation=='future' else at<=context['now']):
                     missing.append('計畫核對時間未生效或已過期')
             except (KeyError,TypeError,ValueError): missing.append('計畫核對／失效時間缺失')

@@ -160,3 +160,18 @@ def test_expired_plan_and_missing_condition_do_not_create_valid_entry_rule():
     assert '計畫核對時間未生效或已過期' in j['short']['missing']
     assert j['short']['change_condition'] is None
     assert j['execution_authorized'] is False
+
+
+@pytest.mark.parametrize('bad_time',[None, 0, {}, '', 'invalid'])
+def test_missing_plan_timestamp_is_reported_without_dropping_research(bad_time):
+    row,research,context=fixture('watch')
+    context['plans'][('US','TEST')] = {
+        'session_date': row['official_session_date'],
+        'plans': {'short': {'conclusion': {
+            'evaluated_at': NOW.isoformat(), 'expires_at': bad_time, 'gates': []
+        }}}
+    }
+    result = _research_judgment(row,research,{},context)
+    assert result['short']['inherited_recommendation'] == 'watch'
+    assert not result['execution_authorized']
+    assert '計畫核對／失效時間缺失' in json.dumps(result, ensure_ascii=False)
