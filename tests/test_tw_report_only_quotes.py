@@ -31,6 +31,13 @@ def fixture_get(url, *, params=None):
         return [dict(TWSE_ROW), dict(TWSE_ROW, Code="2330")]
     if url.endswith("tpex_mainboard_daily_close_quotes"):
         return [dict(TPEX_ROW), dict(TPEX_ROW, SecuritiesCompanyCode="6488")]
+    if url == official.TWSE_MARGIN:
+        assert params == {"selectType": "ALL", "response": "json", "date": "20260105"}
+        return {"stat": "OK", "date": "20260105", "tables": [{
+            "title": "115年01月05日 融資融券彙總",
+            "fields": "代號 名稱 買進 賣出 現金償還 前日餘額 今日餘額 次一營業日限額 買進 賣出 現券償還 前日餘額 今日餘額 次一營業日限額 資券互抵 註記".split(),
+            "data": [["2330", "synthetic", 0, 0, 0, "10", "12", 0, 0, 0, 0, "2", "3", 0, 0, ""]],
+        }]}
     if url == official.TWSE_T86:
         return {"stat": "OK", "date": "20260105", "fields": ["證券代號", "三大法人買賣超股數"], "data": [["2330", "15"]]}
     if url.endswith("tpex_3insti_daily_trading"):
@@ -40,6 +47,10 @@ def fixture_get(url, *, params=None):
 
 class ReportOnlyTests(unittest.TestCase):
     def setUp(self):
+        # Freeze the verified-session selector: fixtures are historical, not today's data.
+        calendar = patch.object(official, "_twse_credit_query_dates", return_value=["2026-01-05", "2026-01-02"])
+        calendar.start()
+        self.addCleanup(calendar.stop)
         for target in ("socket.socket.connect", "socket.create_connection", "requests.sessions.Session.request"):
             blocker = patch(target, side_effect=AssertionError("network is forbidden in report-only tests"))
             blocker.start()
@@ -323,6 +334,25 @@ class ReportOnlyTests(unittest.TestCase):
         self.assertTrue(all("tpex.org.tw" not in call.args[0] for call in get.call_args_list))
         self.assertEqual(payload["report_only_quotes"]["records"]["00998A"]["status"], "not_observed")
 
+    def test_missing_credit_report_has_bounded_identical_fallback_requests(self):
+        def unavailable_credit(url, *, params=None):
+            if url == official.TWSE_MARGIN:
+                return {"stat": "no data"}
+            return fixture_get(url, params=params)
+
+        with patch.object(official, "_get_json", side_effect=unavailable_credit) as get:
+            expected = official._parse_twse({"2330"})
+            baseline = list(get.call_args_list)
+            get.reset_mock()
+            actual = official._parse_twse({"2330"}, report_only=ReportOnlyQuoteCollector())
+            self.assertCountEqual(get.call_args_list, baseline)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(baseline), 8)
+        dated = [call.kwargs["params"]["date"] for call in baseline if call.args[0] == official.TWSE_MARGIN]
+        self.assertEqual(dated, ["20260105", "20260102"])
+        self.assertEqual(sum(call.args[0] == official.TWSE_BASE + "/exchangeReport/MI_MARGN" for call in baseline), 1)
+        self.assertTrue(all("tpex.org.tw" not in call.args[0] for call in baseline))
+
     def test_failure_invalidates_sidecar_without_changing_formal_cache(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "official.json"
@@ -408,3 +438,4 @@ class ReportOnlyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
