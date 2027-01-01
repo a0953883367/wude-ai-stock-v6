@@ -9,6 +9,7 @@ It never edits formal V6 rows or the existing five/60-session ledgers.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import re
@@ -712,11 +713,38 @@ def _train_and_compete(store: PredictionStore, *, updated_at: str) -> dict[str, 
     }
 
 
+def _forward_ledger_reference(reports_dir: Path, contract: dict[str, Any]) -> dict[str, Any]:
+    """Reference the existing same-batch full ledger; never discard its records.
+
+    The standalone ledger is already published by run_prediction_engine. Verify
+    the actual bytes against the same encoding and in-memory object before
+    allowing the compact index to point to it.
+    """
+    value = contract.get("forward_outcome_ledger")
+    batch = contract.get("updated_at")
+    if not isinstance(value, dict) or not batch or value.get("updated_at") != batch:
+        raise RuntimeError("prediction engine forward ledger batch mismatch")
+    filename = "forward_outcome_ledger.json"
+    raw = (reports_dir / filename).read_bytes()
+    expected = json.dumps(value, ensure_ascii=False, indent=2).encode("utf-8")
+    if raw != expected:
+        raise RuntimeError("prediction engine forward ledger content mismatch")
+    return {
+        "format": "external_json_v1",
+        "path": filename,
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "bytes": len(raw),
+        "updated_at": batch,
+        "complete_payload_inline": False,
+    }
+
+
 def _write_chunked_contract(
     reports_dir: Path,
     contract: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Publish a tiny index plus lazy-loaded group/horizon files."""
+    forward_ledger_reference = _forward_ledger_reference(reports_dir, contract)
     symbols = contract.get("symbols") or {}
     rankings = contract.get("rankings") or {}
     data_files: dict[str, dict[str, Any]] = {}
@@ -783,6 +811,7 @@ def _write_chunked_contract(
         key: value for key, value in contract.items()
         if key not in {"symbols", "rankings"}
     }
+    index["forward_outcome_ledger"] = forward_ledger_reference
     index["data_files"] = data_files
     index["delivery"] = {
         "mode": "lazy_group_horizon_chunks",
