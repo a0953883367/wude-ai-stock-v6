@@ -41,6 +41,8 @@ jobs:
         run: python tools/prediction_capacity_status.py
       - name: Check complete canonical watchlist manifest
         run: python watchlist_manifest.py --check
+      - name: Audit actual historical archive manifests without changing repository files
+        run: python tools/compact_history_archive.py --older-than-days 14 --health-file /tmp/wude-ci-history-audit.json
       - name: 執行完整測試
         run: python -m pytest -q
       - name: 檢查主要程式可編譯

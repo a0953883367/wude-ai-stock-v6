@@ -192,3 +192,17 @@ def test_silent_refresh_selection_never_enables_delivery(tmp_path):
     assert values['delivery_target'] == ''
     assert values['save_prediction'] == 'true'
 
+
+
+def test_archive_compaction_never_rebases_a_stale_manifest():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert text.index("name: Keep reports and recent archive") < text.index("name: Verify and compact historical archive storage")
+    step = text.split("      - name: Verify and compact historical archive storage", 1)[1].split("      - name:", 1)[0]
+    assert "steps.publish_report.outcome == 'success'" in step
+    assert "continue-on-error: true" in step
+    assert "git fetch origin main" in step
+    assert 'git worktree add --detach "$archive_worktree" origin/main' in step
+    assert "git push origin HEAD:refs/heads/main" in step
+    assert "git rebase" not in step
+    assert "git push --force" not in step
+    assert "git add -- reports/archive reports/history_archive_manifest.json reports/history_archive_health.json" in step

@@ -484,23 +484,6 @@ jobs:
         env:
           OWNER_SITE_BYPASS_TOKEN: ${{ secrets.OWNER_SITE_BYPASS_TOKEN }}
         run: python tools/publish_owner_data.py
-      - name: Verify and compact historical archive storage
-        # Archive failures must not suppress the already generated report.
-        continue-on-error: true
-        if: ${{ always() && steps.generate.outcome == 'success' }}
-        env:
-          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
-          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
-          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
-        run: >-
-          python tools/compact_history_archive.py
-          --archive-dir reports/archive
-          --reports-dir reports
-          --health-file reports/history_archive_health.json
-          --older-than-days 14
-          --require-cloud-restore
-          --compress
-          --remove-source-after-verify
       - name: Run independent system guard
         if: ${{ always() && steps.generate.outcome == 'success' }}
         run: >-
@@ -534,6 +517,7 @@ jobs:
           WUDE_LIVE_API_BASE: https://wude-ai-stock-v6-production.up.railway.app
         run: python tools/probe_fubon_daily_history.py
       - name: Keep reports and recent archive
+        id: publish_report
         if: ${{ steps.generate.outcome == 'success' }}
         shell: bash
         run: |
@@ -583,6 +567,38 @@ jobs:
           done
           echo "Report commit could not be published after 3 attempts." >&2
           exit 1
+      - name: Verify and compact historical archive storage
+        # Publish only from a fresh main worktree, never rebase a stale manifest.
+        # A concurrent push rejects the archive-only commit; the report is safe.
+        if: ${{ always() && steps.publish_report.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        shell: bash
+        run: |
+          git fetch origin main
+          archive_worktree="$(mktemp -d "${RUNNER_TEMP}/wude-history.XXXXXX")"
+          trap 'git worktree remove --force "$archive_worktree" >/dev/null 2>&1 || true' EXIT
+          git worktree add --detach "$archive_worktree" origin/main
+          (
+            cd "$archive_worktree"
+            python tools/compact_history_archive.py \
+              --archive-dir reports/archive \
+              --reports-dir reports \
+              --health-file reports/history_archive_health.json \
+              --older-than-days 14 \
+              --require-cloud-restore \
+              --compress \
+              --remove-source-after-verify
+            git add -- reports/archive reports/history_archive_manifest.json reports/history_archive_health.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Publish verified historical archive compaction"
+            # No rebase, force, or automatic conflict resolution for the archive.
+            git push origin HEAD:refs/heads/main
+          )
       - name: Confirm private settlement for stale fixed report
         if: >-
           ${{ steps.generate.outcome == 'success' &&
