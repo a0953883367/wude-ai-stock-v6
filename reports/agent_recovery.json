@@ -1,6 +1,6 @@
 {
   "schema": "wude.stock_agent_recovery.v1",
-  "checked_at": "2027-01-01T20:43:42.678959+08:00",
+  "checked_at": "2027-01-02T04:11:58.314414+08:00",
   "executor": "existing system-guard workflow / stock_shadow maintenance",
   "delivery_scope": {
     "channel": "telegram_v6",
@@ -2506,6 +2506,24 @@
       "attempts": [],
       "status": "generated_suppressed",
       "reason": "stock report generated; Telegram disabled; ChatGPT delivery not observable"
+    },
+    "2027-01-02:morning": {
+      "period": "morning",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2027-01-02:noon": {
+      "period": "noon",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
+    },
+    "2027-01-02:evening": {
+      "period": "evening",
+      "attempts": [],
+      "status": "waiting_window",
+      "reason": "primary delivery grace / future period"
     }
   },
   "next_actions": [],
@@ -2520,7 +2538,7 @@
       "json": {
         "ok": true,
         "read_attempts": 1,
-        "updated_at": "2027-01-01 20:02:59",
+        "updated_at": "2027-01-02 03:05:01",
         "error": null
       }
     },
@@ -5067,6 +5085,12 @@
     },
     "2027-01-01:evening": {
       "period": "evening",
+      "attempts": [],
+      "status": "blocked_manual",
+      "reason": "calendar_refresh_failed_stopped"
+    },
+    "2027-01-02:morning": {
+      "period": "morning",
       "attempts": [],
       "status": "blocked_manual",
       "reason": "calendar_refresh_failed_stopped"
