@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "checked_on": "2026-12-31",
+  "checked_on": "2027-01-01",
   "mode": "compress_and_remove_verified_source",
   "status": "critical",
-  "reports_bytes": 517401680,
+  "reports_bytes": 524387599,
   "warning_bytes": 629145600,
   "critical_bytes": 786432000,
-  "plain_archive_count": 44,
-  "compressed_archive_count": 322,
-  "eligible_plain_count": 0,
+  "plain_archive_count": 45,
+  "compressed_archive_count": 325,
+  "eligible_plain_count": 3,
   "older_than_days": 14,
-  "verified_count": 0,
+  "verified_count": 3,
   "source_removed_count": 0,
   "errors": [
     {
@@ -158,12 +158,74 @@
       "error": "compressed_file_not_in_manifest"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "source": "2026-12-17-evening.json",
+      "compressed": "2026-12-17-evening.json.gz",
+      "source_sha256": "7fa09f8443d8aae34e58acd4c3bfeca102df52c0096e4ffc241711c1a5e4000d",
+      "compressed_sha256": "a22c522705268883688b1845bf78cb38a611f316f5f0999dd2db7942addf67f6",
+      "source_bytes": 3727940,
+      "compressed_bytes": 423495,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": false,
+      "error": ""
+    },
+    {
+      "source": "2026-12-17-morning.json",
+      "compressed": "2026-12-17-morning.json.gz",
+      "source_sha256": "9943a6002fbdcfccc285e2d0bbde7df51dcc205c87f595452bf03d8671946099",
+      "compressed_sha256": "45162eb032d88cfa62657af5d8240eb94d12c709f71f4fc6a3fe0862c8079f9d",
+      "source_bytes": 3789123,
+      "compressed_bytes": 422753,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": false,
+      "error": ""
+    },
+    {
+      "source": "2026-12-17-noon.json",
+      "compressed": "2026-12-17-noon.json.gz",
+      "source_sha256": "55cf52031d2eadc321ff84f3fa97c5fd784ed6ba85de529078490d6dd18abb2b",
+      "compressed_sha256": "48bbdb49c85a2ef57a76015fa37c6c144b86a7bde8becd72e65f3973aa8bcc33",
+      "source_bytes": 3790786,
+      "compressed_bytes": 427016,
+      "record_count": 162,
+      "verified": true,
+      "source_removed": false,
+      "error": ""
+    }
+  ],
   "formal_v6_changed": false,
   "broker_orders": false,
   "cloud_restore": {
     "required": true,
-    "verified": [],
+    "verified": [
+      {
+        "source": "2026-12-17-evening.json",
+        "source_sha256": "7fa09f8443d8aae34e58acd4c3bfeca102df52c0096e4ffc241711c1a5e4000d",
+        "source_bytes": 3727940,
+        "cloud_gzip_sha256": "a22c522705268883688b1845bf78cb38a611f316f5f0999dd2db7942addf67f6",
+        "cloud_name": "2026-12-17-evening.revision-a22c52270526.json.gz",
+        "verified": true
+      },
+      {
+        "source": "2026-12-17-morning.json",
+        "source_sha256": "9943a6002fbdcfccc285e2d0bbde7df51dcc205c87f595452bf03d8671946099",
+        "source_bytes": 3789123,
+        "cloud_gzip_sha256": "45162eb032d88cfa62657af5d8240eb94d12c709f71f4fc6a3fe0862c8079f9d",
+        "cloud_name": "2026-12-17-morning.json.gz",
+        "verified": true
+      },
+      {
+        "source": "2026-12-17-noon.json",
+        "source_sha256": "55cf52031d2eadc321ff84f3fa97c5fd784ed6ba85de529078490d6dd18abb2b",
+        "source_bytes": 3790786,
+        "cloud_gzip_sha256": "48bbdb49c85a2ef57a76015fa37c6c144b86a7bde8becd72e65f3973aa8bcc33",
+        "cloud_name": "2026-12-17-noon.json.gz",
+        "verified": true
+      }
+    ],
     "pending": []
   }
 }
