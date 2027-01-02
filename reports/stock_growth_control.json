@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T16:12:14+08:00",
+  "updated_at": "2027-01-02T16:16:58+08:00",
   "system": "股票成長控制塔 V1",
   "status": "attention",
   "light": "yellow",
@@ -31,7 +31,7 @@
       "status": "attention",
       "light": "yellow",
       "status_label": "注意",
-      "detail": "系統值班檢查：異常 0 項、注意 5 項。"
+      "detail": "系統值班檢查：異常 0 項、注意 4 項。"
     },
     {
       "id": "formal_v6",
@@ -101,9 +101,9 @@
     {
       "id": "model",
       "label": "模型監控",
-      "status": "attention",
-      "light": "yellow",
-      "status_label": "注意",
+      "status": "ok",
+      "light": "green",
+      "status_label": "正常",
       "detail": "準確率、報酬、回撤、獲利因子與預判引擎健康。"
     },
     {
@@ -162,7 +162,7 @@
       "formal_validation_target": 60,
       "formal_progress_pct": 100.0,
       "component_gate_passed": true,
-      "reason": "正式共同驗證 60/60 且品質條件通過，可人工決定是否畢業；有效交易日最少 25/10",
+      "reason": "正式共同驗證 60/60 且品質條件通過，可人工決定是否畢業；有效交易日最少 24/10",
       "formal_promotion": "manual_only",
       "automatic_orders": false
     },
@@ -257,11 +257,6 @@
       "priority": "review",
       "title": "查看系統值班注意項",
       "detail": "正式 V6 維持不變，先確認黃色項目。"
-    },
-    {
-      "priority": "review",
-      "title": "檢查預判引擎健康",
-      "detail": "獨立預判有警示；不影響正式 V6，但不可升級。"
     },
     {
       "priority": "owner",

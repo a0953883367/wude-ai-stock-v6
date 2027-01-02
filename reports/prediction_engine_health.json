@@ -1,11 +1,130 @@
 {
-  "status": "warning",
-  "checked_at": "2027-01-02 10:21:32",
-  "last_success_at": null,
-  "error_type": "RuntimeError",
-  "detail": "prediction engine index exceeded 300000 bytes",
+  "forward_date_audit": {
+    "status": "review",
+    "markets": {
+      "TW": {
+        "UP_21D": {
+          "matched": 3271,
+          "misaligned": 3498,
+          "unverified": 0
+        },
+        "UP_45D": {
+          "matched": 0,
+          "misaligned": 2953,
+          "unverified": 0
+        },
+        "UP_5D": {
+          "matched": 6928,
+          "misaligned": 2385,
+          "unverified": 0
+        },
+        "UP_60D": {
+          "matched": 0,
+          "misaligned": 616,
+          "unverified": 0
+        },
+        "UP_63D": {
+          "matched": 0,
+          "misaligned": 154,
+          "unverified": 0
+        },
+        "EARLY_3D": {
+          "matched": 7415,
+          "misaligned": 1908,
+          "unverified": 0
+        },
+        "EARLY_1D": {
+          "matched": 8378,
+          "misaligned": 954,
+          "unverified": 0
+        },
+        "UP_10D": {
+          "matched": 4722,
+          "misaligned": 3180,
+          "unverified": 0
+        }
+      },
+      "US": {
+        "UP_21D": {
+          "matched": 3519,
+          "misaligned": 5172,
+          "unverified": 0
+        },
+        "UP_45D": {
+          "matched": 0,
+          "misaligned": 5019,
+          "unverified": 0
+        },
+        "UP_5D": {
+          "matched": 8854,
+          "misaligned": 2285,
+          "unverified": 0
+        },
+        "UP_60D": {
+          "matched": 0,
+          "misaligned": 2724,
+          "unverified": 0
+        },
+        "UP_63D": {
+          "matched": 0,
+          "misaligned": 2265,
+          "unverified": 0
+        },
+        "EARLY_3D": {
+          "matched": 9772,
+          "misaligned": 1371,
+          "unverified": 0
+        },
+        "EARLY_1D": {
+          "matched": 10690,
+          "misaligned": 457,
+          "unverified": 0
+        },
+        "UP_10D": {
+          "matched": 5661,
+          "misaligned": 3958,
+          "unverified": 0
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "checked_at": "2027-01-02 16:13:30",
+  "delivery": {
+    "index_bytes": 170085,
+    "chunk_count": 91,
+    "largest_chunk_bytes": 299951,
+    "total_chunk_bytes": 22467094
+  },
+  "database": {
+    "schema_version": 5,
+    "database_bytes": 1028235264,
+    "configured_max_bytes": 2147483648,
+    "filesystem_free_bytes": 89712562176,
+    "filesystem_total_bytes": 154993672192,
+    "retention_policy": "preserve_all_history_and_evidence",
+    "capacity_pct": 47.88,
+    "capacity_status": "ok",
+    "tables": {
+      "market_sessions": 176,
+      "prices": 29130,
+      "predictions": 271908,
+      "model_versions": 993,
+      "model_control": 23,
+      "model_control_events": 954,
+      "unit_learning_predictions": 316316,
+      "unit_trust_control": 44,
+      "unit_trust_events": 3300,
+      "portfolios": 725,
+      "forward_outcome_cohorts": 142,
+      "forward_outcome_candidates": 22010,
+      "forward_outcome_results": 108109
+    },
+    "matured_predictions": 151820,
+    "public_database_exposed": false
+  },
   "formal_pipeline_continues": true,
   "formal_v6_unchanged": true,
   "existing_ledgers_unchanged": true,
-  "automatic_orders": false
+  "network_requests": 0
 }
